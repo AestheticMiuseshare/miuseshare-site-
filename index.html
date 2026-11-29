@@ -27,10 +27,12 @@
 <title>AestheticMiuseshare</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{
     max-width:720px;
     margin:0 auto;
-    padding:18px 18px 48px;
+    min-height:100dvh;
+    padding:clamp(14px,5vw,18px) clamp(14px,5vw,18px) 48px;
     font-family:system-ui, sans-serif;
     background:#fff;
     color:#222;
@@ -82,6 +84,7 @@ body{
 .card-text{
     flex:1 1 auto;
     min-width:0;
+    overflow-wrap:break-word;
 }
 .card-main{
     font-size:1.2rem;
@@ -103,6 +106,7 @@ body{
     display:flex;
     align-items:center;
     justify-content:center;
+    flex-shrink:0;
 }
 .card-arrow{
     font-size:1rem;
@@ -123,7 +127,7 @@ body{
           <span class="card-sub">Chinese Version</span>
         </div>
         <div class="card-arrow-wrap">
-            <span class="card-arrow">→</span>
+          <span class="card-arrow">→</span>
         </div>
       </a>
       <a class="card" href="pages/as-en.html">
@@ -132,7 +136,7 @@ body{
           <span class="card-sub">英文版</span>
         </div>
         <div class="card-arrow-wrap">
-            <span class="card-arrow">→</span>
+          <span class="card-arrow">→</span>
         </div>
       </a>
     </div>
@@ -146,7 +150,7 @@ body{
           <span class="card-sub">Chinese Version</span>
         </div>
         <div class="card-arrow-wrap">
-            <span class="card-arrow">→</span>
+          <span class="card-arrow">→</span>
         </div>
       </a>
       <a class="card" href="pages/doc/about-en.html">
@@ -155,7 +159,7 @@ body{
           <span class="card-sub">英文版</span>
         </div>
         <div class="card-arrow-wrap">
-            <span class="card-arrow">→</span>
+          <span class="card-arrow">→</span>
         </div>
       </a>
     </div>
@@ -169,7 +173,7 @@ body{
           <span class="card-sub">Art Platforms</span>
         </div>
         <div class="card-arrow-wrap">
-            <span class="card-arrow">→</span>
+          <span class="card-arrow">→</span>
         </div>
       </a>
     </div>
