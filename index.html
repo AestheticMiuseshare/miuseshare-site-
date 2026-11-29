@@ -1,3 +1,4 @@
+<!-- 电脑星空版 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -6,7 +7,6 @@
 <meta name="description" content="AestheticMiuseshare（Miuseshare）：独立创作者，分享跨文化世界音乐、视觉图像与文字心得。">
 <link rel="canonical" href="https://aestheticmiuseshare.github.io/miuseshare-site-">
 
-<!-- Open Graph（Facebook / Quora / 多数社交平台） -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Miuseshare · Artist Homepage">
 <meta property="og:description" content="AestheticMiuseshare — Independent artist sharing cross-cultural world music, visual imagery and written reflections.">
@@ -17,166 +17,109 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:alt" content="AestheticMiuseshare Miuseshare site preview">
 
-<!-- Twitter Card（X / Discord / 部分平台读取这一组） -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Miuseshare · Artist Homepage">
 <meta name="twitter:description" content="AestheticMiuseshare — Independent artist sharing cross-cultural world music, visual imagery and written reflections.">
 <meta name="twitter:image" content="https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/oglinkportal.jpg">
-<meta name="twitter:image:alt" content="AestheticMiuseshare Miuseshare site preview">
-
-<title>Miuseshare · Artist Homepage</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{
-    max-width:720px;
-    margin:0 auto;
-    min-height:100dvh;
-    padding:clamp(14px,5vw,18px) clamp(14px,5vw,18px) 48px;
-    font-family:system-ui, sans-serif;
-    background:#fff;
-    color:#222;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#ffffff;
+  font-family:system-ui,-apple-system,sans-serif;
+  padding:24px;
+  position:relative;
+  overflow-x:hidden;
 }
-.site-title{
-    font-size:clamp(32px,8vw,48px);
-    font-weight:900;
-    letter-spacing:-0.03em;
-    line-height:0.92;
-    margin-bottom:0px;
+.content-wrap{
+  text-align:center;
+  z-index:2;
 }
-.site-subtitle{
-    font-size:1.1rem;
-    color:#666;
-    margin-bottom:12px;
+h1{
+  font-size:clamp(2rem,5vw,2.8rem);
+  color:#222;
+  margin-bottom:6px;
 }
-.divider{
-    height:1px;
-    background:#ddd;
-    margin:14px 0;
+.subtitle{
+  color:#777;
+  font-size:0.95rem;
+  margin-bottom:32px;
 }
-.group{
-    margin-bottom:8px;
+.row{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  margin-bottom:20px;
 }
-.group-title{
-    font-size:clamp(20px,4.8vw,26px);
-    font-weight:900;
-    margin:18px 0 10px;
-    line-height:1.1;
-    color:#111;
+.row.single{
+  grid-template-columns:1fr;
 }
-.card-list{
-    display:flex;
-    flex-direction:column;
-    gap:10px;
+a.link-btn{
+  display:block;
+  border:1px solid #e5e7eb;
+  padding:14px 10px;
+  border-radius:12px;
+  color:#222;
+  text-decoration:none;
+  font-size:0.95rem;
+  text-align:left;
+  background:#fff;
 }
-.card{
-    width:100%;
-    padding:2px 18px;
-    border:1px solid #e8e8e8;
-    border-radius:16px;
-    background:#fff;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    text-decoration:none;
-    gap:12px;
+a.link-btn:hover{
+  background:#f9fafb;
 }
-.card-text{
-    flex:1 1 auto;
-    min-width:0;
-    overflow-wrap:break-word;
+.astro{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:1;
 }
-.card-main{
-    font-size:1.2rem;
-    color:#4f4f4f;
-    font-weight:500;
-    display:block;
-}
-.card-sub{
-    font-size:0.92rem;
-    color:#949494;
-    margin-top:1px;
-    display:block;
-}
-.card-arrow-wrap{
-    width:31px;
-    height:31px;
-    border-radius:50%;
-    background:#f4f6fa;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    flex-shrink:0;
-}
-.card-arrow{
-    font-size:1rem;
-    color:#3366dd;
+@media (max-width:768px){
+  .astro{display:none;}
+  .row{grid-template-columns:1fr;}
 }
 </style>
 </head>
 <body>
-  <h1 class="site-title">AestheticMiuseshare</h1>
-  <p class="site-subtitle">审美体系定义 · Aesthetic Direction</p>
-  <div class="divider"></div>
-  <div class="group">
-    <h2 class="group-title">审美体系 / Aesthetic System</h2>
-    <div class="card-list">
-      <a class="card" href="pages/as-cn.html">
-        <div class="card-text">
-          <span class="card-main">中文版</span>
-          <span class="card-sub">Chinese Version</span>
-        </div>
-        <div class="card-arrow-wrap">
-          <span class="card-arrow">→</span>
-        </div>
-      </a>
-      <a class="card" href="pages/as-en.html">
-        <div class="card-text">
-          <span class="card-main">English Version</span>
-          <span class="card-sub">英文版</span>
-        </div>
-        <div class="card-arrow-wrap">
-          <span class="card-arrow">→</span>
-        </div>
-      </a>
-    </div>
+<div class="astro">
+<svg width="100%" height="100%" viewBox="0 0 1200 1000">
+  <circle cx="600" cy="500" r="380" fill="none" stroke="#efe9da" stroke-width="1" stroke-dasharray="6 6"/>
+  <g style="transform-origin:600px 500px;animation:rotate 80s linear infinite;">
+    <!-- 单月亮 -->
+    <path d="M600 120 A18 18 0 1 1 600 150 A14 14 0 1 0 600 120" fill="#c7c6d9"/>
+    <!-- 行星与星点 -->
+    <circle cx="980" cy="500" r="7" fill="#d8b888"/>
+    <circle cx="600" cy="880" r="4" fill="#b9b3d6"/>
+    <circle cx="220" cy="500" r="10" fill="#b8966e"/>
+    <circle cx="410" cy="180" r="5" fill="#ddd"/>
+    <circle cx="790" cy="180" r="6" fill="#e6c897"/>
+    <circle cx="840" cy="740" r="11" fill="#d6bc9c"/>
+    <circle cx="360" cy="760" r="5" fill="#d49a78"/>
+    <circle cx="940" cy="320" r="3" fill="#b9b3d6"/>
+  </g>
+  <style>@keyframes rotate{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}</style>
+</svg>
+</div>
+<div class="content-wrap">
+  <h1>AestheticMiuseshare</h1>
+  <div class="subtitle">审美体系定义 · Aesthetic Direction</div>
+
+  <div class="row">
+    <a class="link-btn" href="">中文版 <span style="float:right;">→</span></a>
+    <a class="link-btn" href="">English Version <span style="float:right;">→</span></a>
   </div>
-  <div class="group">
-    <h2 class="group-title">创作者简介 / Creator Introduction</h2>
-    <div class="card-list">
-      <a class="card" href="pages/doc/about-cn.html">
-        <div class="card-text">
-          <span class="card-main">中文版本</span>
-          <span class="card-sub">Chinese Version</span>
-        </div>
-        <div class="card-arrow-wrap">
-          <span class="card-arrow">→</span>
-        </div>
-      </a>
-      <a class="card" href="pages/doc/about-en.html">
-        <div class="card-text">
-          <span class="card-main">English Version</span>
-          <span class="card-sub">英文版</span>
-        </div>
-        <div class="card-arrow-wrap">
-          <span class="card-arrow">→</span>
-        </div>
-      </a>
-    </div>
+  <div style="font-weight:bold;text-align:left;margin:8px 0;">创作者简介 / Creator Introduction</div>
+  <div class="row">
+    <a class="link-btn" href="">中文版本 <span style="float:right;">→</span></a>
+    <a class="link-btn" href="">English Version <span style="float:right;">→</span></a>
   </div>
-  <div class="group">
-    <h2 class="group-title">收听与平台 / Listen & Platforms</h2>
-    <div class="card-list">
-      <a class="card" href="pages/catalog.html">
-        <div class="card-text">
-          <span class="card-main">艺术网站</span>
-          <span class="card-sub">Art Platforms</span>
-        </div>
-        <div class="card-arrow-wrap">
-          <span class="card-arrow">→</span>
-        </div>
-      </a>
-    </div>
+  <div style="font-weight:bold;text-align:left;margin:8px 0;">收听与平台 / Listen & Platforms</div>
+  <div class="row single">
+    <a class="link-btn" href="">艺术网站 <span style="float:right;">→</span></a>
   </div>
+</div>
 </body>
 </html>
