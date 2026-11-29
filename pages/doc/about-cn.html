@@ -1,3 +1,4 @@
+<!-- 电脑星空版 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -9,8 +10,21 @@
 <link rel="alternate" hreflang="zh-CN" href="https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/about-cn.html">
 <link rel="alternate" hreflang="en" href="https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/about-en.html">
 <style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body {
-  padding:0 24px;
+  min-height:100dvh;
+  padding:clamp(14px,5vw,18px) clamp(14px,5vw,18px) 48px;
+  font-family:system-ui, sans-serif;
+  background:#fff;
+  color:#222;
+}
+.doc-wrap{
+  width:100%;
+  max-width:900px;
+  margin:0 auto;
+  position:relative;
+  z-index:1;
 }
 body p {
   line-height: 1.8;
@@ -71,11 +85,30 @@ body p {
     display:block;
     margin:0 auto;
 }
+@media (pointer: fine) and (hover: hover) and (min-width:768px) and (min-height:600px) and (min-aspect-ratio: 1/2){
+    body{
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        min-height:100vh;
+        padding:40px;
+    }
+    .doc-wrap{
+        max-width:640px;
+    }
+    .cover-img{
+        max-width:640px;
+    }
+    .card{
+        width:100%;
+    }
+}
 </style>
 <!-- Cloudflare Web Analytics -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "edcbce576d504bb8bd4a30b8d9b3335d"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body>
+<div class="doc-wrap">
 <figure class="cover-figure">
   <img class="cover-img" src="https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/oglinkportal.jpg" alt="Miuseshare aesthetic portal artwork">
 </figure>
@@ -104,5 +137,6 @@ body p {
     <span class="card-arrow">→</span>
   </div>
 </a>
+</div>
 </body>
 </html>
