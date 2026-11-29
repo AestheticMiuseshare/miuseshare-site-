@@ -11,14 +11,30 @@
 <meta property="og:description" content="Miuseshare艺术欣赏渠道与社交主页链接">
 <meta property="og:url" content="https://aestheticmiuseshare.github.io/miuseshare-site-/pages/catalog.html">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/oglinkportal.png">
+<meta property="og:image" content="https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/oglinkportal.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:site_name" content="Miuseshare">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/oglinkportal.png">
+<meta name="twitter:image" content="https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/oglinkportal.jpg">
 <link rel="stylesheet" href="../style.css">
 <style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body {
+  min-height:100dvh;
+  padding:clamp(14px,5vw,18px) clamp(14px,5vw,18px) 48px;
+  font-family:system-ui, sans-serif;
+  background:#fff;
+  color:#222;
+}
+.doc-wrap{
+  width:100%;
+  max-width:900px;
+  margin:0 auto;
+  position:relative;
+  z-index:1;
+}
 .tag-group{margin:0.3rem 0 0.5rem}
 .tag-item{display:inline-block;border:1px solid #777;border-radius:999px;padding:.16rem .48rem;margin:.12rem .12rem;color:#222;font-size:.74rem}
 .link-list{list-style:none;padding:0;margin:0.75rem 0}
@@ -43,10 +59,39 @@
 .site-subtitle{margin-bottom:0.45rem !important; font-size:0.9rem !important; text-align:center !important}
 .divider{margin-bottom:0.6rem !important}
 body{padding-top:0 !important}
+.back-home-card{
+  max-width:700px;
+  margin:0 auto 1.5rem auto;
+  padding:0.7rem 1.2rem;
+  border-radius:12px;
+  border:1px solid #e2e2e2;
+  background:#fcfcfc;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  cursor:pointer;
+  transition:0.2s ease;
+}
+@media (pointer: fine) and (hover: hover) and (min-width:768px) and (min-height:600px) and (min-aspect-ratio: 1/2){
+    body{
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        min-height:100vh;
+        padding:40px;
+    }
+    .doc-wrap{
+        max-width:640px;
+    }
+    .back-home-card{
+        max-width:100%;
+    }
+}
 </style>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "edcbce576d504bb8bd4a30b8d9b3335d"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body>
+<div class="doc-wrap">
 <h1 class="site-title">Miuseshare</h1>
 <p class="site-subtitle">收听与平台 · Listen & Platforms</p>
 <div class="divider"></div>
@@ -124,12 +169,13 @@ body{padding-top:0 !important}
   </li>
 </ul>
 <div class="divider"></div>
-<div style="max-width:700px;margin:0 auto 1.5rem auto;padding:0.7rem 1.2rem;border-radius:12px;border:1px solid #e2e2e2;background:#fcfcfc;display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:0.2s ease;" onclick="location.href='../index.html'">
+<div class="back-home-card" onclick="location.href='../index.html'">
   <div>
     <div style="font-size:1.1rem;font-weight:500;">返回首页</div>
     <div style="font-size:0.9rem;color:#555;">Back to Home</div>
   </div>
   <span style="font-size:1.2rem;">→</span>
+</div>
 </div>
 <script type="application/ld+json">
 {
