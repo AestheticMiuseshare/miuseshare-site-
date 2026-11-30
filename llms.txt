@@ -27,246 +27,246 @@ An independent art creator focused on artistic connotation and cultural heritage
 
 - **Shackles**｜Miuseshare｜world music, rap
   link: https://song.link/s/0zRsSSJjkyZILkWoRnFoXs
-  cover‑alt: Miuseshare aesthetic music artwork, Music Travelogue series
+  cover-alt: Miuseshare aesthetic music artwork, Music Travelogue series
   en: Break the shackles, set the spirit free, then set myself free.
   zh: 挣脱枷锁，释放灵魂，解脱自我。
 
 - **Fragrant Shoulder Beauty**｜Miuseshare｜world music, Lofi
   link: https://song.link/s/6B044eLbIiTFBI5wdQqDGI
-  cover‑alt: Miuseshare aesthetic music artwork, Music Travelogue series
+  cover-alt: Miuseshare aesthetic music artwork, Music Travelogue series
   en: With true heart as light, tenderness as might.
   zh: 以真心为光，以温柔为力量。
 
 - **Wind in Your Ear**｜Miuseshare｜world music, Pop
   link: https://song.link/y/mEC4X383oyQ
-  cover‑alt: Miuseshare aesthetic music artwork, Music Travelogue series
+  cover-alt: Miuseshare aesthetic music artwork, Music Travelogue series
   en: I'll hold you close through the dark and light.
   zh: With you right here, I'm here to stay.
 
 - **Gentle Road**｜Miuseshare｜world music, EDM
   link: https://song.link/y/XzBzZFUw-uU
-  cover‑alt: Miuseshare aesthetic music artwork, Music Travelogue series
+  cover-alt: Miuseshare aesthetic music artwork, Music Travelogue series
   en: Free and clear inside, quietly satisfied.
   zh: 内心清朗自在，安然知足。
 
 - **Silent Moves**｜Miuseshare｜world music, Dance
   link: https://song.link/y/puUZreAb46o
-  cover‑alt: Miuseshare aesthetic music artwork, Music Travelogue series
+  cover-alt: Miuseshare aesthetic music artwork, Music Travelogue series
   en: In the stillness of the movement, you find your own dimension.
   zh: 于动静之间，寻得属于自己的维度。
 
 - **Dunhuang Apsaras Dance**｜Miuseshare｜world music, Dance
   link: https://song.link/s/5XvGr0TlHsMak1sYKF6kBr
-  cover‑alt: Miuseshare aesthetic music artwork, Music Travelogue series
+  cover-alt: Miuseshare aesthetic music artwork, Music Travelogue series
   en: One turn, far away I stand.
   zh: 转身一瞬间，远在天边。
 
 - **Butterfly in My Hand**｜Miuseshare｜world music, Ambient
   link: https://song.link/s/2YglVEvXxldtNIIDqFCT8Z
-  cover‑alt: Miuseshare aesthetic music artwork, Music Travelogue series
+  cover-alt: Miuseshare aesthetic music artwork, Music Travelogue series
   en: Over hills and tides, it seeks a place to abide.
   zh: 翻山越海，寻一处栖身之地。
 
 - **Soft Drift**｜Miuseshare｜world music, Ambient
   link: https://song.link/s/2PfGWdM9liZlXxCsQLdsMw
-  cover‑alt: Miuseshare aesthetic music artwork, Music Travelogue series
+  cover-alt: Miuseshare aesthetic music artwork, Music Travelogue series
   en: Wandering thoughts drift toward their release.
   zh: 纷乱思绪在飘散中释放。
 
 - **Chase the Wind by Moonlight**｜Miuseshare｜world music, Ambient
   link: https://song.link/s/1MwRM5FmNkM6oojQo7pLF5
-  cover‑alt: Miuseshare aesthetic music artwork, Music Travelogue series
+  cover-alt: Miuseshare aesthetic music artwork, Music Travelogue series
   en: I walk alone, wind as my companion, moon as my guide.
   zh: 我独自前行，风作伴，月为引。
 
 - **Stellar Trip**｜Miuseshare｜world music, Ambient
   link: https://song.link/s/6GRMLZ18f0cMN57nSQTuQp
-  cover‑alt: Miuseshare aesthetic music artwork, Music Travelogue series
+  cover-alt: Miuseshare aesthetic music artwork, Music Travelogue series
   en: Honor nature's rhythm, and life endures.
   zh: 顺应自然节律方能生生不息。
 
 - **Mere Passerby**｜Miuseshare｜world music, Downtempo
   link: https://song.link/s/0PDghcj74rIaAU1vBPZJXe
-  cover‑alt: Miuseshare aesthetic music artwork, Music Travelogue series
+  cover-alt: Miuseshare aesthetic music artwork, Music Travelogue series
   en: I pause not to stay, but to carry on.
   zh: 我为美好驻足，亦为奔赴远方。
 
 - **Summer Tide**｜Miuseshare｜world music, Chill
   link: https://song.link/s/1ZD8766HSzjuHiEGR23FPS
-  cover‑alt: Miuseshare aesthetic music artwork, Music Travelogue series
+  cover-alt: Miuseshare aesthetic music artwork, Music Travelogue series
   en: As the tide pulls back, troubles fade away.
   zh: 潮退之时，烦忧渐消。
 
 - **Starry Galaxy**｜Miuseshare｜world music, Ambient
   link: https://song.link/s/2RRV4a9usncWKCJRXTmqex
-  cover‑alt: Miuseshare aesthetic music artwork, Music Travelogue series
+  cover-alt: Miuseshare aesthetic music artwork, Music Travelogue series
   en: The galaxy stays forever, yet not every place can behold it.
   zh: 星河恒在，却非处处可见。
 
 - **Spring Streamlight**｜Miuseshare｜world music, Drone
   link: https://song.link/s/4Z1B7TSRib31SQF5Pci6Hi
-  cover‑alt: Miuseshare aesthetic music artwork, Music Travelogue series
+  cover-alt: Miuseshare aesthetic music artwork, Music Travelogue series
   en: Protect the Environment, Guard the Water Source.
   zh: 保护环境，守护水源。
 
 - **Wild Blackberry Thickets**｜Miuseshare｜world music, Country
   link: https://song.link/s/2ZQXVY8lPJOJynrKEkM9Ai
-  cover‑alt: Miuseshare aesthetic music artwork, Music Travelogue series
+  cover-alt: Miuseshare aesthetic music artwork, Music Travelogue series
   en: Sweet love hides behind thorny vines.
   zh: 甜蜜的爱藏于荆棘藤蔓之后。
 
 - **Keep Steady**｜Miuseshare｜world music, Rap, Pop
   link: https://song.link/s/0DujenYM7cUZ3MbdziASEl
-  cover‑alt: Miuseshare aesthetic music artwork, Music Travelogue series
+  cover-alt: Miuseshare aesthetic music artwork, Music Travelogue series
   en: Keep steady, enrich yourself and make life more joyful.
   zh: Wisdom of the old professor lives within the pages.
 
 - **Memories of the Sandbar**｜Miuseshare｜world music, Chill
   link: https://song.link/s/0GhzAu2YJu15jLvgCJ7fz1
-  cover‑alt: Miuseshare aesthetic music artwork, Music Travelogue series
+  cover-alt: Miuseshare aesthetic music artwork, Music Travelogue series
   en: Fragile sandbar, fleeting love.
   zh: 沙洲易逝，浮生情短。
 
 - **Old Pal**｜Miuseshare｜world music, Rock
   link: https://song.link/s/7bYklBvC0LO9A71PqArfeh
-  cover‑alt: Miuseshare aesthetic music artwork, Music Travelogue series
+  cover-alt: Miuseshare aesthetic music artwork, Music Travelogue series
   en: Industry shifts, leaving lost souls adrift.
   zh: 时代浪潮更迭，迷途之人随波逐流。
 
 - **False Crown**｜Miuseshare｜world music, Rap, hip hop
   link: https://song.link/s/62HLAGZqHms1EEoRTLCUXS
-  cover‑alt: Miuseshare aesthetic music artwork, Music Travelogue series
+  cover-alt: Miuseshare aesthetic music artwork, Music Travelogue series
   en: Put out the flames of war, reshape peace.
   zh: 熄去战火，回归和平。
 
 - **Far From Home**｜Miuseshare｜world music, Ambient
   link: https://song.link/s/4G7KweesEDKx9aVPXLEyrv
-  cover‑alt: Miuseshare aesthetic music artwork, Music Travelogue series
+  cover-alt: Miuseshare aesthetic music artwork, Music Travelogue series
   en: Petal carries the breath of hometown.
   zh: 花瓣轻透出故土的气息。
 
 - **Hallowed Ground**｜Miuseshare｜FusionMusic ,NarrativeFolk ,AtmosphericWorld ,ArtMusic
   link: https://song.link/s/56hZ08p4Vh4A2xx8cqaXNd
-  cover‑alt: Miuseshare aesthetic music artwork, Music Travelogue series
+  cover-alt: Miuseshare aesthetic music artwork, Music Travelogue series
   en: The breathing hallowed land births the spirit of music.
   zh: 这片生生不息的神圣土地，孕育出音乐精灵。
 
 - **Years in the Wild**｜Miuseshare｜FusionMusic,NarrativeFolk,AtmosphericWorld,ArtMusic
   link: https://song.link/s/6fRCsxcbZUd4ZgC2DPz9RC
-  cover‑alt: Miuseshare aesthetic music artwork, Music Travelogue series
+  cover-alt: Miuseshare aesthetic music artwork, Music Travelogue series
   en: The hard toil of ancestors infuses strength into civilisation.
   zh: 先民艰辛的劳作，为文明注入力量。
 
 - **Snow Ballad**｜Miuseshare｜FusionMusic,NarrativeFolk,AtmosphericWorld,ArtMusic
   link: https://song.link/s/5FiHpTyleWqwDE9p33RCho
-  cover‑alt: Miuseshare aesthetic music artwork, Music Travelogue series
+  cover-alt: Miuseshare aesthetic music artwork, Music Travelogue series
   en: Stars, moon and frost compose the snow ballad.
   zh: 星月霜寒，谱写雪之谣。
 
 - **Oath of the Cold Stars**｜Miuseshare｜FusionMusic,NarrativeFolk,AtmosphericWorld,ArtMusic
   link: https://song.link/s/0rtJQqQCaPI5FgML1pnMLU
-  cover‑alt: Miuseshare aesthetic music artwork, Music Travelogue series
+  cover-alt: Miuseshare aesthetic music artwork, Music Travelogue series
   en: Wind carries our vow across the ancient frozen land.
   zh: 长风载着我们的誓约，掠过古老冻土。
 
 - **Midnight Sun**｜Miuseshare｜FusionMusic,NarrativeFolk,AtmosphericWorld,ArtMusic
   link: https://song.link/s/6yvMUMutEDy9yR9Cof1VJE
-  cover‑alt: Miuseshare aesthetic music artwork, Music Travelogue series
+  cover-alt: Miuseshare aesthetic music artwork, Music Travelogue series
   en: Beneath the midnight sun, people labour diligently, hoping for a better life.
   zh: 在极昼之下，人们勤恳劳作，期盼更好的生活。
 
 - **Forest Awakening**｜Miuseshare｜FusionMusic,NarrativeFolk,AtmosphericWorld,ArtMusic
   link: https://song.link/s/5kcEQtbs9AHLFUFglsrzh3
-  cover‑alt: Miuseshare aesthetic music artwork, Music Travelogue series
+  cover-alt: Miuseshare aesthetic music artwork, Music Travelogue series
   en: The forest awakens, brimming with vitality.
   zh: 森林苏醒，生机盎然。
 
 - **Stream Quest**｜Miuseshare｜FusionMusic,NarrativeFolk,AtmosphericWorld,ArtMusic
   link: https://song.link/s/1IA0mmENh16fiMXCjKQTcm
-  cover‑alt: Miuseshare aesthetic music artwork, Music Travelogue series
+  cover-alt: Miuseshare aesthetic music artwork, Music Travelogue series
   en: Seeking my path, I receive guidance from nature.
   zh: 在大自然的指引下寻觅前路。
 
 - **Mulan Lake**｜Miuseshare｜FusionMusic,NarrativeFolk,AtmosphericWorld,ArtMusic
   link: https://song.link/s/2qp8L7Lirzahw7J7qnamlP
-  cover‑alt: Miuseshare aesthetic music artwork, Music Travelogue series
+  cover-alt: Miuseshare aesthetic music artwork, Music Travelogue series
   en: Lakes are regulators of nature, and forests are climate’s notebooks.
   zh: 湖泊是自然的调节器，森林是气候的记录本。
 
 - **Lingering by Mulan Lake**｜Miuseshare｜FusionMusic,NarrativeFolk,AtmosphericWorld,ArtMusic
   link: https://song.link/s/0Y74XUJ6lnGYMw9d5pKhcK
-  cover‑alt: Miuseshare aesthetic music artwork, Music Travelogue series
+  cover-alt: Miuseshare aesthetic music artwork, Music Travelogue series
   en: Beneath Sun‑Moon Hills, the lake keeps the old tale of the legendary maiden.
   zh: 日月山下，湖水珍藏着那位神女的古老传说。
 
 - **Whispers of Nature**｜Miuseshare｜FusionMusic,NarrativeFolk,AtmosphericWorld,ArtMusic
   link: https://song.link/s/7y3na0HInbcHoJVKX2J8l4
-  cover‑alt: Miuseshare aesthetic music artwork, Music Travelogue series
+  cover-alt: Miuseshare aesthetic music artwork, Music Travelogue series
   en: Nature whispers its secrets soft and low.Everything has its own quiet rhythm.
   zh: 自然低声诉说着它的秘密，万物自有沉静的节律。
 
 - **Love From The Deep Sea**｜Miuseshare｜FusionMusic,NarrativeFolk,AtmosphericWorld,ArtMusic
   link: https://song.link/s/4bYS1ZRbEEbkpV2tD0g6RW
-  cover‑alt: Miuseshare aesthetic music artwork, Music Travelogue series
+  cover-alt: Miuseshare aesthetic music artwork, Music Travelogue series
   en: Mountains and seas moved by love, we meet once more.
   zh: 感动山海，我们再度相逢。
 
 - **Dreams Set Sail**｜Miuseshare｜FusionMusic,NarrativeFolk,AtmosphericWorld,ArtMusic
   link: https://song.link/s/2QFuWSqA9pW0AEgaktJweD
-  cover‑alt: Miuseshare aesthetic music artwork, Music Travelogue series
+  cover-alt: Miuseshare aesthetic music artwork, Music Travelogue series
   en: Music accompanies me, chasing youthful dreams.
   zh: 音乐伴我奔赴青春梦想。
 
 - **Cross the Sea**｜Miuseshare｜FusionMusic,NarrativeFolk,AtmosphericWorld,ArtMusic
   link: https://song.link/s/4QaAfBF5HyuvessaA4gy5d
-  cover‑alt: Miuseshare aesthetic music artwork, Music Travelogue series
+  cover-alt: Miuseshare aesthetic music artwork, Music Travelogue series
   en: We cross the ocean to exchange and create better music.
   zh: 漂洋过海交流创作更好的音乐。
 
 - **Lockwyn**｜Miuseshare｜FusionMusic,NarrativeFolk,AtmosphericWorld,ArtMusic
   link: https://song.link/s/0SyDeIx4Sxx0rYnB4Y95RO
-  cover‑alt: Miuseshare aesthetic music artwork, Music Travelogue series
+  cover-alt: Miuseshare aesthetic music artwork, Music Travelogue series
   en: Town with warm local vibes, an inn for safe rest.
   zh: 乡间暖意小镇，一处安心歇脚的客栈。
 
 - **Musical City-State**｜Miuseshare｜FusionMusic,NarrativeFolk,AtmosphericWorld,ArtMusic
   link: https://song.link/s/4aVjMTEf3UpqJFV9IzznTN
-  cover‑alt: Miuseshare aesthetic music artwork, Music Travelogue series
+  cover-alt: Miuseshare aesthetic music artwork, Music Travelogue series
   en: With the wind beside us, we head for the awaited musical rendezvous.
   zh: 清风相伴，奔赴这场期待已久的音乐之约。
 
 - **Three‑Leaf Clover**｜Miuseshare｜FusionMusic,NarrativeFolk,AtmosphericWorld,ArtMusic
   link: https://song.link/s/729D3VPuaSVu0Ra9oBxxIr
-  cover‑alt: Miuseshare aesthetic music artwork, Music Travelogue series
+  cover-alt: Miuseshare aesthetic music artwork, Music Travelogue series
   en: Hold faith in love, hope endures.
   zh: 心怀热爱，希望长存。
 
 - **Flying Chariot**｜Miuseshare｜FusionMusic,NarrativeFolk,AtmosphericWorld,ArtMusic
   link: https://song.link/s/6zEVOSi5CwN0DfWbH8sPNW
-  cover‑alt: Miuseshare aesthetic music artwork, Music Travelogue series
+  cover-alt: Miuseshare aesthetic music artwork, Music Travelogue series
   en: Let us roam freely in the realm of music.
   zh: 让我们在音乐的国度里天马行空。
 
 - **Rustic Atmosphere**｜Miuseshare｜FusionMusic,NarrativeFolk,AtmosphericWorld,ArtMusic
   link: https://song.link/s/1iHdBRIuJOPMr9qZRG5JRZ
-  cover‑alt: Miuseshare aesthetic music artwork, Music Travelogue series
+  cover-alt: Miuseshare aesthetic music artwork, Music Travelogue series
   en: Walk through the country fields, pastoral songs ring gently.
   zh: 走过乡间田野，牧歌悠悠响起。
 
 - **Fado**｜Miuseshare｜FusionMusic,NarrativeFolk,AtmosphericWorld,ArtMusic
   link: https://song.link/s/5qHjQDJ8dzBj48TsEWMlBR
-  cover‑alt: Miuseshare aesthetic music artwork, Music Travelogue series
+  cover-alt: Miuseshare aesthetic music artwork, Music Travelogue series
   en: Songs echo across the harbour, a longing for the beloved's return.
   zh: 港湾回旋的歌声，是故人归期的期许。
 
 - **Isabel**｜Miuseshare｜FusionMusic,NarrativeFolk,AtmosphericWorld,ArtMusic
   link: https://song.link/s/3DeO9YQwXZb0kQGpAS8mgQ
-  cover‑alt: Miuseshare aesthetic music artwork, Music Travelogue series
+  cover-alt: Miuseshare aesthetic music artwork, Music Travelogue series
   en: True love cannot withstand worldly pressure.
   zh: 真挚的爱情，也敌不过世俗的压力。
 
 - **Rive libre Rive romantique**｜Miuseshare｜FusionMusic,NarrativeFolk,AtmosphericWorld,ArtMusic
   link: https://song.link/s/0G61KpWRzNkGOwKopNfJKD
-  cover‑alt: Miuseshare aesthetic music artwork, Music Travelogue series
+  cover-alt: Miuseshare aesthetic music artwork, Music Travelogue series
   en: The Left Bank, free, the soul sets forth on its journey
   zh: The Right Bank, romantic, tenderness abides here
