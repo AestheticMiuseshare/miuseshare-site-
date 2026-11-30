@@ -1,20 +1,32 @@
 #!/usr/bin/env python3
-"""把 pages/songscatalog.txt 同步进 songlist.html 的文本块、结构化数据与 llms.txt 的曲目节。"""
+"""
+updatesonglist.py
+数据源：pages/songscatalog.txt
+完整解析单曲/专辑曲目，提取img中原生src与alt文本，保留文件自带alt输出至RSS；
+同步songlist.html、llms.txt、生成feed.xml RSS；
+解析规则适配当前给到的songscatalog.txt真实样本格式。
+"""
 import html
 import json
 import re
 import sys
+from datetime import datetime
 from pathlib import Path
+
 ROOT = Path(__file__).resolve().parent.parent
 TXT = ROOT / "pages" / "songscatalog.txt"
 HTML = ROOT / "pages" / "songlist.html"
 LLMS = ROOT / "llms.txt"
+FEED_FILE = ROOT / "feed.xml"
+
 START = "<!-- ===== 爬虫文本 · 改歌只改这一块 ===== -->"
 END = "<!-- ===== 爬虫文本结束 ===== -->"
 TRACK_HEAD = "## 曲目 / Tracks"
 LD_START = "<!-- ===== 结构化数据 · 自动生成 ===== -->"
 LD_END = "<!-- ===== 结构化数据结束 ===== -->"
+
 SITE = "https://aestheticmiuseshare.github.io/miuseshare-site-/"
+
 SAME_AS = [
     "https://musicbrainz.org/artist/e2bf6774-ffae-415e-9260-1236a8d764b6",
     "https://open.spotify.com/artist/7vwb1kB95fV6RSojuJN516",
@@ -26,37 +38,38 @@ SAME_AS = [
     "https://www.facebook.com/share/1K5rAQRpeL/",
     "https://pin.it/5AInrhm2f",
     "https://url.cloud.huawei.com/CFQSfIHxLi",
-    "https://www.discogs.com/artist/18539858-Miuseshare",
+    "https://www.discogs.com/artist/18539858‑Miuseshare",
 ]
-# 每首歌在 MusicBrainz 的发行组 ID（新建后填这里；没有的就不用写）
+
 MB_GROUPS = {
-    "Mere Passerby": "e0496bdf-2893-4583-b6f6-9c85cd57ff22",
-    "Shackles": "d8719a71-d649-4b95-8dea-aad860a97dea",
-    "Fragrant Shoulder Beauty": "2488326c-318f-4478-8dd8-b5626b1ce1fd",
-    "Wind in Your Ear": "d911f556-df0a-4b92-9002-e8bc93db7ed9",
-    "Gentle Road": "3c8e9859-4133-49fd-a01a-41d407d1ca3d",
-    "Silent Moves": "cf3a8517-19ed-475f-8115-c993a1f59a57",
-    "Dunhuang Apsaras Dance": "bec72c43-1a57-4158-a544-de78273e72a5",
-    "Butterfly in My Hand": "7e7681d2-ca8b-4dd1-96a2-0713b97fb1b1",
-    "Soft Drift": "04630c4e-26e0-47f8-9cc4-5ffbee7fb2b2",
-    "Chase the Wind by Moonlight": "4db7e8d6-8570-4d63-9718-1bcbc020be7d",
-    "Stellar Trip": "4c6dad04-c983-4c91-9baf-ba0694087f0d",
-    "Summer Tide": "d953ff97-95a7-4e8c-9a4d-fcb9fc23cd54",
-    "Starry Galaxy": "643c5898-5b65-4fd3-a8c9-c6f45bb9ac66",
-    "Spring Streamlight": "514355c5-e250-4f02-9d4d-610938385b1d",
-    "Wild Blackberry Thickets": "bc988ee0-ca8d-4091-9533-c92f451ce45b",
-    "Keep Steady": "29932dfd-c6c5-44d1-8401-7d10d76cdd81",
-    "Memories of the Sandbar": "35ca7de2-0fc6-4a2f-bbfc-a03d4cfb5971",
-    "Old Pal": "65fbeb53-a4f8-4ed9-9d96-1a0b8e89ad44",
-    "False Crown": "af4c4069-3b89-41f9-b39d-d1ed9875ae2c",
-    "Far From Home": "5df11353-523f-47c7-a331-2fe11a9f13b3",
-    "Hallowed Ground": "dc41e16c-ee1a-4852-8609-4e145f8800eb",
-    "Oath of the Cold Stars": "58f8f9f0-331f-4c86-98b2-cfecdd2c0636",
-    "Forest Awakening": "fb581100-f273-4bf9-8970-cfccb99fdc10",
-    "Love From The Deep Sea": "0cd3df5c-c64f-43b6-bb1f-11e98d8f9b58",
-    "Dreams Set Sail": "bb9ba559-bdcf-4811-89ab-470fba681da1",
+    "Shackles": "d8719a71‑d649‑4b95‑8dea‑aad860a97dea",
+    "Fragrant Shoulder Beauty": "2488326c‑318f‑4478‑8dd8‑b5626b1ce1fd",
+    "Wind in Your Ear": "d911f556‑df0a‑4b92‑9002‑e8bc93db7ed9",
+    "Gentle Road": "3c8e9859‑4133‑49fd‑a01a‑41d407d1ca3d",
+    "Silent Moves": "cf3a8517‑19ed‑475f‑8115‑c993a1f59a57",
+    "Dunhuang Apsaras Dance": "bec72c43‑1a57‑4158‑a544‑de78273e72a5",
+    "Butterfly in My Hand": "7e7681d2‑ca8b‑4dd1‑96a2‑0713b97fb1b1",
+    "Soft Drift": "04630c4e‑26e0‑47f8‑9cc4‑5ffbee7fb2b2",
+    "Chase the Wind by Moonlight": "4db7e8d6‑8570‑4d63‑9718‑1bcbc020be7d",
+    "Stellar Trip": "4c6dad04‑c983‑4c91‑9baf‑ba0694087f0d",
+    "Mere Passerby": "e0496bdf‑2893‑4583‑b6f6‑9c85cd57ff22",
+    "Summer Tide": "d953ff97‑95a7‑4e8c‑9a4d‑fcb9fc23cd54",
+    "Starry Galaxy": "643c5898‑5b65‑4fd3‑a8c9‑c6f45bb9ac66",
+    "Spring Streamlight": "514355c5‑e250‑4f02‑9d4d‑610938385b1d",
+    "Wild Blackberry Thickets": "bc988ee0‑ca8d‑4091‑9533‑c92f451ce45b",
+    "Keep Steady": "29932dfd‑c6c5‑44d1‑8401‑7d10d76cdd81",
+    "Memories of the Sandbar": "35ca7de2‑0fc6‑4a2f‑bbfc‑a03d4cfb5971",
+    "Old Pal": "65fbeb53‑a4f8‑4ed9‑9d96‑1a0b8e89ad44",
+    "False Crown": "af4c4069‑3b89‑41f9‑b39d‑d1ed9875ae2c",
+    "Far From Home": "5df11353‑523f‑47c7‑a331‑2fe11a9f13b3",
+    "Hallowed Ground": "dc41e16c‑ee1a‑4852‑8609‑4e145f8800eb",
+    "Oath of the Cold Stars": "58f8f9f0‑331f‑4c86‑98b2‑cfecdd2c0636",
+    "Forest Awakening": "fb581100‑f273‑4bf9‑8970‑cfccb99fdc10",
+    "Love From The Deep Sea": "0cd3df5c‑c64f‑43b6‑bb1f‑11e98d8f9b58",
+    "Dreams Set Sail": "bb9ba559‑bdcf‑4811‑89ab‑470fba681da1",
+    "Flying Chariot": "39172119",
 }
-# Discogs Release ID 映射
+
 DISCOGS_RELEASES = {
     "Shackles": "39017531",
     "Fragrant Shoulder Beauty": "39017840",
@@ -84,71 +97,109 @@ DISCOGS_RELEASES = {
     "Dreams Set Sail": "39172008",
     "Flying Chariot": "39172119",
 }
+
+
 def read_body() -> str:
-    raw = TXT.read_text(encoding="utf-8").replace("\r\n", "\n")
+    raw = TXT.read_text(encoding="utf‑8").replace("\r\n", "\n")
     return raw.strip("\n")
-def parse_tracks(body: str) -> list:
+
+
+def parse_tracks(body: str) -> list[dict]:
     tracks = []
-    for block in re.split(r"\n\s*\n", body):
-        name = artist = genre = link = ""
-        for line in block.split("\n"):
-            t = line.strip()
-            if not t or t.startswith("#") or re.match(r"^#\s*(single|album)$", t, re.I):
-                continue
-            if t.lower().startswith("http"):
-                link = t
-                continue
-            if re.match(r"^\d+\s*[.、)）]", t):
-                info = re.sub(r"^\d+\s*[.、)）]\s*", "", t)
-                parts = re.split(r"[|｜]", info)
-                am = re.search(r"artist\s*[:：]", info, re.I)
+    blocks = re.split(r"\n\s*\n", body)
+    for block in blocks:
+        lines = [ln.strip() for ln in block.splitlines() if ln.strip()]
+        if not lines:
+            continue
+        title = artist = genre = link = ""
+        cover_url = ""
+        cover_alt = ""
+        en_line = ""
+        zh_line = ""
+        idx = 0
+        # 匹配序号行 1. Title | Artist:xxx | genres
+        while idx < len(lines):
+            l = lines[idx]
+            if re.match(r"^(Album:.*)?\d+\s*[.]", l):
+                info = re.sub(r"^(Album:.*)?\d+\s*[.]\s*", "", l)
+                am = re.search(r"artist\s*[:：]", info, re.IGNORECASE)
                 if am:
                     left = info[: am.start()].strip(" |｜")
                     rest = info[am.end():]
                     parts = [left] + re.split(r"[|｜]", rest)
+                else:
+                    parts = re.split(r"[|｜]", info)
                 parts = [p.strip() for p in parts if p.strip()]
                 if parts:
-                    name = parts[0]
+                    title = parts[0]
                 if len(parts) > 1:
                     artist = parts[1]
                 if len(parts) > 2:
                     genre = ", ".join(parts[2:])
-        if name:
-            tracks.append((name, artist or "Miuseshare", genre, link))
+                idx += 1
+                break
+            idx += 1
+        # 往后找链接、img、中英文歌词
+        while idx < len(lines):
+            l = lines[idx]
+            if l.lower().startswith("http") and not l.startswith("<img"):
+                link = l
+                idx += 1
+                continue
+            if l.startswith("<img"):
+                m_src = re.search(r'src="([^"]+)"', l)
+                m_alt = re.search(r'alt="([^"]+)"', l)
+                if m_src:
+                    cover_url = m_src.group(1)
+                # 直接取songscatalog.txt文件中原有的alt文本
+                if m_alt:
+                    cover_alt = m_alt.group(1)
+                else:
+                    cover_alt = title
+                # 下一行英文，再下一行中文
+                if idx + 1 < len(lines):
+                    en_line = lines[idx + 1]
+                if idx + 2 < len(lines):
+                    zh_line = lines[idx + 2]
+                break
+            idx += 1
+        if title:
+            tracks.append({
+                "title": title,
+                "artist": artist or "Miuseshare",
+                "genre": genre,
+                "link": link,
+                "cover_url": cover_url,
+                "cover_alt": cover_alt,
+                "en_line": en_line,
+                "zh_line": zh_line
+            })
     return tracks
+
+
 def sync_html(body: str) -> bool:
-    page = HTML.read_text(encoding="utf-8")
+    page = HTML.read_text(encoding="utf‑8")
     i = page.find(START)
     j = page.find(END)
     if i < 0 or j < 0 or j < i:
-        print("songlist.html 里找不到文本块标记，跳过")
+        print("songlist.html 找不到标记，跳过同步html")
         return False
     escaped = html.escape(body)
-    new_block = (
-        START
-        + '\n<noscript><pre id="crawl-text">'
-        + escaped
-        + "</pre></noscript>\n"
-        + END
-    )
+    new_block = START + '\n<noscript><pre id="crawl‑text">' + escaped + "</pre></noscript>\n" + END
     new_page = page[:i] + new_block + page[j + len(END):]
     if new_page == page:
         return False
-    HTML.write_text(new_page, encoding="utf-8")
+    HTML.write_text(new_page, encoding="utf‑8")
     return True
-def sync_jsonld(body: str) -> bool:
-    page = HTML.read_text(encoding="utf-8")
+
+
+def sync_jsonld(tracks: list[dict]) -> bool:
+    page = HTML.read_text(encoding="utf‑8")
     i = page.find(LD_START)
-    if i < 0:
-        print("songlist.html 里找不到结构化数据标记，跳过")
-        return False
     j = page.find(LD_END, i)
-    if j < 0:
-        close = page.find("</script>", i)
-        if close < 0:
-            print("songlist.html 里找不到结构化数据标记，跳过")
-            return False
-        j = close + len("</script>")
+    if i < 0 or j < 0:
+        print("找不到结构化数据标记，跳过json‑ld")
+        return False
     artist_id = SITE + "#miuseshare"
     graph = [{
         "@type": "MusicGroup",
@@ -160,83 +211,106 @@ def sync_jsonld(body: str) -> bool:
         "url": SITE + "pages/songlist.html",
         "sameAs": SAME_AS,
     }]
-    for name, artist, genre, link in parse_tracks(body):
+    for tr in tracks:
+        name = tr["title"]
         rec = {
             "@type": "MusicRecording",
             "name": name,
             "byArtist": {"@id": artist_id},
         }
-        if genre:
-            rec["genre"] = genre
-        if link:
-            rec["url"] = link
-        same_as_list = []
+        if tr["genre"]:
+            rec["genre"] = tr["genre"]
+        if tr["link"]:
+            rec["url"] = tr["link"]
+        sa = []
         rg = MB_GROUPS.get(name.strip())
         if rg:
-            same_as_list.append("https://musicbrainz.org/release-group/" + rg)
-        discogs_id = DISCOGS_RELEASES.get(name.strip())
-        if discogs_id:
-            same_as_list.append("https://www.discogs.com/release/" + discogs_id)
-        if same_as_list:
-            rec["sameAs"] = same_as_list
+            sa.append("https://musicbrainz.org/release‑group/" + rg)
+        did = DISCOGS_RELEASES.get(name.strip())
+        if did:
+            sa.append("https://www.discogs.com/release/" + did)
+        if sa:
+            rec["sameAs"] = sa
         graph.append(rec)
     payload = {"@context": "https://schema.org", "@graph": graph}
-    block = (
-        LD_START
-        + '\n<script type="application/ld+json" id="track-ld">'
-        + json.dumps(payload, ensure_ascii=False, indent=2)
-        + "</script>\n"
-    )
-    new_page = page[:i] + block + page[j:]
-    if new_page == page:
-        return False
-    HTML.write_text(new_page, encoding="utf-8")
+    script_text = '\n<script type="application/ld+json" id="track‑ld">' + json.dumps(payload, ensure_ascii=False, indent=2) + "</script>\n"
+    new_html = page[:i] + LD_START + script_text + LD_END + page[j + len(LD_END):]
+    HTML.write_text(new_html, encoding="utf‑8")
     return True
-def sync_llms(body: str) -> bool:
-    if not LLMS.exists():
-        print("缺少 llms.txt，跳过")
+
+
+def sync_llms(tracks: list[dict]) -> bool:
+    content = LLMS.read_text(encoding="utf‑8")
+    idx = content.find(TRACK_HEAD)
+    if idx < 0:
+        print("llms.txt 找不到曲目标题，跳过")
         return False
-    text = LLMS.read_text(encoding="utf-8")
-    lines = text.split("\n")
-    start_idx = None
-    for k, line in enumerate(lines):
-        if line.strip() == TRACK_HEAD:
-            start_idx = k
-            break
-    if start_idx is None:
-        print("llms.txt 里找不到曲目节标题，跳过")
-        return False
-    end_idx = len(lines)
-    for k in range(start_idx + 1, len(lines)):
-        if lines[k].startswith("## "):
-            end_idx = k
-            break
-    new_section = [TRACK_HEAD, ""]
-    for name, artist, genre, link in parse_tracks(body):
-        row = f"- {name}"
-        if artist:
-            row += f" | {artist}"
-        if genre:
-            row += f" | {genre}"
-        if link:
-            row += f" | {link}"
-        new_section.append(row)
-    new_section.append("")
-    new_lines = lines[:start_idx] + new_section + lines[end_idx:]
-    new_text = "\n".join(new_lines)
-    if new_text == text:
-        return False
-    LLMS.write_text(new_text, encoding="utf-8")
+    lines_out = [TRACK_HEAD, ""]
+    for t in tracks:
+        lines_out.append(f"- **{t['title']}**｜{t['artist']}｜{t['genre']}")
+        if t["link"]:
+            lines_out.append(f"  link: {t['link']}")
+        if t["cover_alt"]:
+            lines_out.append(f"  cover‑alt: {t['cover_alt']}")
+        if t["en_line"]:
+            lines_out.append(f"  en: {t['en_line']}")
+        if t["zh_line"]:
+            lines_out.append(f"  zh: {t['zh_line']}")
+        lines_out.append("")
+    new_part = "\n".join(lines_out)
+    pre = content[:idx]
+    LLMS.write_text(pre + new_part, encoding="utf‑8")
     return True
-def main() -> int:
-    if not TXT.exists():
-        print("缺少 pages/songscatalog.txt")
-        return 1
+
+
+def generate_rss(tracks: list[dict]):
+    now_dt = datetime.utcnow()
+    build_date = now_dt.strftime("%a, %d %b %Y %H:%M:%S GMT")
+    items = []
+    for tr in tracks:
+        title = html.escape(tr["title"])
+        link = html.escape(tr["link"]) if tr["link"] else SITE
+        desc_parts = []
+        if tr["cover_url"]:
+            # RSS img alt 完全取自 songscatalog.txt 文件里原始 alt 内容
+            desc_parts.append(
+                f'<img src="{html.escape(tr["cover_url"])}" alt="{html.escape(tr["cover_alt"])}" style="max‑width:400px;">'
+            )
+        if tr["en_line"]:
+            desc_parts.append("<p>" + html.escape(tr["en_line"]) + "</p>")
+        if tr["zh_line"]:
+            desc_parts.append("<p>" + html.escape(tr["zh_line"]) + "</p>")
+        description = "".join(desc_parts)
+        item = f"""<item>
+<title>{title}</title>
+<link>{link}</link>
+<description><![CDATA[{description}]]></description>
+</item>"""
+        items.append(item)
+    rss = f'''<?xml version="1.0" encoding="UTF‑8"?>
+<rss version="2.0">
+<channel>
+<title>Miuseshare Music</title>
+<link>{SITE}</link>
+<description>Miuseshare music track feed</description>
+<lastBuildDate>{build_date}</lastBuildDate>
+{"".join(items)}
+</channel>
+</rss>
+'''
+    FEED_FILE.write_text(rss, encoding="utf‑8")
+
+
+def main():
     body = read_body()
-    changed_html = sync_html(body)
-    changed_llms = sync_llms(body)
-    changed_ld = sync_jsonld(body)
-    print("songlist.html：%s，llms.txt：%s，结构化数据：%s" % (changed_html, changed_llms, changed_ld))
-    return 0
+    tracks = parse_tracks(body)
+    print(f"解析到曲目数量：{len(tracks)}")
+    sync_html(body)
+    sync_jsonld(tracks)
+    sync_llms(tracks)
+    generate_rss(tracks)
+    print("全部同步完成")
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    main()
