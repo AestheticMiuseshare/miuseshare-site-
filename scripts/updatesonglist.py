@@ -4,13 +4,15 @@ updatesonglist.py
 数据源：pages/songscatalog.txt
 完整解析单曲/专辑曲目，提取img中原生src与alt文本，保留文件自带alt输出至RSS；
 同步songlist.html、llms.txt、生成feed.xml RSS；
-解析规则适配当前给到的songscatalog.txt真实样本格式。
+结束标记缺失时自动补回，写入采用原子替换，跑完自检并打印结果。
 """
 import html
 import json
+import os
 import re
 import sys
-from datetime import datetime
+import tempfile
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -38,35 +40,35 @@ SAME_AS = [
     "https://www.facebook.com/share/1K5rAQRpeL/",
     "https://pin.it/5AInrhm2f",
     "https://url.cloud.huawei.com/CFQSfIHxLi",
-    "https://www.discogs.com/artist/18539858‑Miuseshare",
+    "https://www.discogs.com/artist/18539858-Miuseshare",
 ]
 
 MB_GROUPS = {
-    "Shackles": "d8719a71‑d649‑4b95‑8dea‑aad860a97dea",
-    "Fragrant Shoulder Beauty": "2488326c‑318f‑4478‑8dd8‑b5626b1ce1fd",
-    "Wind in Your Ear": "d911f556‑df0a‑4b92‑9002‑e8bc93db7ed9",
-    "Gentle Road": "3c8e9859‑4133‑49fd‑a01a‑41d407d1ca3d",
-    "Silent Moves": "cf3a8517‑19ed‑475f‑8115‑c993a1f59a57",
-    "Dunhuang Apsaras Dance": "bec72c43‑1a57‑4158‑a544‑de78273e72a5",
-    "Butterfly in My Hand": "7e7681d2‑ca8b‑4dd1‑96a2‑0713b97fb1b1",
-    "Soft Drift": "04630c4e‑26e0‑47f8‑9cc4‑5ffbee7fb2b2",
-    "Chase the Wind by Moonlight": "4db7e8d6‑8570‑4d63‑9718‑1bcbc020be7d",
-    "Stellar Trip": "4c6dad04‑c983‑4c91‑9baf‑ba0694087f0d",
-    "Mere Passerby": "e0496bdf‑2893‑4583‑b6f6‑9c85cd57ff22",
-    "Summer Tide": "d953ff97‑95a7‑4e8c‑9a4d‑fcb9fc23cd54",
-    "Starry Galaxy": "643c5898‑5b65‑4fd3‑a8c9‑c6f45bb9ac66",
-    "Spring Streamlight": "514355c5‑e250‑4f02‑9d4d‑610938385b1d",
-    "Wild Blackberry Thickets": "bc988ee0‑ca8d‑4091‑9533‑c92f451ce45b",
-    "Keep Steady": "29932dfd‑c6c5‑44d1‑8401‑7d10d76cdd81",
-    "Memories of the Sandbar": "35ca7de2‑0fc6‑4a2f‑bbfc‑a03d4cfb5971",
-    "Old Pal": "65fbeb53‑a4f8‑4ed9‑9d96‑1a0b8e89ad44",
-    "False Crown": "af4c4069‑3b89‑41f9‑b39d‑d1ed9875ae2c",
-    "Far From Home": "5df11353‑523f‑47c7‑a331‑2fe11a9f13b3",
-    "Hallowed Ground": "dc41e16c‑ee1a‑4852‑8609‑4e145f8800eb",
-    "Oath of the Cold Stars": "58f8f9f0‑331f‑4c86‑98b2‑cfecdd2c0636",
-    "Forest Awakening": "fb581100‑f273‑4bf9‑8970‑cfccb99fdc10",
-    "Love From The Deep Sea": "0cd3df5c‑c64f‑43b6‑bb1f‑11e98d8f9b58",
-    "Dreams Set Sail": "bb9ba559‑bdcf‑4811‑89ab‑470fba681da1",
+    "Shackles": "d8719a71-d649-4b95-8dea-aad860a97dea",
+    "Fragrant Shoulder Beauty": "2488326c-318f-4478-8dd8-b5626b1ce1fd",
+    "Wind in Your Ear": "d911f556-df0a-4b92-9002-e8bc93db7ed9",
+    "Gentle Road": "3c8e9859-4133-49fd-a01a-41d407d1ca3d",
+    "Silent Moves": "cf3a8517-19ed-475f-8115-c993a1f59a57",
+    "Dunhuang Apsaras Dance": "bec72c43-1a57-4158-a544-de78273e72a5",
+    "Butterfly in My Hand": "7e7681d2-ca8b-4dd1-96a2-0713b97fb1b1",
+    "Soft Drift": "04630c4e-26e0-47f8-9cc4-5ffbee7fb2b2",
+    "Chase the Wind by Moonlight": "4db7e8d6-8570-4d63-9718-1bcbc020be7d",
+    "Stellar Trip": "4c6dad04-c983-4c91-9baf-ba0694087f0d",
+    "Mere Passerby": "e0496bdf-2893-4583-b6f6-9c85cd57ff22",
+    "Summer Tide": "d953ff97-95a7-4e8c-9a4d-fcb9fc23cd54",
+    "Starry Galaxy": "643c5898-5b65-4fd3-a8c9-c6f45bb9ac66",
+    "Spring Streamlight": "514355c5-e250-4f02-9d4d-610938385b1d",
+    "Wild Blackberry Thickets": "bc988ee0-ca8d-4091-9533-c92f451ce45b",
+    "Keep Steady": "29932dfd-c6c5-44d1-8401-7d10d76cdd81",
+    "Memories of the Sandbar": "35ca7de2-0fc6-4a2f-bbfc-a03d4cfb5971",
+    "Old Pal": "65fbeb53-a4f8-4ed9-9d96-1a0b8e89ad44",
+    "False Crown": "af4c4069-3b89-41f9-b39d-d1ed9875ae2c",
+    "Far From Home": "5df11353-523f-47c7-a331-2fe11a9f13b3",
+    "Hallowed Ground": "dc41e16c-ee1a-4852-8609-4e145f8800eb",
+    "Oath of the Cold Stars": "58f8f9f0-331f-4c86-98b2-cfecdd2c0636",
+    "Forest Awakening": "fb581100-f273-4bf9-8970-cfccb99fdc10",
+    "Love From The Deep Sea": "0cd3df5c-c64f-43b6-bb1f-11e98d8f9b58",
+    "Dreams Set Sail": "bb9ba559-bdcf-4811-89ab-470fba681da1",
     "Flying Chariot": "39172119",
 }
 
@@ -99,8 +101,21 @@ DISCOGS_RELEASES = {
 }
 
 
+def write_atomic(path: Path, text: str) -> None:
+    """先写临时文件再原子替换，中途出错不会写坏原文件。"""
+    fd, tmp = tempfile.mkstemp(dir=str(path.parent), suffix=".tmp")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as f:
+            f.write(text)
+        os.replace(tmp, path)
+    except Exception:
+        if os.path.exists(tmp):
+            os.remove(tmp)
+        raise
+
+
 def read_body() -> str:
-    raw = TXT.read_text(encoding="utf‑8").replace("\r\n", "\n")
+    raw = TXT.read_text(encoding="utf-8").replace("\r\n", "\n")
     return raw.strip("\n")
 
 
@@ -178,28 +193,38 @@ def parse_tracks(body: str) -> list[dict]:
 
 
 def sync_html(body: str) -> bool:
-    page = HTML.read_text(encoding="utf‑8")
+    page = HTML.read_text(encoding="utf-8")
     i = page.find(START)
     j = page.find(END)
     if i < 0 or j < 0 or j < i:
-        print("songlist.html 找不到标记，跳过同步html")
+        print("songlist.html 找不到爬虫文本标记，跳过同步html")
         return False
     escaped = html.escape(body)
-    new_block = START + '\n<noscript><pre id="crawl‑text">' + escaped + "</pre></noscript>\n" + END
+    new_block = START + '\n<noscript><pre id="crawl-text">' + escaped + "</pre></noscript>\n" + END
     new_page = page[:i] + new_block + page[j + len(END):]
     if new_page == page:
         return False
-    HTML.write_text(new_page, encoding="utf‑8")
+    write_atomic(HTML, new_page)
     return True
 
 
 def sync_jsonld(tracks: list[dict]) -> bool:
-    page = HTML.read_text(encoding="utf‑8")
+    page = HTML.read_text(encoding="utf-8")
     i = page.find(LD_START)
-    j = page.find(LD_END, i)
-    if i < 0 or j < 0:
-        print("找不到结构化数据标记，跳过json‑ld")
+    if i < 0:
+        print("songlist.html 缺少结构化数据起始标记，跳过json-ld")
         return False
+    j = page.find(LD_END, i)
+    if j < 0:
+        # 结束标记缺失时自动补，避免整块永久跳过
+        k = page.find("</script>", i)
+        if k < 0:
+            print("结构化数据块异常：找不到 </script>，跳过json-ld")
+            return False
+        k += len("</script>")
+        page = page[:k] + "\n" + LD_END + page[k:]
+        print("已自动补回结构化数据结束标记")
+        j = page.find(LD_END, i)
     artist_id = SITE + "#miuseshare"
     graph = [{
         "@type": "MusicGroup",
@@ -225,7 +250,7 @@ def sync_jsonld(tracks: list[dict]) -> bool:
         sa = []
         rg = MB_GROUPS.get(name.strip())
         if rg:
-            sa.append("https://musicbrainz.org/release‑group/" + rg)
+            sa.append("https://musicbrainz.org/release-group/" + rg)
         did = DISCOGS_RELEASES.get(name.strip())
         if did:
             sa.append("https://www.discogs.com/release/" + did)
@@ -233,14 +258,14 @@ def sync_jsonld(tracks: list[dict]) -> bool:
             rec["sameAs"] = sa
         graph.append(rec)
     payload = {"@context": "https://schema.org", "@graph": graph}
-    script_text = '\n<script type="application/ld+json" id="track‑ld">' + json.dumps(payload, ensure_ascii=False, indent=2) + "</script>\n"
+    script_text = '\n<script type="application/ld+json" id="track-ld">' + json.dumps(payload, ensure_ascii=False, indent=2) + "</script>\n"
     new_html = page[:i] + LD_START + script_text + LD_END + page[j + len(LD_END):]
-    HTML.write_text(new_html, encoding="utf‑8")
+    write_atomic(HTML, new_html)
     return True
 
 
 def sync_llms(tracks: list[dict]) -> bool:
-    content = LLMS.read_text(encoding="utf‑8")
+    content = LLMS.read_text(encoding="utf-8")
     idx = content.find(TRACK_HEAD)
     if idx < 0:
         print("llms.txt 找不到曲目标题，跳过")
@@ -251,7 +276,7 @@ def sync_llms(tracks: list[dict]) -> bool:
         if t["link"]:
             lines_out.append(f"  link: {t['link']}")
         if t["cover_alt"]:
-            lines_out.append(f"  cover‑alt: {t['cover_alt']}")
+            lines_out.append(f"  cover-alt: {t['cover_alt']}")
         if t["en_line"]:
             lines_out.append(f"  en: {t['en_line']}")
         if t["zh_line"]:
@@ -259,12 +284,12 @@ def sync_llms(tracks: list[dict]) -> bool:
         lines_out.append("")
     new_part = "\n".join(lines_out)
     pre = content[:idx]
-    LLMS.write_text(pre + new_part, encoding="utf‑8")
+    write_atomic(LLMS, pre + new_part)
     return True
 
 
-def generate_rss(tracks: list[dict]):
-    now_dt = datetime.utcnow()
+def generate_rss(tracks: list[dict]) -> None:
+    now_dt = datetime.now(timezone.utc)
     build_date = now_dt.strftime("%a, %d %b %Y %H:%M:%S GMT")
     items = []
     for tr in tracks:
@@ -274,7 +299,7 @@ def generate_rss(tracks: list[dict]):
         if tr["cover_url"]:
             # RSS img alt 完全取自 songscatalog.txt 文件里原始 alt 内容
             desc_parts.append(
-                f'<img src="{html.escape(tr["cover_url"])}" alt="{html.escape(tr["cover_alt"])}" style="max‑width:400px;">'
+                f'<img src="{html.escape(tr["cover_url"])}" alt="{html.escape(tr["cover_alt"])}" style="max-width:400px;">'
             )
         if tr["en_line"]:
             desc_parts.append("<p>" + html.escape(tr["en_line"]) + "</p>")
@@ -287,7 +312,7 @@ def generate_rss(tracks: list[dict]):
 <description><![CDATA[{description}]]></description>
 </item>"""
         items.append(item)
-    rss = f'''<?xml version="1.0" encoding="UTF‑8"?>
+    rss = f'''<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
 <channel>
 <title>Miuseshare Music</title>
@@ -298,7 +323,28 @@ def generate_rss(tracks: list[dict]):
 </channel>
 </rss>
 '''
-    FEED_FILE.write_text(rss, encoding="utf‑8")
+    write_atomic(FEED_FILE, rss)
+
+
+def verify(tracks: list[dict]) -> None:
+    page = HTML.read_text(encoding="utf-8")
+    feed = FEED_FILE.read_text(encoding="utf-8")
+    llms = LLMS.read_text(encoding="utf-8")
+    checks = [
+        ("爬虫文本块", page.count(START) == 1 and page.count(END) == 1),
+        ("结构化数据标记", page.count(LD_START) == 1 and page.count(LD_END) == 1),
+        ("JSON-LD 曲目数", page.count('"MusicRecording"') == len(tracks)),
+        ("RSS item 数", feed.count("<item>") == len(tracks)),
+        ("llms 曲目数", llms.count("cover-alt:") == len(tracks)),
+    ]
+    bad = [name for name, ok in checks if not ok]
+    for name, ok in checks:
+        print(("  OK   " if ok else "  失败 ") + name)
+    print(f"字节：songlist.html {HTML.stat().st_size} / llms.txt {LLMS.stat().st_size} / feed.xml {FEED_FILE.stat().st_size}")
+    if bad:
+        print("自检未通过：", "、".join(bad))
+    else:
+        print("自检全部通过")
 
 
 def main():
@@ -309,6 +355,7 @@ def main():
     sync_jsonld(tracks)
     sync_llms(tracks)
     generate_rss(tracks)
+    verify(tracks)
     print("全部同步完成")
 
 
