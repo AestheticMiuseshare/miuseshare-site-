@@ -73,6 +73,7 @@ MB_GROUPS = {
     "Rustic Atmosphere": "568932ea-6db9-4c45-9871-7d3a4b525042",
     "Fado": "1e653599-eb18-4a5d-9229-44b5cc302863",
     "Isabel": "2c615bbb-1ace-4862-b0d4-baeaca2457d",
+    "Rive libre Rive romantique": "6eff7c00-faf0-4617-a7a9-cd4d170dfcbe",
 }
 
 # 专辑级 MusicBrainz 发行组：一张专辑一个 RG，专辑内所有曲目共用
