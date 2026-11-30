@@ -69,7 +69,19 @@ MB_GROUPS = {
     "Forest Awakening": "fb581100-f273-4bf9-8970-cfccb99fdc10",
     "Love From The Deep Sea": "0cd3df5c-c64f-43b6-bb1f-11e98d8f9b58",
     "Dreams Set Sail": "bb9ba559-bdcf-4811-89ab-470fba681da1",
-    "Flying Chariot": "39172119",
+    "Flying Chariot": "568932ea-6db9-4c45-9871-7d3a4b525042",
+    "Rustic Atmosphere": "568932ea-6db9-4c45-9871-7d3a4b525042",
+    "Fado": "1e653599-eb18-4a5d-9229-44b5cc302863",
+    "Isabel": "2c615bbb-1ace-4862-b0d4-baeaca2457d",
+}
+
+# 专辑级 MusicBrainz 发行组：一张专辑一个 RG，专辑内所有曲目共用
+# 留空表示尚未在 MusicBrainz 建条目，脚本会自动跳过
+ALBUM_GROUPS = {
+    "Oath of the Cold Stars": "58f8f9f0-331f-4c86-98b2-cfecdd2c0636",
+    "Forest Awakening": "fb581100-f273-4bf9-8970-cfccb99fdc10",
+    "Music Travelogue: Celtic Journey": "bb9ba559-bdcf-4811-89ab-470fba681da1",
+    "Music Travelogue: Pegasus Soaring": "",
 }
 
 DISCOGS_RELEASES = {
@@ -114,8 +126,23 @@ def write_atomic(path: Path, text: str) -> None:
         raise
 
 
+def normalize_text(raw: str) -> tuple[str, dict]:
+    """统一不可见/易混字符，保证输出与 MusicBrainz 标题逐字一致。"""
+    stat = {
+        "nbsp": raw.count("\u00a0"),
+        "u2011": raw.count("\u2011"),
+    }
+    raw = raw.replace("\u00a0", " ").replace("\u2011", "-")
+    raw = re.sub(r"[ \t]+,", ",", raw)
+    raw = re.sub(r"[ \t]{2,}", " ", raw)
+    return raw, stat
+
+
 def read_body() -> str:
     raw = TXT.read_text(encoding="utf-8").replace("\r\n", "\n")
+    raw, stat = normalize_text(raw)
+    if stat["nbsp"] or stat["u2011"]:
+        print(f"  规范化：NBSP {stat['nbsp']} → 空格，U+2011 {stat['u2011']} → ASCII 连字符")
     return raw.strip("\n")
 
 
@@ -127,11 +154,20 @@ def parse_tracks(body: str) -> list[dict]:
         if not lines:
             continue
         title = artist = genre = link = ""
+        album = ""
         cover_url = ""
         cover_alt = ""
         en_line = ""
         zh_line = ""
         idx = 0
+        # 块首标记：Single 或 Album:专辑名
+        for l in lines:
+            if l == "Single":
+                album = ""
+                break
+            if l.startswith("Album:"):
+                album = l[len("Album:"):].strip()
+                break
         # 匹配序号行 1. Title | Artist:xxx | genres
         while idx < len(lines):
             l = lines[idx]
@@ -183,6 +219,7 @@ def parse_tracks(body: str) -> list[dict]:
                 "title": title,
                 "artist": artist or "Miuseshare",
                 "genre": genre,
+                "album": album,
                 "link": link,
                 "cover_url": cover_url,
                 "cover_alt": cover_alt,
@@ -254,6 +291,12 @@ def sync_jsonld(tracks: list[dict]) -> bool:
         did = DISCOGS_RELEASES.get(name.strip())
         if did:
             sa.append("https://www.discogs.com/release/" + did)
+        # 专辑曲目共用所属专辑的发行组
+        alb_rg = ALBUM_GROUPS.get(tr.get("album", "").strip(), "")
+        if alb_rg:
+            rg_url = "https://musicbrainz.org/release-group/" + alb_rg
+            if rg_url not in sa:
+                sa.append(rg_url)
         if sa:
             rec["sameAs"] = sa
         graph.append(rec)
@@ -275,6 +318,8 @@ def sync_llms(tracks: list[dict]) -> bool:
         lines_out.append(f"- **{t['title']}**｜{t['artist']}｜{t['genre']}")
         if t["link"]:
             lines_out.append(f"  link: {t['link']}")
+        if t["album"]:
+            lines_out.append(f"  album: {t['album']}")
         if t["cover_alt"]:
             lines_out.append(f"  cover-alt: {t['cover_alt']}")
         if t["en_line"]:
