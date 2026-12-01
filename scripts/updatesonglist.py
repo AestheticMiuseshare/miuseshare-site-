@@ -3,7 +3,7 @@
 updatesonglist.py
 数据源：pages/songscatalog.txt
 完整解析单曲/专辑曲目，提取img中原生src与alt文本，保留文件自带alt输出至RSS；
-同步songlist.html、llms.txt、生成feed.xml RSS；
+同步songlist.html、llms.txt、生成feed.xml RSS（含稳定 guid 与 pubDate）；
 结束标记缺失时自动补回，写入采用原子替换，跑完自检并打印结果。
 """
 import html
@@ -12,7 +12,8 @@ import os
 import re
 import sys
 import tempfile
-from datetime import datetime, timezone
+import unicodedata
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -28,6 +29,7 @@ LD_START = "<!-- ===== 结构化数据 · 自动生成 ===== -->"
 LD_END = "<!-- ===== 结构化数据结束 ===== -->"
 
 SITE = "https://aestheticmiuseshare.github.io/miuseshare-site-/"
+CN_TZ = timezone(timedelta(hours=8))
 
 SAME_AS = [
     "https://musicbrainz.org/artist/e2bf6774-ffae-415e-9260-1236a8d764b6",
@@ -334,11 +336,60 @@ def sync_llms(tracks: list[dict]) -> bool:
     return True
 
 
+def slugify(title: str) -> str:
+    """把曲目标题转成稳定 slug，仅含 a-z 0-9 与连字符，用作 RSS 的 guid。
+
+    同一标题永远得到同一 slug，因此已发出的 guid 不会变动。
+    """
+    s = unicodedata.normalize("NFKD", title)
+    s = "".join(ch for ch in s if not unicodedata.combining(ch))
+    s = s.lower().replace("&", " and ")
+    s = re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+    return s or "track"
+
+
+def load_existing_pubdates() -> dict:
+    """读取现有 feed.xml 中 <link> → <pubDate> 的对应关系。
+
+    老曲目沿用原日期，避免每次构建都刷新成当天、把订阅者的条目反复变成未读。
+    """
+    if not FEED_FILE.exists():
+        return {}
+    try:
+        old = FEED_FILE.read_text(encoding="utf-8")
+    except OSError:
+        return {}
+    mapping = {}
+    for block in re.findall(r"<item>.*?</item>", old, re.S):
+        m_link = re.search(r"<link>(.*?)</link>", block, re.S)
+        m_date = re.search(r"<pubDate>(.*?)</pubDate>", block, re.S)
+        if m_link and m_date:
+            mapping[m_link.group(1).strip()] = m_date.group(1).strip()
+    return mapping
+
+
+def rfc822(dt: datetime) -> str:
+    """输出 RFC822 日期，固定 +0800 与 12:00:00 时间点。"""
+    return dt.strftime("%a, %d %b %Y 12:00:00 +0800")
+
+
 def generate_rss(tracks: list[dict]) -> None:
     now_dt = datetime.now(timezone.utc)
     build_date = now_dt.strftime("%a, %d %b %Y %H:%M:%S GMT")
+    now_cn = datetime.now(CN_TZ)
+    today_pub = rfc822(now_cn)
+    old_dates = load_existing_pubdates()
+    # feed 里一条日期都没有 → 首次初始化，按目录顺序每首相隔一天
+    first_build = not old_dates
+    total = len(tracks)
+    spread = [
+        (now_cn - timedelta(days=total - 1 - i)).replace(hour=12, minute=0, second=0, microsecond=0)
+        for i in range(total)
+    ] if first_build else []
+    used_slugs: dict[str, int] = {}
     items = []
-    for tr in tracks:
+    new_count = 0
+    for i, tr in enumerate(tracks):
         title = html.escape(tr["title"])
         link = html.escape(tr["link"]) if tr["link"] else SITE
         desc_parts = []
@@ -352,9 +403,22 @@ def generate_rss(tracks: list[dict]) -> None:
         if tr["zh_line"]:
             desc_parts.append("<p>" + html.escape(tr["zh_line"]) + "</p>")
         description = "".join(desc_parts)
+        slug = slugify(tr["title"])
+        if slug in used_slugs:
+            used_slugs[slug] += 1
+            slug = f"{slug}-{used_slugs[slug]}"
+        else:
+            used_slugs[slug] = 1
+        pub_date = old_dates.get(link)
+        if pub_date is None:
+            # 老曲目沿用原日期；首次初始化用逐日铺开的日期；之后新增的歌用当天
+            pub_date = rfc822(spread[i]) if first_build else today_pub
+            new_count += 1
         item = f"""<item>
 <title>{title}</title>
 <link>{link}</link>
+<guid isPermaLink="false">{slug}</guid>
+<pubDate>{pub_date}</pubDate>
 <description><![CDATA[{description}]]></description>
 </item>"""
         items.append(item)
@@ -370,6 +434,10 @@ def generate_rss(tracks: list[dict]) -> None:
 </rss>
 '''
     write_atomic(FEED_FILE, rss)
+    kept = len(tracks) - new_count
+    if first_build and total:
+        print(f"  首次初始化：{total} 条按目录顺序每首相隔一天，最早 {rfc822(spread[0])}，最新 {rfc822(spread[-1])}")
+    print(f"  RSS：新增 {new_count} 条，沿用原日期 {kept} 条")
 
 
 def verify(tracks: list[dict]) -> None:
@@ -381,6 +449,9 @@ def verify(tracks: list[dict]) -> None:
         ("结构化数据标记", page.count(LD_START) == 1 and page.count(LD_END) == 1),
         ("JSON-LD 曲目数", page.count('"MusicRecording"') == len(tracks)),
         ("RSS item 数", feed.count("<item>") == len(tracks)),
+        ("RSS guid 数与唯一性", feed.count("<guid ") == len(tracks) and
+         len(re.findall(r"<guid[^>]*>(.*?)</guid>", feed)) == len(set(re.findall(r"<guid[^>]*>(.*?)</guid>", feed)))),
+        ("RSS pubDate 数", feed.count("<pubDate>") == len(tracks)),
         ("llms 曲目数", llms.count("cover-alt:") == len(tracks)),
     ]
     bad = [name for name, ok in checks if not ok]
