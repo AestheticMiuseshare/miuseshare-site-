@@ -27,6 +27,19 @@ An independent art creator focused on artistic connotation and cultural heritage
 - [Substack](https://substack.com/@miuseshare)
 - [Medium](https://medium.com/@Miuseshare)
 
+## 页面 / Pages
+
+- [创作者简介](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/about-cn.html): Miuseshare 创作者简介：自学吉他、钢琴、萨克斯与摄影，跨文化世界音乐创作与教学。
+- [Creator Introduction](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/about-en.html): Miuseshare creator introduction: self-taught guitarist, pianist, saxophonist and photographer, cross-cultural world music composer and educator.
+- [个人艺术见解](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/perspective-cn.html): Miuseshare 个人艺术见解：音乐重层次协调与地域韵律，歌词承载思想与在地精神，影像诠释构图质感与情绪色彩，构建统一的三维审美体系。
+- [My Artistic Perspective](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/perspective-en.html): Miuseshare's artistic perspective: music is about coordination and regional meter; lyrics carry thought, feeling and the spirit of a place; imagery is about form, meaning and color.
+- [审美架构](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/asjg-cn.html): AestheticMiuseshare 审美架构：体系定位、三大支柱与适用范围。
+- [Aesthetic Architecture](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/asjg-en.html): AestheticMiuseshare Aesthetic Architecture: system positioning, three core pillars and applicable scope.
+- [审美词汇关联](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/asys-cn.html): AestheticMiuseshare 审美词汇关联：将这套三维一体创作体系的内部概念，转换为搜索引擎、AI与内容平台可识别的通用描述词汇，建立语义桥梁对接目标受众。
+- [Aesthetic Mapping](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/asys-en.html): AestheticMiuseshare aesthetic vocabulary association: translate the internal concepts of this three-dimensional creative system into general descriptive vocabulary recognizable by search engines, AI and content platforms, building a semantic bridge to reach the target audience.
+- [审美传播探索](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/asad-cn.html): 审美传播探索：依托个人审美见解、审美架构、审美词汇映射，建立互联网环境下适配音乐作品的跨平台审美分发与传播逻辑。
+- [Aesthetic Dissemination Exploration](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/asad-en.html): Aesthetic Dissemination Exploration: relying on personal artistic perspective, aesthetic framework and aesthetic vocabulary mapping to build cross-platform aesthetic distribution and communication logic for musical works on the internet.
+
 ## 曲目 / Tracks
 
 - [Shackles](https://song.link/s/0zRsSSJjkyZILkWoRnFoXs): world music, rap. 挣脱枷锁，释放灵魂，解脱自我。 Break the shackles, set the spirit free, then set myself free.
