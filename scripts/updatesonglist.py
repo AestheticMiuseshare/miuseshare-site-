@@ -25,6 +25,8 @@ FEED_FILE = ROOT / "feed.xml"
 START = "<!-- ===== 爬虫文本 · 改歌只改这一块 ===== -->"
 END = "<!-- ===== 爬虫文本结束 ===== -->"
 TRACK_HEAD = "## 曲目 / Tracks"
+LLMS_TITLE = "# Miuseshare"
+LLMS_QUOTE = "> 以音乐游记方式叙述世界各地的音乐与人文，融合图像与文字的独立艺术创作。"
 LD_START = "<!-- ===== 结构化数据 · 自动生成 ===== -->"
 LD_END = "<!-- ===== 结构化数据结束 ===== -->"
 
@@ -311,28 +313,35 @@ def sync_jsonld(tracks: list[dict]) -> bool:
 
 
 def sync_llms(tracks: list[dict]) -> bool:
+    """按 llmstxt.org 规范生成 llms.txt：H1 标题 + 引用摘要 + 每首一行“- [标题](链接): 描述”。"""
     content = LLMS.read_text(encoding="utf-8")
     idx = content.find(TRACK_HEAD)
     if idx < 0:
         print("llms.txt 找不到曲目标题，跳过")
         return False
+    head = content[:idx].strip("\n")
+    # 相关站点由“- 名称: 地址”改为 markdown 链接“- [名称](地址)”
+    head = re.sub(r"^- (.+?)\s*[:：]\s*(https?://\S+)$", r"- [\1](\2)", head, flags=re.M)
+    if not head.startswith("# "):
+        head = f"{LLMS_TITLE}\n\n{LLMS_QUOTE}\n\n{head}"
     lines_out = [TRACK_HEAD, ""]
     for t in tracks:
-        lines_out.append(f"- **{t['title']}**｜{t['artist']}｜{t['genre']}")
-        if t["link"]:
-            lines_out.append(f"  link: {t['link']}")
+        desc = []
+        if t["genre"]:
+            desc.append(t["genre"] + ".")
         if t["album"]:
-            lines_out.append(f"  album: {t['album']}")
-        if t["cover_alt"]:
-            lines_out.append(f"  cover-alt: {t['cover_alt']}")
-        if t["en_line"]:
-            lines_out.append(f"  en: {t['en_line']}")
+            desc.append(f"《{t['album']}》.")
         if t["zh_line"]:
-            lines_out.append(f"  zh: {t['zh_line']}")
-        lines_out.append("")
-    new_part = "\n".join(lines_out)
-    pre = content[:idx]
-    write_atomic(LLMS, pre + new_part)
+            desc.append(t["zh_line"])
+        if t["en_line"]:
+            desc.append(t["en_line"])
+        text = " ".join(desc).strip()
+        if t["link"]:
+            lines_out.append(f"- [{t['title']}]({t['link']}): {text}")
+        else:
+            lines_out.append(f"- {t['title']}: {text}")
+    new_part = "\n".join(lines_out).rstrip() + "\n"
+    write_atomic(LLMS, head + "\n\n" + new_part)
     return True
 
 
@@ -452,7 +461,9 @@ def verify(tracks: list[dict]) -> None:
         ("RSS guid 数与唯一性", feed.count("<guid ") == len(tracks) and
          len(re.findall(r"<guid[^>]*>(.*?)</guid>", feed)) == len(set(re.findall(r"<guid[^>]*>(.*?)</guid>", feed)))),
         ("RSS pubDate 数", feed.count("<pubDate>") == len(tracks)),
-        ("llms 曲目数", llms.count("cover-alt:") == len(tracks)),
+        ("llms 站点标题", llms.startswith("# ")),
+        ("llms 摘要", llms.count("\n> ") >= 1),
+        ("llms 曲目数", llms.split(TRACK_HEAD, 1)[-1].count("\n- [") == len(tracks)),
     ]
     bad = [name for name, ok in checks if not ok]
     for name, ok in checks:
