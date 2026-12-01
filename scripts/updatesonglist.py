@@ -25,6 +25,31 @@ FEED_FILE = ROOT / "feed.xml"
 START = "<!-- ===== 爬虫文本 · 改歌只改这一块 ===== -->"
 END = "<!-- ===== 爬虫文本结束 ===== -->"
 TRACK_HEAD = "## 曲目 / Tracks"
+PAGES_HEAD = "## 页面 / Pages"
+# 说明文字直接取自各页 <meta name="description">，页面改措辞时这里同步改
+PAGES = [
+    ("创作者简介", "pages/doc/about-cn.html",
+     "Miuseshare 创作者简介：自学吉他、钢琴、萨克斯与摄影，跨文化世界音乐创作与教学。"),
+    ("Creator Introduction", "pages/doc/about-en.html",
+     "Miuseshare creator introduction: self-taught guitarist, pianist, saxophonist and photographer, cross-cultural world music composer and educator."),
+    ("个人艺术见解", "pages/doc/perspective-cn.html",
+     "Miuseshare 个人艺术见解：音乐重层次协调与地域韵律，歌词承载思想与在地精神，影像诠释构图质感与情绪色彩，构建统一的三维审美体系。"),
+    ("My Artistic Perspective", "pages/doc/perspective-en.html",
+     "Miuseshare's artistic perspective: music is about coordination and regional meter; lyrics carry thought, feeling and the spirit of a place; imagery is about form, meaning and color."),
+    ("审美架构", "pages/doc/asjg-cn.html",
+     "AestheticMiuseshare 审美架构：体系定位、三大支柱与适用范围。"),
+    ("Aesthetic Architecture", "pages/doc/asjg-en.html",
+     "AestheticMiuseshare Aesthetic Architecture: system positioning, three core pillars and applicable scope."),
+    ("审美词汇关联", "pages/doc/asys-cn.html",
+     "AestheticMiuseshare 审美词汇关联：将这套三维一体创作体系的内部概念，转换为搜索引擎、AI与内容平台可识别的通用描述词汇，建立语义桥梁对接目标受众。"),
+    ("Aesthetic Mapping", "pages/doc/asys-en.html",
+     "AestheticMiuseshare aesthetic vocabulary association: translate the internal concepts of this three-dimensional creative system into general descriptive vocabulary recognizable by search engines, AI and content platforms, building a semantic bridge to reach the target audience."),
+    ("审美传播探索", "pages/doc/asad-cn.html",
+     "审美传播探索：依托个人审美见解、审美架构、审美词汇映射，建立互联网环境下适配音乐作品的跨平台审美分发与传播逻辑。"),
+    ("Aesthetic Dissemination Exploration", "pages/doc/asad-en.html",
+     "Aesthetic Dissemination Exploration: relying on personal artistic perspective, aesthetic framework and aesthetic vocabulary mapping to build cross-platform aesthetic distribution and communication logic for musical works on the internet."),
+]
+
 LLMS_TITLE = "# Miuseshare"
 LLMS_QUOTE = "> 以音乐游记方式叙述世界各地的音乐与人文，融合图像与文字的独立艺术创作。"
 LD_START = "<!-- ===== 结构化数据 · 自动生成 ===== -->"
@@ -313,17 +338,23 @@ def sync_jsonld(tracks: list[dict]) -> bool:
 
 
 def sync_llms(tracks: list[dict]) -> bool:
-    """按 llmstxt.org 规范生成 llms.txt：H1 标题 + 引用摘要 + 每首一行“- [标题](链接): 描述”。"""
+    """按 llmstxt.org 规范生成 llms.txt：H1 标题 + 引用摘要 + 页面分区 + 每首一行“- [标题](链接): 描述”。"""
     content = LLMS.read_text(encoding="utf-8")
     idx = content.find(TRACK_HEAD)
     if idx < 0:
         print("llms.txt 找不到曲目标题，跳过")
         return False
     head = content[:idx].strip("\n")
+    # 去掉上一轮写进来的页面分区，避免每次运行越叠越多
+    head = re.split(r"\n## 页面 / Pages\n.*?(?=\n## |\Z)", head, flags=re.S)[0].rstrip("\n")
     # 相关站点由“- 名称: 地址”改为 markdown 链接“- [名称](地址)”
     head = re.sub(r"^- (.+?)\s*[:：]\s*(https?://\S+)$", r"- [\1](\2)", head, flags=re.M)
     if not head.startswith("# "):
         head = f"{LLMS_TITLE}\n\n{LLMS_QUOTE}\n\n{head}"
+    pages = [PAGES_HEAD, ""]
+    for label, path, desc in PAGES:
+        pages.append(f"- [{label}]({SITE}{path}): {desc}")
+    head = head + "\n\n" + "\n".join(pages)
     lines_out = [TRACK_HEAD, ""]
     for t in tracks:
         desc = []
@@ -463,6 +494,7 @@ def verify(tracks: list[dict]) -> None:
         ("RSS pubDate 数", feed.count("<pubDate>") == len(tracks)),
         ("llms 站点标题", llms.startswith("# ")),
         ("llms 摘要", llms.count("\n> ") >= 1),
+        ("llms 页面数", llms.split(PAGES_HEAD, 1)[-1].split(TRACK_HEAD, 1)[0].count("\n- [") == len(PAGES)),
         ("llms 曲目数", llms.split(TRACK_HEAD, 1)[-1].count("\n- [") == len(tracks)),
     ]
     bad = [name for name, ok in checks if not ok]
