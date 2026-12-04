@@ -168,11 +168,54 @@ body{
         padding:16px 22px;
     }
 }
+.site-intro{
+    font-size:0.95rem;
+    line-height:1.6;
+    color:#555;
+    margin:10px 0 0;
+    max-width:78ch;
+    text-wrap:balance;
+}
 @keyframes orbitSpin{
     to{transform:rotate(360deg);}
 }
 </style>
 <link rel="alternate" type="application/rss+xml" title="Miuseshare" href="feed.xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#website",
+      "url": "https://aestheticmiuseshare.github.io/miuseshare-site-/",
+      "name": "Miuseshare",
+      "alternateName": "AestheticMiuseshare",
+      "description": "以音乐游记方式叙述世界各地的音乐与人文，融合图像与文字的独立艺术网站。",
+      "inLanguage": ["zh-CN", "en"],
+      "publisher": { "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare" }
+    },
+    {
+      "@type": "MusicGroup",
+      "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare",
+      "name": "Miuseshare",
+      "alternateName": "AestheticMiuseshare",
+      "description": "Miuseshare 是 AestheticMiuseshare 审美体系在音乐方向的创作者标识，以世界音乐为线索，把各地人文历史与传统音乐写成音乐游记。",
+      "genre": "World Music",
+      "url": "https://aestheticmiuseshare.github.io/miuseshare-site-/",
+      "sameAs": [
+        "https://musicbrainz.org/artist/e2bf6774-ffae-415e-9260-1236a8d764b6",
+        "https://open.spotify.com/artist/7vwb1kB95fV6RSojuJN516",
+        "https://music.apple.com/cn/artist/miuseshare/1896474705",
+        "https://music.amazon.com/artists/B0GX6T9FCY/miuseshare",
+        "https://youtube.com/channel/UC7-dcWv8guFznVXXn-ao3xw",
+        "https://www.discogs.com/artist/18539858-Miuseshare",
+        "https://on.soundcloud.com/i8S7mP7Zw6oxQs3vo6"
+      ]
+    }
+  ]
+}
+</script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "edcbce576d504bb8bd4a30b8d9b3335d"}'></script>
 </head>
 <body>
@@ -213,6 +256,7 @@ body{
 </svg>
   <h1 class="site-title">AestheticMiuseshare</h1>
   <p class="site-subtitle">审美体系定义 · Aesthetic Direction</p>
+  <p class="site-intro" lang="en">Using music to understand cultures and histories around the world.</p>
   <div class="divider"></div>
   <div class="group">
     <h2 class="group-title">目录与平台｜Catalog & Platforms</h2>
