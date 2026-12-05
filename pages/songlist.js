@@ -2,6 +2,7 @@ var _css = document.createElement('style');
 _css.textContent = '.track-block{margin-bottom:1.6rem;padding:1rem;border:1px solid #ddd;border-radius:12px}' +
 '.group-title-single{font-size:1.2rem;font-weight:bold;margin:2rem 0 .8rem;color:#222;scroll-margin-top:1rem}' +
 '.group-title-album{font-size:1.3rem;font-weight:bold;margin:2.2rem 0 1rem;color:#1a1a1a;border-bottom:1px solid #cccccc;padding-bottom:.4rem;scroll-margin-top:1rem}' +
+'.group-title-series{font-size:1.5rem;font-weight:bold;margin:2.8rem 0 1rem;color:#111;border-bottom:2px solid #cfcfcf;padding-bottom:.5rem;letter-spacing:.02em;scroll-margin-top:1rem}' +
 '.track-index{font-size:1rem;color:#222;font-weight:normal;margin-right:.25rem}' +
 '.track-name{font-size:1rem;font-weight:bold}' +
 '.track-meta{font-size:.88rem;color:#555;margin:.4rem 0 .8rem;word-break:break-word;overflow-wrap:break-word;line-height:1.5}' +
@@ -28,10 +29,7 @@ _css.textContent = '.track-block{margin-bottom:1.6rem;padding:1rem;border:1px so
 '.side-nav__foot{padding:8px 12px;border-top:1px solid #eee;display:flex;justify-content:space-between;align-items:center;gap:.5rem}' +
 '.side-nav__progress{font-size:.72rem;color:#888;font-variant-numeric:tabular-nums}' +
 '.side-nav__top{background:#f4f4f4;border:1px solid #ddd;border-radius:8px;color:#333;font-size:.78rem;padding:.3rem .6rem;cursor:pointer}' +
-'.side-quick{display:flex;gap:6px;padding:8px 8px 4px}' +
-'.side-quick button{flex:1;padding:9px 6px;border:1px solid #e2e2e2;border-radius:9px;background:#fcfcfc;font-size:.82rem;color:#333;font-family:inherit}' +
-'.side-quick button:active{background:#f0f0ee}' +
-'.nav-fab{position:fixed;right:16px;bottom:88px;z-index:59;width:42px;height:42px;border-radius:50%;background:#fff;border:1px solid #e5e7eb;box-shadow:0 6px 18px rgba(0,0,0,.1);display:none;align-items:center;justify-content:center;cursor:pointer;color:#333;font-size:1rem}' +
+'.side-quick{display:flex;gap:6px;padding:8px 8px 4px}' +'.side-quick button{flex:1;padding:9px 6px;border:1px solid #e2e2e2;border-radius:9px;background:#fcfcfc;font-size:.82rem;color:#333;font-family:inherit}' +'.side-quick button:active{background:#f0f0ee}' +'.nav-fab{position:fixed;right:16px;bottom:88px;z-index:59;width:42px;height:42px;border-radius:50%;background:#fff;border:1px solid #e5e7eb;box-shadow:0 6px 18px rgba(0,0,0,.1);display:none;align-items:center;justify-content:center;cursor:pointer;color:#333;font-size:1rem}' +
 '.nav-fab svg{width:20px;height:20px;display:block;transition:color .18s ease,transform .18s ease}' +
 '.nav-fab:hover{color:#1a1a1a}' +
 '.nav-fab:hover svg{transform:rotate(-6deg)}' +
@@ -195,11 +193,18 @@ function render(text){
       var t = tracks[ti];
       var key = t.mode + '|' + t.album;
       if(key !== lastKey){
+        if(t.mode === 'album' && !hasIds['album']){
+          var seriesDiv = document.createElement('div');
+          seriesDiv.className = 'group-title-series';
+          seriesDiv.id = 'travelogue';
+          seriesDiv.textContent = 'Music Travelogue';
+          wrap.appendChild(seriesDiv);
+        }
         var groupDiv = document.createElement('div');
         groupDiv.className = (t.mode === 'album') ? 'group-title-album' : 'group-title-single';
         groupDiv.textContent = groupTitle(t);
         if(!hasIds[t.mode]){
-          groupDiv.id = (t.mode === 'album') ? 'travelogue' : 'singles';
+          if(t.mode === 'single'){ groupDiv.id = 'singles'; }
           hasIds[t.mode] = true;
         }
         wrap.appendChild(groupDiv);
@@ -369,7 +374,7 @@ function buildNav(){
       var label = nameEl ? nameEl.textContent : ('Track '+idx);
       el.id = 'track-' + idx;
       entries.push({type:'track', label:label, el:el, num:groupNo});
-    }else if(el.classList && (el.classList.contains('group-title-single') || el.classList.contains('group-title-album'))){
+    }else if(el.classList && (el.classList.contains('group-title-single') || el.classList.contains('group-title-album') || el.classList.contains('group-title-series'))){
       groupNo = 0;
       entries.push({type:'group', label:el.textContent, el:el});
     }
