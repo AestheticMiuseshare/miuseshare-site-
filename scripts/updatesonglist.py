@@ -220,7 +220,7 @@ def parse_tracks(body: str) -> list[dict]:
                 idx += 1
                 break
             idx += 1
-        # 往后找链接、img、中英文歌词
+        # 往后找链接、img、中心句子
         while idx < len(lines):
             l = lines[idx]
             if l.lower().startswith("http") and not l.startswith("<img"):
@@ -237,11 +237,17 @@ def parse_tracks(body: str) -> list[dict]:
                     cover_alt = m_alt.group(1)
                 else:
                     cover_alt = title
-                # 下一行英文，再下一行中文
-                if idx + 1 < len(lines):
-                    en_line = lines[idx + 1]
-                if idx + 2 < len(lines):
-                    zh_line = lines[idx + 2]
+                # 封面之后的所有句子：按是否含 CJK 字符分组，不依赖行数（与 songlist.js 一致）
+                en_parts, zh_parts = [], []
+                for ln in lines[idx + 1:]:
+                    if ln.startswith("#"):
+                        continue
+                    if re.search(r"[\u4e00-\u9fff]", ln):
+                        zh_parts.append(ln)
+                    else:
+                        en_parts.append(ln)
+                en_line = " ".join(en_parts)
+                zh_line = " ".join(zh_parts)
                 break
             idx += 1
         if title:
