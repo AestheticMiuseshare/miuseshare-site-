@@ -44,7 +44,7 @@ An independent art creator focused on artistic connotation and cultural heritage
 
 - [Shackles](https://song.link/s/0zRsSSJjkyZILkWoRnFoXs): world music, rap. 挣脱枷锁，释放灵魂，解脱自我。 Break the shackles, set the spirit free, then set myself free.
 - [Fragrant Shoulder Beauty](https://song.link/s/6B044eLbIiTFBI5wdQqDGI): world music, Lofi. 以真心为光，以温柔为力量。 With true heart as light, tenderness as might.
-- [Wind in Your Ear](https://song.link/y/mEC4X383oyQ): world music, Pop. With you right here, I'm here to stay. I'll hold you close through the dark and light.
+- [Wind in Your Ear](https://song.link/y/mEC4X383oyQ): world music, Pop. 晨昏明暗之间，我将紧紧拥住你。 有你相伴在此，我便不会离去。 I'll hold you close through the dark and light. With you right here, I'm here to stay.
 - [Gentle Road](https://song.link/y/XzBzZFUw-uU): world music, EDM. 内心清朗自在，安然知足。 Free and clear inside, quietly satisfied.
 - [Silent Moves](https://song.link/y/puUZreAb46o): world music, Dance. 于动静之间，寻得属于自己的维度。 In the stillness of the movement, you find your own dimension.
 - [Dunhuang Apsaras Dance](https://song.link/s/5XvGr0TlHsMak1sYKF6kBr): world music, Dance. 转身一瞬间，远在天边。 One turn, far away I stand.
@@ -57,7 +57,7 @@ An independent art creator focused on artistic connotation and cultural heritage
 - [Starry Galaxy](https://song.link/s/2RRV4a9usncWKCJRXTmqex): world music, Ambient. 星河恒在，却非处处可见。 The galaxy stays forever, yet not every place can behold it.
 - [Spring Streamlight](https://song.link/s/4Z1B7TSRib31SQF5Pci6Hi): world music, Drone. 保护环境，守护水源。 Protect the Environment, Guard the Water Source.
 - [Wild Blackberry Thickets](https://song.link/s/2ZQXVY8lPJOJynrKEkM9Ai): world music, Country. 甜蜜的爱藏于荆棘藤蔓之后。 Sweet love hides behind thorny vines.
-- [Keep Steady](https://song.link/s/0DujenYM7cUZ3MbdziASEl): world music, Rap, Pop. Wisdom of the old professor lives within the pages. Keep steady, enrich yourself and make life more joyful.
+- [Keep Steady](https://song.link/s/0DujenYM7cUZ3MbdziASEl): world music, Rap, Pop. 守心自持，充盈自我，让生活更愉悦。书中自有老教授。 Keep steady, enrich yourself and make life more joyful. Wisdom of the old professor lives within the pages.
 - [Memories of the Sandbar](https://song.link/s/0GhzAu2YJu15jLvgCJ7fz1): world music, Chill. 沙洲易逝，浮生情短。 Fragile sandbar, fleeting love.
 - [Old Pal](https://song.link/s/7bYklBvC0LO9A71PqArfeh): world music, Rock. 时代浪潮更迭，迷途之人随波逐流。 Industry shifts, leaving lost souls adrift.
 - [False Crown](https://song.link/s/62HLAGZqHms1EEoRTLCUXS): world music, Rap, hip hop. 熄去战火，回归和平。 Put out the flames of war, reshape peace.
@@ -82,4 +82,4 @@ An independent art creator focused on artistic connotation and cultural heritage
 - [Rustic Atmosphere](https://song.link/s/1iHdBRIuJOPMr9qZRG5JRZ): FusionMusic,NarrativeFolk,AtmosphericWorld,ArtMusic. 《Music Travelogue: Pegasus Soaring》. 走过乡间田野，牧歌悠悠响起。 Walk through the country fields, pastoral songs ring gently.
 - [Fado](https://song.link/s/5qHjQDJ8dzBj48TsEWMlBR): FusionMusic,NarrativeFolk,AtmosphericWorld,ArtMusic. 《Music Travelogue: Pegasus Soaring》. 港湾回旋的歌声，是故人归期的期许。 Songs echo across the harbour, a longing for the beloved's return.
 - [Isabel](https://song.link/s/3DeO9YQwXZb0kQGpAS8mgQ): FusionMusic,NarrativeFolk,AtmosphericWorld,ArtMusic. 《Music Travelogue: Pegasus Soaring》. 真挚的爱情，也敌不过世俗的压力。 True love cannot withstand worldly pressure.
-- [Rive libre Rive romantique](https://song.link/s/0G61KpWRzNkGOwKopNfJKD): FusionMusic,NarrativeFolk,AtmosphericWorld,ArtMusic. 《Music Travelogue: Pegasus Soaring》. The Right Bank, romantic, tenderness abides here The Left Bank, free, the soul sets forth on its journey
+- [Rive libre Rive romantique](https://song.link/s/0G61KpWRzNkGOwKopNfJKD): FusionMusic,NarrativeFolk,AtmosphericWorld,ArtMusic. 《Music Travelogue: Pegasus Soaring》. 左岸自由，灵魂奔赴远行 右岸浪漫，温柔在此停驻 The Left Bank, free, the soul sets forth on its journey The Right Bank, romantic, tenderness abides here
