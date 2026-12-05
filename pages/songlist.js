@@ -1,7 +1,7 @@
 var _css = document.createElement('style');
 _css.textContent = '.track-block{margin-bottom:1.6rem;padding:1rem;border:1px solid #ddd;border-radius:12px}' +
-'.group-title-single{font-size:1.2rem;font-weight:bold;margin:2rem 0 .8rem;color:#222}' +
-'.group-title-album{font-size:1.3rem;font-weight:bold;margin:2.2rem 0 1rem;color:#1a1a1a;border-bottom:1px solid #cccccc;padding-bottom:.4rem}' +
+'.group-title-single{font-size:1.2rem;font-weight:bold;margin:2rem 0 .8rem;color:#222;scroll-margin-top:1rem}' +
+'.group-title-album{font-size:1.3rem;font-weight:bold;margin:2.2rem 0 1rem;color:#1a1a1a;border-bottom:1px solid #cccccc;padding-bottom:.4rem;scroll-margin-top:1rem}' +
 '.track-index{font-size:1rem;color:#222;font-weight:normal;margin-right:.25rem}' +
 '.track-name{font-size:1rem;font-weight:bold}' +
 '.track-meta{font-size:.88rem;color:#555;margin:.4rem 0 .8rem;word-break:break-word;overflow-wrap:break-word;line-height:1.5}' +
@@ -28,6 +28,9 @@ _css.textContent = '.track-block{margin-bottom:1.6rem;padding:1rem;border:1px so
 '.side-nav__foot{padding:8px 12px;border-top:1px solid #eee;display:flex;justify-content:space-between;align-items:center;gap:.5rem}' +
 '.side-nav__progress{font-size:.72rem;color:#888;font-variant-numeric:tabular-nums}' +
 '.side-nav__top{background:#f4f4f4;border:1px solid #ddd;border-radius:8px;color:#333;font-size:.78rem;padding:.3rem .6rem;cursor:pointer}' +
+'.side-quick{display:flex;gap:6px;padding:8px 8px 4px}' +
+'.side-quick button{flex:1;padding:9px 6px;border:1px solid #e2e2e2;border-radius:9px;background:#fcfcfc;font-size:.82rem;color:#333;font-family:inherit}' +
+'.side-quick button:active{background:#f0f0ee}' +
 '.nav-fab{position:fixed;right:16px;bottom:88px;z-index:59;width:42px;height:42px;border-radius:50%;background:#fff;border:1px solid #e5e7eb;box-shadow:0 6px 18px rgba(0,0,0,.1);display:none;align-items:center;justify-content:center;cursor:pointer;color:#333;font-size:1rem}' +
 '.nav-fab svg{width:20px;height:20px;display:block;transition:color .18s ease,transform .18s ease}' +
 '.nav-fab:hover{color:#1a1a1a}' +
@@ -186,6 +189,8 @@ function render(text){
     }).filter(function(t){return t.name || t.link;});
 
     var lastKey = null;
+    var hasIds = {};
+    var trackNo = 0;
     for(var ti = 0; ti < tracks.length; ti++){
       var t = tracks[ti];
       var key = t.mode + '|' + t.album;
@@ -193,8 +198,13 @@ function render(text){
         var groupDiv = document.createElement('div');
         groupDiv.className = (t.mode === 'album') ? 'group-title-album' : 'group-title-single';
         groupDiv.textContent = groupTitle(t);
+        if(!hasIds[t.mode]){
+          groupDiv.id = (t.mode === 'album') ? 'travelogue' : 'singles';
+          hasIds[t.mode] = true;
+        }
         wrap.appendChild(groupDiv);
         lastKey = key;
+        trackNo = 0;
       }
       var block = document.createElement('div');
       block.className = 'track-block';
@@ -221,7 +231,7 @@ function render(text){
       }
       var nameDiv = document.createElement('div');
       nameDiv.className = 'track-name';
-      nameDiv.textContent = (ti+1)+'. '+t.name;
+      nameDiv.textContent = (++trackNo)+'. '+t.name;
       block.appendChild(nameDiv);
 
       var metaDiv = document.createElement('div');
@@ -253,6 +263,7 @@ function render(text){
     }
     if(note) note.textContent = '';
     buildNav();
+    jumpToHash();
   }catch(e){
     if(note) note.textContent = '解析出错：' + e.message;
     console.error(e);
@@ -318,6 +329,13 @@ function toggleNav(){
   }
 }
 
+function jumpToHash(){
+  var id = (location.hash || '').replace(/^#/, '');
+  if(!id) return;
+  var el = document.getElementById(id);
+  if(!el) return;
+  setTimeout(function(){ scrollToEl(el); }, 80);
+}
 function scrollToEl(el){
   if(!el) return;
   var rect = el.getBoundingClientRect();
@@ -341,15 +359,18 @@ function buildNav(){
   var nodes = wrap.children;
   var entries = [];
   var idx = 0;
+  var groupNo = 0;
   for(var i=0;i<nodes.length;i++){
     var el = nodes[i];
     if(el.classList && el.classList.contains('track-block')){
       idx++;
+      groupNo++;
       var nameEl = el.querySelector('.track-name');
       var label = nameEl ? nameEl.textContent : ('Track '+idx);
       el.id = 'track-' + idx;
-      entries.push({type:'track', label:label, el:el, num:idx});
+      entries.push({type:'track', label:label, el:el, num:groupNo});
     }else if(el.classList && (el.classList.contains('group-title-single') || el.classList.contains('group-title-album'))){
+      groupNo = 0;
       entries.push({type:'group', label:el.textContent, el:el});
     }
   }
@@ -412,7 +433,27 @@ function buildNav(){
   foot.appendChild(prog);
   foot.appendChild(topBtn);
 
+  var singleCount = 0, travelCount = 0, seenAlbum = false;
+  entries.forEach(function(en){
+    if(en.type === 'group' && en.label.indexOf('Album') === 0) seenAlbum = true;
+    if(en.type === 'track'){ if(seenAlbum) travelCount++; else singleCount++; }
+  });
+  var quick = document.createElement('div');
+  quick.className = 'side-quick';
+  [{k:'singles', t:'单曲 · ' + singleCount}, {k:'travelogue', t:'音乐游记 · ' + travelCount}].forEach(function(q){
+    var qb = document.createElement('button');
+    qb.type = 'button';
+    qb.textContent = q.t;
+    qb.addEventListener('click', function(){
+      closeNav();
+      var target = document.getElementById(q.k);
+      setTimeout(function(){ scrollToEl(target); }, 60);
+    });
+    quick.appendChild(qb);
+  });
+
   nav.appendChild(head);
+  nav.appendChild(quick);
   nav.appendChild(list);
   nav.appendChild(foot);
   document.body.appendChild(nav);
