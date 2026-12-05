@@ -20,6 +20,7 @@ _css.textContent = '.track-block{margin-bottom:1.6rem;padding:1rem;border:1px so
 '.side-nav__close{display:none;background:none;border:none;color:#888;font-size:1.1rem;line-height:1;cursor:pointer;padding:0 2px}' +
 '.side-nav__list{flex:1;overflow-y:auto;padding:4px 8px 8px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}' +
 '.side-nav__group{font-size:.7rem;color:#999;margin:8px 4px 4px;letter-spacing:.04em}' +
+'.side-nav__group--series{font-size:.82rem;color:#111;font-weight:700;margin:14px 4px 6px;letter-spacing:.02em}' +
 '.side-nav__item{display:flex;align-items:center;gap:.45rem;width:100%;background:none;border:none;text-align:left;font-size:.78rem;color:#555;padding:.32rem .45rem;border-radius:8px;cursor:pointer;white-space:nowrap;overflow:hidden}' +
 '.side-nav__item:hover{background:#f4f5f7}' +
 '.side-nav__item.active{color:#1a1a1a;font-weight:600;background:#f1f2f4}' +
@@ -29,7 +30,12 @@ _css.textContent = '.track-block{margin-bottom:1.6rem;padding:1rem;border:1px so
 '.side-nav__foot{padding:8px 12px;border-top:1px solid #eee;display:flex;justify-content:space-between;align-items:center;gap:.5rem}' +
 '.side-nav__progress{font-size:.72rem;color:#888;font-variant-numeric:tabular-nums}' +
 '.side-nav__top{background:#f4f4f4;border:1px solid #ddd;border-radius:8px;color:#333;font-size:.78rem;padding:.3rem .6rem;cursor:pointer}' +
-'.side-quick{display:flex;gap:6px;padding:8px 8px 4px}' +'.side-quick button{flex:1;padding:9px 6px;border:1px solid #e2e2e2;border-radius:9px;background:#fcfcfc;font-size:.82rem;color:#333;font-family:inherit}' +'.side-quick button:active{background:#f0f0ee}' +'.nav-fab{position:fixed;right:16px;bottom:88px;z-index:59;width:42px;height:42px;border-radius:50%;background:#fff;border:1px solid #e5e7eb;box-shadow:0 6px 18px rgba(0,0,0,.1);display:none;align-items:center;justify-content:center;cursor:pointer;color:#333;font-size:1rem}' +
+'.side-quick{display:flex;gap:6px;padding:8px 8px 4px}' +
+'.side-quick button{flex:1;padding:7px 4px;border:1px solid #e2e2e2;border-radius:9px;background:#fcfcfc;color:#333;font-family:inherit;line-height:1.3}' +
+'.side-quick button:active{background:#f0f0ee}' +
+'.qc-cn{display:block;font-size:.82rem}' +
+'.qc-en{display:block;font-size:.64rem;color:#8a8a8a;margin-top:2px;letter-spacing:.02em}' +
+'.nav-fab{position:fixed;right:16px;bottom:88px;z-index:59;width:42px;height:42px;border-radius:50%;background:#fff;border:1px solid #e5e7eb;box-shadow:0 6px 18px rgba(0,0,0,.1);display:none;align-items:center;justify-content:center;cursor:pointer;color:#333;font-size:1rem}' +
 '.nav-fab svg{width:20px;height:20px;display:block;transition:color .18s ease,transform .18s ease}' +
 '.nav-fab:hover{color:#1a1a1a}' +
 '.nav-fab:hover svg{transform:rotate(-6deg)}' +
@@ -49,6 +55,15 @@ var wrap = document.querySelector('#wrap');
 var note = document.querySelector('#note');
 var TXT_URL = './songscatalog.txt';
 var FETCH_TIMEOUT = 12000;
+/* 专辑分类：写 Album:1:专辑名 表示 1 类；写 Album:专辑名 表示不分类
+   1 = 音乐游记，2 = 故事会；以后新增类别在这里加一行即可 */
+var SERIES_META = {
+  '1': {cn:'音乐游记', en:'Music Travelogue', id:'travelogue'},
+  '2': {cn:'故事会', en:'Story', id:'series-2'}
+};
+function seriesCn(num){ var m = SERIES_META[String(num)]; return m ? m.cn : ('系列 ' + num); }
+function seriesEn(num){ var m = SERIES_META[String(num)]; return m ? m.en : ('Series ' + num); }
+function seriesId(num){ var m = SERIES_META[String(num)]; return m ? m.id : ('series-' + num); }
 
 function stripIndex(s){
   return s.replace(/^\s*\d+\s*[.、)）]\s*/,'').trim();
@@ -68,6 +83,7 @@ function splitTags(line){
 function parseBlock(lines){
   var mode = 'single';
   var album = '';
+  var series = '';
   var waitAlbum = false;
   var hasMarker = false;
   var info = '';
@@ -84,7 +100,10 @@ function parseBlock(lines){
     if(amLine){
       mode = 'album';
       hasMarker = true;
-      album = amLine[1].trim();
+      var rawAlbum = amLine[1].trim();
+      var sm = rawAlbum.match(/^(\d+)\s*[:：]\s*(.+)$/);
+      if(sm){ series = sm[1]; album = sm[2].trim(); }
+      else { series = ''; album = rawAlbum; }
       waitAlbum = false;
       continue;
     }
@@ -154,7 +173,7 @@ function parseBlock(lines){
     if(unique.indexOf(tags[r]) === -1) unique.push(tags[r]);
   }
   tags = unique;
-  return {mode:mode, album:album, name:name, artist:artist, genre:genre, link:link, tags:tags, hasMarker:hasMarker, imgSrc:imgSrc, enPoem:enPoem, cnPoem:cnPoem};
+  return {mode:mode, album:album, series:series, name:name, artist:artist, genre:genre, link:link, tags:tags, hasMarker:hasMarker, imgSrc:imgSrc, enPoem:enPoem, cnPoem:cnPoem};
 }
 function groupTitle(track){
   if(track.mode === 'album'){
@@ -175,13 +194,20 @@ function render(text){
       .filter(function(b){return b.length;});
     var carryMode = 'single';
     var carryAlbum = '';
+    var carrySeries = '';
     var tracks = blocks.map(parseBlock).map(function(t){
       if(t.hasMarker){
         carryMode = t.mode;
+        if(t.mode === 'album' && t.album === carryAlbum){
+          t.series = carrySeries;            /* 同一张专辑，沿用前面的分类号 */
+        }else{
+          carrySeries = t.series;            /* 换专辑：用这一行写的分类号 */
+        }
         carryAlbum = t.album;
       }else{
         t.mode = carryMode;
         t.album = carryAlbum;
+        t.series = carrySeries;
       }
       return t;
     }).filter(function(t){return t.name || t.link;});
@@ -191,18 +217,23 @@ function render(text){
     var trackNo = 0;
     for(var ti = 0; ti < tracks.length; ti++){
       var t = tracks[ti];
-      var key = t.mode + '|' + t.album;
+      var key = t.mode + '|' + t.series + '|' + t.album;
       if(key !== lastKey){
-        if(t.mode === 'album' && !hasIds['album']){
+        if(t.mode === 'album' && t.series && !hasIds['s' + t.series]){
           var seriesDiv = document.createElement('div');
           seriesDiv.className = 'group-title-series';
-          seriesDiv.id = 'travelogue';
-          seriesDiv.textContent = 'Music Travelogue';
+          seriesDiv.id = seriesId(t.series);
+          seriesDiv.textContent = seriesEn(t.series);
           wrap.appendChild(seriesDiv);
+          hasIds['s' + t.series] = true;
         }
         var groupDiv = document.createElement('div');
         groupDiv.className = (t.mode === 'album') ? 'group-title-album' : 'group-title-single';
         groupDiv.textContent = groupTitle(t);
+        if(t.mode === 'album'){
+          groupDiv.setAttribute('data-album', t.album || '');
+          groupDiv.setAttribute('data-series', t.series || '');
+        }
         if(!hasIds[t.mode]){
           if(t.mode === 'single'){ groupDiv.id = 'singles'; }
           hasIds[t.mode] = true;
@@ -376,7 +407,7 @@ function buildNav(){
       entries.push({type:'track', label:label, el:el, num:groupNo});
     }else if(el.classList && (el.classList.contains('group-title-single') || el.classList.contains('group-title-album') || el.classList.contains('group-title-series'))){
       groupNo = 0;
-      entries.push({type:'group', label:el.textContent, el:el});
+      entries.push({type:'group', label:el.textContent, el:el, isSeries:el.classList.contains('group-title-series'), album:el.getAttribute('data-album') || '', series:el.getAttribute('data-series') || ''});
     }
   }
   if(!entries.length) return;
@@ -403,7 +434,7 @@ function buildNav(){
   entries.forEach(function(en){
     if(en.type === 'group'){
       var g = document.createElement('div');
-      g.className = 'side-nav__group';
+      g.className = en.isSeries ? 'side-nav__group side-nav__group--series' : 'side-nav__group';
       g.textContent = en.label;
       list.appendChild(g);
     }else{
@@ -438,17 +469,38 @@ function buildNav(){
   foot.appendChild(prog);
   foot.appendChild(topBtn);
 
-  var singleCount = 0, travelCount = 0, seenAlbum = false;
+  var singleCount = 0, curSeries = '', inSingle = false;
+  var seriesOrder = [], seriesCount = {};
   entries.forEach(function(en){
-    if(en.type === 'group' && en.label.indexOf('Album') === 0) seenAlbum = true;
-    if(en.type === 'track'){ if(seenAlbum) travelCount++; else singleCount++; }
+    if(en.type === 'group'){
+      curSeries = en.series || '';
+      inSingle = (en.label === 'Single');
+      if(curSeries && seriesOrder.indexOf(curSeries) === -1){
+        seriesOrder.push(curSeries);
+        seriesCount[curSeries] = 0;
+      }
+    }else if(en.type === 'track'){
+      if(inSingle) singleCount++;
+      else if(curSeries) seriesCount[curSeries]++;
+    }
   });
   var quick = document.createElement('div');
   quick.className = 'side-quick';
-  [{k:'singles', t:'单曲 · ' + singleCount}, {k:'travelogue', t:'音乐游记 · ' + travelCount}].forEach(function(q){
+  var quickItems = [{k:'singles', cn:'单曲 · ' + singleCount, en:'Singles'}];
+  seriesOrder.forEach(function(num){
+    quickItems.push({k:seriesId(num), cn:seriesCn(num) + ' · ' + seriesCount[num], en:seriesEn(num)});
+  });
+  quickItems.forEach(function(q){
     var qb = document.createElement('button');
     qb.type = 'button';
-    qb.textContent = q.t;
+    var cnSpan = document.createElement('span');
+    cnSpan.className = 'qc-cn';
+    cnSpan.textContent = q.cn;
+    var enSpan = document.createElement('span');
+    enSpan.className = 'qc-en';
+    enSpan.textContent = q.en;
+    qb.appendChild(cnSpan);
+    qb.appendChild(enSpan);
     qb.addEventListener('click', function(){
       closeNav();
       var target = document.getElementById(q.k);
