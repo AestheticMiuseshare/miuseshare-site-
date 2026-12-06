@@ -21,6 +21,11 @@ _css.textContent = '.track-block{margin-bottom:1.6rem;padding:1rem;border:1px so
 '.side-nav__list{flex:1;overflow-y:auto;padding:4px 8px 8px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}' +
 '.side-nav__group{font-size:.7rem;color:#999;margin:8px 4px 4px;letter-spacing:.04em}' +
 '.side-nav__group--series{font-size:.82rem;color:#111;font-weight:700;margin:14px 4px 6px;letter-spacing:.02em}' +
+'.side-sec{margin-bottom:2px}' +
+'.side-nav__group--toggle{display:block;width:100%;text-align:left;background:none;border:none;cursor:pointer;font-family:inherit;position:relative;padding-right:20px}' +
+'.side-nav__group--toggle:after{content:"▾";position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:.72rem;color:#aaa;line-height:1}' +
+'.side-nav__group--toggle.is-collapsed:after{content:"▸";color:#bbb}' +
+'.side-sec__body{padding-bottom:2px}' +
 '.side-nav__item{display:flex;align-items:center;gap:.45rem;width:100%;background:none;border:none;text-align:left;font-size:.78rem;color:#555;padding:.32rem .45rem;border-radius:8px;cursor:pointer;white-space:nowrap;overflow:hidden}' +
 '.side-nav__item:hover{background:#f4f5f7}' +
 '.side-nav__item.active{color:#1a1a1a;font-weight:600;background:#f1f2f4}' +
@@ -226,6 +231,7 @@ function render(text){
           var seriesDiv = document.createElement('div');
           seriesDiv.className = 'group-title-series';
           seriesDiv.id = seriesId(t.series);
+          seriesDiv.setAttribute('data-series', t.series);
           seriesDiv.textContent = seriesEn(t.series);
           wrap.appendChild(seriesDiv);
           hasIds['s' + t.series] = true;
@@ -434,12 +440,37 @@ function buildNav(){
   list.className = 'side-nav__list';
 
   navItems = [];
+  var sectionMap = {};
+  var curBody = list;
   entries.forEach(function(en){
     if(en.type === 'group'){
-      var g = document.createElement('div');
-      g.className = en.isSeries ? 'side-nav__group side-nav__group--series' : 'side-nav__group';
+      var sec = document.createElement('div');
+      sec.className = 'side-sec';
+      var g = document.createElement('button');
+      g.type = 'button';
+      g.className = 'side-nav__group side-nav__group--toggle' + (en.isSeries ? ' side-nav__group--series' : '');
       g.textContent = en.label;
-      list.appendChild(g);
+      g.setAttribute('data-label', en.label);
+      var body = document.createElement('div');
+      body.className = 'side-sec__body';
+      var startCollapsed = (en.label === 'Single');
+      body.style.display = startCollapsed ? 'none' : 'block';
+      g.classList.toggle('is-collapsed', startCollapsed);
+      g.setAttribute('aria-expanded', startCollapsed ? 'false' : 'true');
+      g.addEventListener('click', (function(bd, btn){
+        return function(){
+          var open = bd.style.display === 'none';
+          bd.style.display = open ? 'block' : 'none';
+          btn.classList.toggle('is-collapsed', !open);
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        };
+      })(body, g));
+      sec.appendChild(g);
+      sec.appendChild(body);
+      list.appendChild(sec);
+      if(en.el && en.el.id){ sectionMap[en.el.id] = {body:body, btn:g}; }
+      curBody = body;
+      en.btnRef = g;
     }else{
       var b = document.createElement('button');
       b.className = 'side-nav__item';
@@ -455,7 +486,7 @@ function buildNav(){
         closeNav();
         setTimeout(function(){ scrollToEl(en.el); }, 60);
       });
-      list.appendChild(b);
+      curBody.appendChild(b);
       navItems.push({el:en.el, btn:b});
     }
   });
@@ -487,6 +518,19 @@ function buildNav(){
       else if(curSeries) seriesCount[curSeries]++;
     }
   });
+  /* 组标题带上数量，折叠后也能看出有多少首 */
+  var lastGroup = null;
+  entries.forEach(function(en){
+    if(en.type === 'group'){ en._count = 0; lastGroup = en; }
+    else if(lastGroup){ lastGroup._count++; }
+  });
+  entries.forEach(function(en){
+    if(en.type !== 'group' || !en.btnRef) return;
+    var num = en.isSeries ? (seriesCount[en.series] || 0) : en._count;
+    en.btnRef.textContent = en.label + ' · ' + num;
+    en.btnRef.setAttribute('data-label', en.label + ' · ' + num);
+  });
+
   var quick = document.createElement('div');
   quick.className = 'side-quick';
   var quickItems = [{k:'singles', cn:'单曲 · ' + singleCount, en:'Singles'}];
@@ -507,6 +551,12 @@ function buildNav(){
     qb.addEventListener('click', function(){
       closeNav();
       var target = document.getElementById(q.k);
+      var sec = sectionMap[q.k];
+      if(sec && sec.body.style.display === 'none'){
+        sec.body.style.display = 'block';
+        sec.btn.classList.remove('is-collapsed');
+        sec.btn.setAttribute('aria-expanded','true');
+      }
       setTimeout(function(){ scrollToEl(target); }, 60);
     });
     quick.appendChild(qb);
@@ -580,6 +630,7 @@ function onNavScroll(){
   var current = null;
   for(var k=0;k<navItems.length;k++){
     var r = navItems[k].el.getBoundingClientRect();
+    if(!r.width && !r.height) continue;   /* 折叠中的条目不参与高亮 */
     if(r.top <= mid) current = navItems[k];
   }
   if(current){
