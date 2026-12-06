@@ -73,6 +73,7 @@ SAME_AS = [
 ]
 
 MB_GROUPS = {
+    "Nightfall": "28b6519c-8a20-4e87-b017-6881254b78d4",
     "Shackles": "d8719a71-d649-4b95-8dea-aad860a97dea",
     "Fragrant Shoulder Beauty": "2488326c-318f-4478-8dd8-b5626b1ce1fd",
     "Wind in Your Ear": "d911f556-df0a-4b92-9002-e8bc93db7ed9",
@@ -93,16 +94,10 @@ MB_GROUPS = {
     "Old Pal": "65fbeb53-a4f8-4ed9-9d96-1a0b8e89ad44",
     "False Crown": "af4c4069-3b89-41f9-b39d-d1ed9875ae2c",
     "Far From Home": "5df11353-523f-47c7-a331-2fe11a9f13b3",
-    "Hallowed Ground": "dc41e16c-ee1a-4852-8609-4e145f8800eb",
     "Oath of the Cold Stars": "58f8f9f0-331f-4c86-98b2-cfecdd2c0636",
     "Forest Awakening": "fb581100-f273-4bf9-8970-cfccb99fdc10",
     "Love From The Deep Sea": "0cd3df5c-c64f-43b6-bb1f-11e98d8f9b58",
     "Dreams Set Sail": "bb9ba559-bdcf-4811-89ab-470fba681da1",
-    "Flying Chariot": "568932ea-6db9-4c45-9871-7d3a4b525042",
-    "Rustic Atmosphere": "568932ea-6db9-4c45-9871-7d3a4b525042",
-    "Fado": "1e653599-eb18-4a5d-9229-44b5cc302863",
-    "Isabel": "2c615bbb-1ace-4862-b0d4-baeaca2457d",
-    "Rive libre Rive romantique": "6eff7c00-faf0-4617-a7a9-cd4d170dfcbe",
 }
 
 # 专辑级 MusicBrainz 发行组：一张专辑一个 RG，专辑内所有曲目共用
@@ -111,10 +106,11 @@ ALBUM_GROUPS = {
     "Oath of the Cold Stars": "58f8f9f0-331f-4c86-98b2-cfecdd2c0636",
     "Forest Awakening": "fb581100-f273-4bf9-8970-cfccb99fdc10",
     "Music Travelogue: Celtic Journey": "bb9ba559-bdcf-4811-89ab-470fba681da1",
-    "Music Travelogue: Pegasus Soaring": "",
+    "Music Travelogue: Pegasus Soaring": "568932ea-6db9-4c45-9871-7d3a4b525042",
 }
 
 DISCOGS_RELEASES = {
+    "Nightfall": "39246569",
     "Shackles": "39017531",
     "Fragrant Shoulder Beauty": "39017840",
     "Wind in Your Ear": "39017882",
@@ -196,7 +192,7 @@ def parse_tracks(body: str) -> list[dict]:
                 album = ""
                 break
             if l.startswith("Album:"):
-                album = l[len("Album:"):].strip()
+                album = re.sub(r"^\d+\s*[:：]\s*", "", l[len("Album:"):].strip())
                 break
         # 匹配序号行 1. Title | Artist:xxx | genres
         while idx < len(lines):
