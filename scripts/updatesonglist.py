@@ -107,6 +107,7 @@ ALBUM_GROUPS = {
     "Forest Awakening": "fb581100-f273-4bf9-8970-cfccb99fdc10",
     "Music Travelogue: Celtic Journey": "bb9ba559-bdcf-4811-89ab-470fba681da1",
     "Music Travelogue: Pegasus Soaring": "568932ea-6db9-4c45-9871-7d3a4b525042",
+    "Love From The Deep Sea": "0cd3df5c-c64f-43b6-bb1f-11e98d8f9b58",
 }
 
 DISCOGS_RELEASES = {
@@ -530,10 +531,38 @@ def verify(tracks: list[dict]) -> None:
         ("llms 页面数", llms.split(PAGES_HEAD, 1)[-1].split(TRACK_HEAD, 1)[0].count("\n- [") == len(PAGES)),
         ("llms 曲目数", llms.split(TRACK_HEAD, 1)[-1].count("\n- [") == len(tracks)),
     ]
+    # 专辑曲目必须挂上所属专辑的发行组：数量守恒查不出“某首少挂一条链接”
+    ld = re.search(r'<script type="application/ld\+json" id="track-ld">(.*?)</script>', page, re.S)
+    rec_rgs = {}
+    if ld:
+        try:
+            graph = json.loads(ld.group(1)).get("@graph", [])
+        except json.JSONDecodeError:
+            graph = []
+        for g in graph:
+            if g.get("@type") == "MusicRecording":
+                rec_rgs[g.get("name", "")] = [u.rsplit("/", 1)[-1] for u in g.get("sameAs", [])]
+    missing = []
+    for tr in tracks:
+        alb = tr.get("album", "").strip()
+        if not alb:
+            continue
+        want = ALBUM_GROUPS.get(alb, "")
+        if not want:
+            missing.append(tr["title"] + "（专辑名未进字典：" + alb + "）")
+        elif want not in rec_rgs.get(tr["title"], []):
+            missing.append(tr["title"])
+    bad_uuid = [k for k, v in ALBUM_GROUPS.items() if v and not re.fullmatch(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", v)]
+    checks.append(("专辑曲目挂发行组", not missing))
+    checks.append(("专辑字典 UUID 格式", not bad_uuid))
     bad = [name for name, ok in checks if not ok]
     for name, ok in checks:
         print(("  OK   " if ok else "  失败 ") + name)
     print(f"字节：songlist.html {HTML.stat().st_size} / llms.txt {LLMS.stat().st_size} / feed.xml {FEED_FILE.stat().st_size}")
+    if missing:
+        print("  缺发行组链接：" + "、".join(missing))
+    if bad_uuid:
+        print("  专辑字典 UUID 格式错误：" + "、".join(bad_uuid))
     if bad:
         print("自检未通过：", "、".join(bad))
     else:
