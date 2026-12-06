@@ -26,7 +26,7 @@ START = "<!-- ===== 爬虫文本 · 改歌只改这一块 ===== -->"
 END = "<!-- ===== 爬虫文本结束 ===== -->"
 TRACK_HEAD = "## 曲目 / Tracks"
 PAGES_HEAD = "## 页面 / Pages"
-# 说明文字直接取自各页 <meta name="description">，页面改措辞时这里同步改
+# 说明文字默认值；运行时优先读取各页 <meta name="description">，这里只是读取失败时的兜底
 PAGES = [
     ("创作者简介", "pages/doc/about-cn.html",
      "Miuseshare 创作者简介：自学吉他、钢琴、萨克斯与摄影，跨文化世界音乐创作与教学。"),
@@ -150,6 +150,31 @@ def write_atomic(path: Path, text: str) -> None:
         if os.path.exists(tmp):
             os.remove(tmp)
         raise
+
+
+_DESC_PATTERNS = (
+    (re.compile(r'<meta[^>]+name=(["\'])description\1[^>]*content=(["\'])(.*?)\2', re.I | re.S), 3),
+    (re.compile(r'<meta[^>]+content=(["\'])(.*?)\1[^>]*name=(["\'])description\3', re.I | re.S), 2),
+)
+
+
+def page_desc(path: str, fallback: str) -> str:
+    """运行时直接读页面里的 meta description，读不到才退回 PAGES 常量。
+
+    这样页面措辞只有页面一个来源，不再需要改脚本同步；返回单行文本。
+    """
+    try:
+        text = (ROOT / path).read_text(encoding="utf-8")
+    except OSError:
+        return fallback
+    for pat, gi in _DESC_PATTERNS:
+        m = pat.search(text)
+        if m:
+            d = html.unescape(m.group(gi)).strip()
+            d = re.sub(r"\s+", " ", d)
+            if d:
+                return d
+    return fallback
 
 
 def normalize_text(raw: str) -> tuple[str, dict]:
@@ -354,8 +379,14 @@ def sync_llms(tracks: list[dict]) -> bool:
     if not head.startswith("# "):
         head = f"{LLMS_TITLE}\n\n{LLMS_QUOTE}\n\n{head}"
     pages = [PAGES_HEAD, ""]
+    drift = 0
     for label, path, desc in PAGES:
-        pages.append(f"- [{label}]({SITE}{path}): {desc}")
+        live = page_desc(path, desc)
+        if live != desc:
+            drift += 1
+        pages.append(f"- [{label}]({SITE}{path}): {live}")
+    if drift:
+        print(f"  页面描述与常量不一致：{drift} 条（已按页面内容输出）")
     head = head + "\n\n" + "\n".join(pages)
     lines_out = [TRACK_HEAD, ""]
     for t in tracks:
