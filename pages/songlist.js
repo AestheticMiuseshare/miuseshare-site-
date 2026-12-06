@@ -212,6 +212,9 @@ function render(text){
       return t;
     }).filter(function(t){return t.name || t.link;});
 
+    /* 单曲统一排在前面，编号连续；避免末尾追加的单曲另起一组、从 1 重数 */
+    tracks = tracks.filter(function(t){return t.mode !== 'album';}).concat(tracks.filter(function(t){return t.mode === 'album';}));
+
     var lastKey = null;
     var hasIds = {};
     var trackNo = 0;
