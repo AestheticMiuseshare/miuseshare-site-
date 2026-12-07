@@ -11,7 +11,8 @@
   window.__msShareCollect = true;
 
   var API = 'https://miuseshare.miuseshare.workers.dev';
-  var LIKED_KEY = 'miuseshare:like:' + location.pathname;
+  /* 全站一个标记：在任意页面点过，其他页面心形也保持已点状态 */
+  var LIKED_KEY = 'miuseshare:like';
 
   var ICON_SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
   var ICON_HEART = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.6-7-9.4A3.9 3.9 0 0 1 12 7.6 3.9 3.9 0 0 1 19 10.6C19 15.4 12 20 12 20z"/></svg>';
