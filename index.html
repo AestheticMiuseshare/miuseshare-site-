@@ -167,16 +167,109 @@ body{
         padding:16px 22px;
     }
 }
-.site-intro{
-    font-size:0.95rem;
-    line-height:1.6;
-    color:#555;
+.intro-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
     margin:10px 0 0;
-    max-width:78ch;
-    text-wrap:balance;
+}
+.site-intro{
+    flex:1 1 auto;
+    min-width:0;
+    font-size:clamp(13px,3.7vw,15.2px);
+    line-height:34px;
+    color:#555;
+    margin:0;
+}
+.il{
+    display:block;
+    white-space:nowrap;
 }
 @keyframes orbitSpin{
     to{transform:rotate(360deg);}
+}
+/* ===== 蝴蝶语音卡片 ===== */
+.voice-card{
+    flex:0 0 auto;
+    margin:0;
+    position:relative;
+    padding:4px 2px;
+    border:none;
+    background:transparent;
+    display:flex;
+    align-items:center;
+    gap:0;
+    box-sizing:border-box;
+}
+.voice-inner{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+.voice-butterfly{
+    width:30px;
+    height:30px;
+    flex:0 0 30px;
+    display:block;
+    transition:opacity .55s ease,width .55s ease,flex-basis .55s ease;
+}
+.voice-butterfly.is-gone{
+    opacity:0;
+    width:0;
+    flex-basis:0;
+}
+.voice-dots{
+    flex:0 0 5px;
+    height:64px;
+    padding:12.5px 0;
+    margin:0 6px 0 5px;
+    box-sizing:border-box;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    align-items:center;
+}
+.vl{
+    width:5px;
+    height:5px;
+    border-radius:50%;
+    background:#3366dd;
+}
+
+.voice-right{
+    position:relative;
+    flex:0 0 auto;
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+    align-items:flex-start;
+}
+.voice-btn{
+    border:none;
+    display:flex;
+    align-items:center;
+    height:30px;
+    background:#e9eefb;
+    color:#2f3d5c;
+    border-radius:9px;
+    padding:0 12px;
+    font-size:11px;
+    line-height:1.2;
+    font-family:inherit;
+    cursor:pointer;
+    white-space:nowrap;
+    -webkit-tap-highlight-color:transparent;
+    transition:background .18s ease,color .18s ease;
+}
+.voice-btn:hover{background:#dde6f9;color:#3366dd}
+.voice-btn.is-on{background:#d6e2f8;color:#3366dd}
+@media (pointer: fine) and (hover: hover) and (min-width:768px) and (min-height:600px) and (min-aspect-ratio: 1/2){
+    .voice-card{
+        padding:8px 2px;
+    }
+    .voice-dots{margin:0 10px 0 8px}
+    .voice-btn{font-size:12px;padding:0 14px}
 }
 </style>
 <link rel="alternate" type="application/rss+xml" title="Miuseshare" href="feed.xml">
@@ -256,7 +349,40 @@ body{
 </svg>
   <h1 class="site-title">AestheticMiuseshare</h1>
   <p class="site-subtitle">审美体系定义 · Aesthetic Direction</p>
-  <p class="site-intro" lang="en">Using music to understand cultures and histories around the world.</p>
+  <div class="intro-row">
+  <p class="site-intro" lang="en"><span class="il">Musical culture and</span><span class="il">history worldwide.</span></p>
+  <div class="voice-card">
+    <div class="voice-inner">
+    <svg class="voice-butterfly" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs><style>
+        .vc-lw{transform-origin:24px 19px;animation:vc-lw .6s ease-in-out infinite alternate}
+        .vc-rw{transform-origin:24px 19px;animation:vc-rw .6s ease-in-out infinite alternate}
+        .vc-ld{transform-origin:24px 26px;animation:vc-ld .68s ease-in-out infinite alternate}
+        .vc-rd{transform-origin:24px 26px;animation:vc-rd .68s ease-in-out infinite alternate}
+        @keyframes vc-lw{from{transform:rotate(0deg)}to{transform:rotate(-12deg)}}
+        @keyframes vc-rw{from{transform:rotate(0deg)}to{transform:rotate(12deg)}}
+        @keyframes vc-ld{from{transform:rotate(0deg)}to{transform:rotate(-9deg)}}
+        @keyframes vc-rd{from{transform:rotate(0deg)}to{transform:rotate(9deg)}}
+      </style></defs>
+      <path class="vc-lw" d="M24 17 C16 8 8 4 4 12 C2 20 8 27 14 26 C19 25 22 22 24 19 Z" fill="#2299ff" stroke="#084488" stroke-width="0.8"/>
+      <path class="vc-rw" d="M24 17 C32 8 40 4 44 12 C46 20 40 27 34 26 C29 25 26 22 24 19 Z" fill="#2299ff" stroke="#084488" stroke-width="0.8"/>
+      <path class="vc-ld" d="M24 26 C17 34 11 37 9 33 C8 29 15 25 20 24 C22 24 23 25 24 26 Z" fill="#1177dd" stroke="#084488" stroke-width="0.8"/>
+      <path class="vc-rd" d="M24 26 C31 34 37 37 39 33 C40 29 33 25 28 24 C26 24 25 25 24 26 Z" fill="#1177dd" stroke="#084488" stroke-width="0.8"/>
+      <path d="M24 13 L24 34" stroke="#083366" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M24 13 C20 8 17 7 15 9" stroke="#083366" stroke-width="0.7" fill="none" stroke-linecap="round"/>
+      <path d="M24 13 C28 8 31 7 33 9" stroke="#083366" stroke-width="0.7" fill="none" stroke-linecap="round"/>
+    </svg>
+    <div class="voice-dots" aria-hidden="true">
+      <span class="vl"></span>
+      <span class="vl"></span>
+    </div>
+    <div class="voice-right">
+      <button type="button" class="voice-btn" data-lang="cn">点我，听我说。</button>
+      <button type="button" class="voice-btn" data-lang="en">Click me, hear me.</button>
+    </div>
+    </div>
+  </div>
+  </div>
   <div class="divider"></div>
   <div class="group">
     <h2 class="group-title">目录与平台｜Catalog & Platforms</h2>
@@ -328,6 +454,52 @@ body{
     </div>
   </div>
 </div>
+<audio id="audioCn" src="assets/audio/greeting-cn.mp3" preload="auto"></audio>
+<audio id="audioEn" src="assets/audio/greeting-en.mp3" preload="auto"></audio>
+<script>
+(function(){
+  var aCn = document.getElementById('audioCn');
+  var aEn = document.getElementById('audioEn');
+  var bCn = document.querySelector('[data-lang="cn"]');
+  var bEn = document.querySelector('[data-lang="en"]');
+  var bt  = document.querySelector('.voice-butterfly');
+  var btns = document.querySelectorAll('.voice-btn');
+  var cur = null;
+
+  function stopAll(){
+    aCn.pause(); aEn.pause();
+    aCn.currentTime = 0; aEn.currentTime = 0;
+    cur = null;
+  }
+  function clearMark(){
+    for(var i=0;i<btns.length;i++) btns[i].classList.remove('is-on');
+  }
+  function foldButterfly(){
+    if(bt && !bt.classList.contains('is-gone')) bt.classList.add('is-gone');
+  }
+  function play(a, btn){
+    var wasSelf = (cur === a) && !a.paused;
+    stopAll();
+    clearMark();
+    if(wasSelf) return;
+    btn.classList.add('is-on');
+    cur = a;
+    a.onended = function(){
+      btn.classList.remove('is-on');
+      cur = null;
+      foldButterfly();
+    };
+    var p = a.play();
+    if(p && p.catch) p.catch(function(e){ console.log('play blocked', e); });
+  }
+  if(bCn) bCn.addEventListener('click', function(){ play(aCn, this); });
+  if(bEn) bEn.addEventListener('click', function(){ play(aEn, this); });
+  window.addEventListener('pagehide', function(){ stopAll(); clearMark(); foldButterfly(); });
+  document.addEventListener('visibilitychange', function(){
+    if(document.hidden){ stopAll(); clearMark(); }
+  });
+})();
+</script>
 <script src="assets/share-collect.js" defer></script>
 </body>
 </html>
