@@ -212,12 +212,6 @@ body{
     height:30px;
     flex:0 0 30px;
     display:block;
-    transition:opacity .55s ease,width .55s ease,flex-basis .55s ease;
-}
-.voice-butterfly.is-gone{
-    opacity:0;
-    width:0;
-    flex-basis:0;
 }
 .voice-dots{
     flex:0 0 5px;
@@ -462,7 +456,6 @@ body{
   var aEn = document.getElementById('audioEn');
   var bCn = document.querySelector('[data-lang="cn"]');
   var bEn = document.querySelector('[data-lang="en"]');
-  var bt  = document.querySelector('.voice-butterfly');
   var btns = document.querySelectorAll('.voice-btn');
   var cur = null;
 
@@ -474,9 +467,6 @@ body{
   function clearMark(){
     for(var i=0;i<btns.length;i++) btns[i].classList.remove('is-on');
   }
-  function foldButterfly(){
-    if(bt && !bt.classList.contains('is-gone')) bt.classList.add('is-gone');
-  }
   function play(a, btn){
     var wasSelf = (cur === a) && !a.paused;
     stopAll();
@@ -487,14 +477,13 @@ body{
     a.onended = function(){
       btn.classList.remove('is-on');
       cur = null;
-      foldButterfly();
     };
     var p = a.play();
     if(p && p.catch) p.catch(function(e){ console.log('play blocked', e); });
   }
   if(bCn) bCn.addEventListener('click', function(){ play(aCn, this); });
   if(bEn) bEn.addEventListener('click', function(){ play(aEn, this); });
-  window.addEventListener('pagehide', function(){ stopAll(); clearMark(); foldButterfly(); });
+  window.addEventListener('pagehide', function(){ stopAll(); clearMark(); });
   document.addEventListener('visibilitychange', function(){
     if(document.hidden){ stopAll(); clearMark(); }
   });
