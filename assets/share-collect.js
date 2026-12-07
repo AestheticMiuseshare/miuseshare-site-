@@ -1,4 +1,4 @@
-/* 分享 + 点赞（点赞数记录在 Cloudflare Worker + KV，页面不显示）
+/* 分享 + 点赞（点赞数记录在 Cloudflare Worker + KV，全站共用一个总数，页面不显示）
  * 用法：在页面 </body> 前加一行
  *   根目录页：<script src="assets/share-collect.js" defer></script>
  *   pages/：  <script src="../assets/share-collect.js" defer></script>
@@ -17,13 +17,9 @@
   var ICON_HEART = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.6-7-9.4A3.9 3.9 0 0 1 12 7.6 3.9 3.9 0 0 1 19 10.6C19 15.4 12 20 12 20z"/></svg>';
   var ICON_HEART_ON = '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.6-7-9.4A3.9 3.9 0 0 1 12 7.6 3.9 3.9 0 0 1 19 10.6C19 15.4 12 20 12 20z"/></svg>';
 
-  /* 同一条页面在 GitHub Pages 与 workers.dev 上算出同一个计数键
-     /miuseshare-site-/ 、/miuseshare-site-/index.html 、/ 都归到 index */
+  /* 全站共用同一个计数键，不论从哪个页面点赞都累加到总数 */
   function likeKey() {
-    var p = location.pathname.replace(/^\/miuseshare-site-/, '');
-    p = p.replace(/index\.html$/, '');
-    p = p.replace(/^\/+/, '').replace(/\/+$/, '');
-    return p || 'index';
+    return 'total';
   }
 
   function readLiked() {
