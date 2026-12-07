@@ -37,7 +37,7 @@ An independent art creator focused on artistic connotation and cultural heritage
 - [Aesthetic Architecture](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/asjg-en.html): AestheticMiuseshare Aesthetic Architecture: system positioning, three core pillars and applicable scope.
 - [审美词汇关联](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/asys-cn.html): AestheticMiuseshare 审美词汇关联：将这套三维一体创作体系的内部概念，转换为搜索引擎、AI与内容平台可识别的通用描述词汇，建立语义桥梁对接目标受众。
 - [Aesthetic Mapping](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/asys-en.html): AestheticMiuseshare aesthetic vocabulary association: translate the internal concepts of this three-dimensional creative system into general descriptive vocabulary recognizable by search engines, AI and content platforms, building a semantic bridge to reach the target audience.
-- [审美传播探索](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/asad-cn.html): 审美传播探索：依托个人审美见解、审美架构、审美词汇映射，建立互联网环境下适配音乐作品的跨平台审美分发与传播逻辑。
+- [审美传播探索](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/asad-cn.html): 审美传播探索：依靠个人艺术见解、审美架构与审美词汇关联，为互联网音乐作品建立跨平台审美分发与沟通逻辑。
 - [Aesthetic Dissemination Exploration](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/asad-en.html): Aesthetic Dissemination Exploration: relying on personal artistic perspective, aesthetic framework and aesthetic vocabulary mapping to build cross-platform aesthetic distribution and communication logic for musical works on the internet.
 
 ## 曲目 / Tracks
