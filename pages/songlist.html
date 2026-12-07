@@ -33,6 +33,20 @@ and (min-aspect-ratio: 1/2)
 </style>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "edcbce576d504bb8bd4a30b8d9b3335d"}'></script><!-- End Cloudflare Web Analytics -->
 <link rel="icon" type="image/svg+xml" href="/miuseshare-site-/favicon.svg">
+<style>
+/* 仅本页：把底部浮动的分享/点赞圆钮改成贴底实底栏，滚动时不再压住曲目标签行 */
+@media (max-width: 900px) {
+  body .ms-actions:not(.is-inline) {
+    left: 0; right: 0; width: 100%; transform: none;
+    bottom: 0; justify-content: center; gap: 24px;
+    padding: 9px 0 calc(9px + env(safe-area-inset-bottom, 0px));
+    background: rgba(255,255,255,.96);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border-top: 1px solid #e8e8e8;
+    box-sizing: border-box;
+  }
+}
+</style>
 </head>
 <body>
 <h1 class="site-title">歌曲目录</h1>
