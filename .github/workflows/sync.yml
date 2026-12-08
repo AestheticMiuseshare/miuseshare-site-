@@ -39,4 +39,5 @@ jobs:
           files=$(git diff --cached --name-only | tr '\n' ' ')
           files="${files% }"
           git commit -m "Auto sync: ${files}"
+          git pull --rebase origin main
           git push
