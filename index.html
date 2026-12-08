@@ -66,6 +66,7 @@ body{
 }
 .group-title{
     font-size:clamp(20px,4.8vw,26px);
+    white-space:nowrap;
     font-weight:900;
     margin:18px 0 10px;
     line-height:1.1;
@@ -170,42 +171,22 @@ body{
 .intro-row{
     display:flex;
     align-items:center;
-    justify-content:space-between;
+    justify-content:center;
     gap:10px;
-    margin:10px 0 0;
+    margin:14px 0 0;
 }
 .site-intro{
-    flex:1 1 auto;
-    min-width:0;
     font-size:clamp(13px,3.7vw,15.2px);
-    line-height:34px;
+    line-height:1.35;
     color:#555;
-    margin:0;
+    margin:8px 0 0;
 }
-.il{
-    display:block;
-    white-space:nowrap;
-}
-@keyframes orbitSpin{
-    to{transform:rotate(360deg);}
-}
-/* ===== 蝴蝶语音卡片 ===== */
+/* ===== 蝴蝶语音排：按钮 · 蓝点 · 蝴蝶 · 蓝点 · 按钮 ===== */
 .voice-card{
-    flex:0 0 auto;
-    margin:0;
-    position:relative;
-    padding:4px 2px;
-    border:none;
-    background:transparent;
-    display:flex;
-    align-items:center;
-    gap:0;
-    box-sizing:border-box;
-}
-.voice-inner{
     display:flex;
     align-items:center;
     justify-content:center;
+    gap:10px;
 }
 .voice-butterfly{
     width:30px;
@@ -213,31 +194,12 @@ body{
     flex:0 0 30px;
     display:block;
 }
-.voice-dots{
-    flex:0 0 5px;
-    height:64px;
-    padding:12.5px 0;
-    margin:0 6px 0 5px;
-    box-sizing:border-box;
-    display:flex;
-    flex-direction:column;
-    justify-content:space-between;
-    align-items:center;
-}
 .vl{
-    width:5px;
-    height:5px;
+    width:6px;
+    height:6px;
     border-radius:50%;
     background:#3366dd;
-}
-
-.voice-right{
-    position:relative;
-    flex:0 0 auto;
-    display:flex;
-    flex-direction:column;
-    gap:4px;
-    align-items:flex-start;
+    flex:0 0 6px;
 }
 .voice-btn{
     border:none;
@@ -258,12 +220,45 @@ body{
 }
 .voice-btn:hover{background:#dde6f9;color:#3366dd}
 .voice-btn.is-on{background:#d6e2f8;color:#3366dd}
+
+/* ===== 用声音来画画 ===== */
+.spectrum-card{
+    margin:14px 0 0;
+    padding:8px 16px 12px;
+    border:1px solid #e8e8e8;
+    border-radius:16px;
+    background:#fff;
+}
+.spectrum-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    padding:0 0 6px;
+}
+.spectrum-title{
+    font-size:13px;
+    color:#3a4152;
+}
+.spectrum-meta{
+    font-size:11px;
+    color:#9aa0ae;
+    white-space:nowrap;
+}
+#spectrumCanvas{
+    display:block;
+    width:100%;
+    height:93px;
+    background:#f4f7fb;
+    border-radius:6px;
+}
+@keyframes orbitSpin{
+    to{transform:rotate(360deg);}
+}
 @media (pointer: fine) and (hover: hover) and (min-width:768px) and (min-height:600px) and (min-aspect-ratio: 1/2){
-    .voice-card{
-        padding:8px 2px;
-    }
-    .voice-dots{margin:0 10px 0 8px}
     .voice-btn{font-size:12px;padding:0 14px}
+    .spectrum-card{padding:10px 20px 14px}
+    #spectrumCanvas{height:110px}
 }
 </style>
 <link rel="alternate" type="application/rss+xml" title="Miuseshare" href="feed.xml">
@@ -343,10 +338,11 @@ body{
 </svg>
   <h1 class="site-title">AestheticMiuseshare</h1>
   <p class="site-subtitle">审美体系定义 · Aesthetic Direction</p>
+  <p class="site-intro" lang="en">Musical culture and history worldwide.</p>
   <div class="intro-row">
-  <p class="site-intro" lang="en"><span class="il">Musical culture and</span><span class="il">history worldwide.</span></p>
-  <div class="voice-card">
-    <div class="voice-inner">
+    <div class="voice-card">
+      <button type="button" class="voice-btn" data-lang="cn">点我，听我说。</button>
+      <span class="vl" aria-hidden="true"></span>
     <svg class="voice-butterfly" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <defs><style>
         .vc-lw{transform-origin:24px 19px;animation:vc-lw .6s ease-in-out infinite alternate}
@@ -366,16 +362,16 @@ body{
       <path d="M24 13 C20 8 17 7 15 9" stroke="#083366" stroke-width="0.7" fill="none" stroke-linecap="round"/>
       <path d="M24 13 C28 8 31 7 33 9" stroke="#083366" stroke-width="0.7" fill="none" stroke-linecap="round"/>
     </svg>
-    <div class="voice-dots" aria-hidden="true">
-      <span class="vl"></span>
-      <span class="vl"></span>
-    </div>
-    <div class="voice-right">
-      <button type="button" class="voice-btn" data-lang="cn">点我，听我说。</button>
+      <span class="vl" aria-hidden="true"></span>
       <button type="button" class="voice-btn" data-lang="en">Click me, hear me.</button>
     </div>
-    </div>
   </div>
+  <div class="spectrum-card" id="spectrumCard" hidden>
+    <div class="spectrum-head">
+      <span class="spectrum-title" id="spectrumTitle">用声音来画画</span>
+      <span class="spectrum-meta" id="spectrumMeta">中文 · 00:00 / 00:45</span>
+    </div>
+    <canvas id="spectrumCanvas" aria-label="声音画布"></canvas>
   </div>
   <div class="divider"></div>
   <div class="group">
@@ -459,34 +455,172 @@ body{
   var btns = document.querySelectorAll('.voice-btn');
   var cur = null;
 
-  function stopAll(){
-    aCn.pause(); aEn.pause();
-    aCn.currentTime = 0; aEn.currentTime = 0;
-    cur = null;
+  /* ===== 用声音来画画 ===== */
+  var card = document.getElementById('spectrumCard');
+  var cvs  = document.getElementById('spectrumCanvas');
+  var ttl  = document.getElementById('spectrumTitle');
+  var mt   = document.getElementById('spectrumMeta');
+  var ctx  = cvs.getContext('2d');
+  var actx = null, analyser = null, buf = null, raf = 0;
+  var lang = null, acc = 0, lastT = 0;
+
+  var LANG = {
+    cn: { title:'用声音来画画', tag:'中文',    fallback:45.6 },
+    en: { title:'Draw with sound', tag:'English', fallback:52.0 }
+  };
+  var ROWS = 48, LO = 60, HI = 8000, PPS = 34;
+  var BASE = '#f4f7fb';
+
+  function dpr(){ return Math.min(window.devicePixelRatio || 1, 2.5); }
+  function mmss(t){
+    t = Math.max(0, Math.floor(t || 0));
+    var m = Math.floor(t / 60), s = t % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
   }
-  function clearMark(){
-    for(var i=0;i<btns.length;i++) btns[i].classList.remove('is-on');
+  function base(){
+    ctx.fillStyle = BASE;
+    ctx.fillRect(0, 0, cvs.width, cvs.height);
   }
-  function play(a, btn){
-    var wasSelf = (cur === a) && !a.paused;
-    stopAll();
-    clearMark();
-    if(wasSelf) return;
+  function sizeCanvas(){
+    var w = cvs.clientWidth, h = cvs.clientHeight;
+    var k = dpr();
+    cvs.width  = Math.max(1, Math.round(w * k));
+    cvs.height = Math.max(1, Math.round(h * k));
+    base();
+  }
+  function ensureAudio(){
+    if(actx) return true;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return false;
+    try { actx = new AC(); } catch(e) { return false; }
+    return true;
+  }
+  function attach(a){
+    if(a.__an) return a.__an;
+    if(!ensureAudio()) return null;
+    try{
+      a.__src = actx.createMediaElementSource(a);
+      var an = actx.createAnalyser();
+      an.fftSize = 1024;
+      an.smoothingTimeConstant = 0.55;
+      a.__src.connect(an);
+      an.connect(actx.destination);
+      a.__an = an;
+      buf = new Uint8Array(an.frequencyBinCount);
+      return an;
+    } catch(e) { return null; }
+  }
+  function column(w, h){
+    var an = analyser;
+    if(!an || !buf) return;
+    var rows = ROWS, bin = an.frequencyBinCount;
+    var nyq = (actx ? actx.sampleRate : 44100) / 2;
+    var rowH = h / rows;
+    for (var r = 0; r < rows; r++){
+      var f0 = HI * Math.pow(LO / HI, (r + 1) / rows);
+      var f1 = HI * Math.pow(LO / HI, r / rows);
+      var b0 = Math.min(bin - 1, Math.max(0, Math.round(f0 / nyq * bin)));
+      var b1 = Math.min(bin - 1, Math.max(b0 + 1, Math.round(f1 / nyq * bin)));
+      var sum = 0, n = 0;
+      for (var b = b0; b < b1; b++){ sum += buf[b]; n++; }
+      var v = n ? (sum / n) / 255 : 0;
+      v = Math.max(0, (v - 0.10) / 0.90);
+      v = Math.pow(v, 0.55);
+      if (v <= 0.02) continue;
+      var cr = Math.round(236 - 198 * v);
+      var cg = Math.round(246 - 104 * v);
+      ctx.fillStyle = 'rgb(' + cr + ',' + cg + ',252)';
+      ctx.fillRect(w - 1, h - (r + 1) * rowH, 1, Math.ceil(rowH) + 0.5);
+    }
+  }
+  function step(){
+    var w = cvs.width, h = cvs.height;
+    ctx.drawImage(cvs, -1, 0);
+    column(w, h);
+  }
+  function loop(){
+    raf = requestAnimationFrame(loop);
+    var a = cur;
+    if(!a || a.paused || !analyser) return;
+    var now = a.currentTime;
+    var inc = now - lastT;
+    lastT = now;
+    if(inc <= 0) return;
+    acc += inc;
+    var dt = 1 / (PPS * dpr());
+    var guard = 0;
+    while (acc >= dt && guard++ < 90){ acc -= dt; analyser.getByteFrequencyData(buf); step(); }
+    var L = LANG[lang];
+    var d = isFinite(a.duration) ? a.duration : L.fallback;
+    mt.textContent = L.tag + ' · ' + mmss(now) + ' / ' + mmss(d);
+  }
+  function startDraw(a, l){
+    lang = l;
+    ttl.textContent = LANG[l].title;
+    mt.textContent = LANG[l].tag + ' · 00:00 / ' + mmss(isFinite(a.duration) ? a.duration : LANG[l].fallback);
+    card.hidden = false;
+    sizeCanvas();
+    analyser = attach(a);
+    if(!analyser) return;
+    if(actx && actx.state === 'suspended' && actx.resume) actx.resume();
+    acc = 0; lastT = a.currentTime;
+    cancelAnimationFrame(raf);
+    loop();
+  }
+
+  /* ===== 语音播放 ===== */
+  function play(a, btn, l){
+    var same = (cur === a);
+    if(same && !a.paused){ a.pause(); btn.classList.remove('is-on'); return; }
+    var on = document.querySelector('.voice-btn.is-on');
+    if(on) on.classList.remove('is-on');
+    if(!same){
+      if(cur && cur !== a){ cur.pause(); cur.currentTime = 0; }
+      cur = a;
+      try { a.currentTime = 0; } catch(e){}
+      startDraw(a, l);
+    } else {
+      if(actx && actx.state === 'suspended' && actx.resume) actx.resume();
+      acc = 0; lastT = a.currentTime;
+    }
     btn.classList.add('is-on');
-    cur = a;
-    a.onended = function(){
-      btn.classList.remove('is-on');
-      cur = null;
-    };
+    a.onended = function(){ btn.classList.remove('is-on'); };
     var p = a.play();
     if(p && p.catch) p.catch(function(e){ console.log('play blocked', e); });
   }
-  if(bCn) bCn.addEventListener('click', function(){ play(aCn, this); });
-  if(bEn) bEn.addEventListener('click', function(){ play(aEn, this); });
-  window.addEventListener('pagehide', function(){ stopAll(); clearMark(); });
+  if(bCn) bCn.addEventListener('click', function(){ play(aCn, this, 'cn'); });
+  if(bEn) bEn.addEventListener('click', function(){ play(aEn, this, 'en'); });
+
+  window.addEventListener('pagehide', function(){ aCn.pause(); aEn.pause(); });
   document.addEventListener('visibilitychange', function(){
-    if(document.hidden){ stopAll(); clearMark(); }
+    if(document.hidden){ aCn.pause(); aEn.pause(); }
   });
+  window.addEventListener('resize', function(){
+    if(!card.hidden && cvs.clientWidth){ sizeCanvas(); fitAll(); }
+  });
+
+  /* ===== 标题一行装下 ===== */
+  function fitAll(){
+    var list = [document.querySelector('.site-title')].concat(
+      Array.prototype.slice.call(document.querySelectorAll('.group-title')));
+    list.forEach(function(el){
+      if(!el) return;
+      el.style.fontSize = '';
+      var fs = parseFloat(getComputedStyle(el).fontSize);
+      el.style.fontSize = fs + 'px';
+      var box = el.parentNode.clientWidth;
+      if(!box) return;
+      var r = document.createRange(), guard = 0;
+      while (guard++ < 30){
+        r.selectNodeContents(el);
+        if(r.getBoundingClientRect().width <= box - 0.5) break;
+        fs *= 0.97;
+        el.style.fontSize = fs + 'px';
+      }
+    });
+  }
+  if(document.readyState === 'complete') fitAll();
+  else window.addEventListener('load', fitAll);
 })();
 </script>
 <script src="assets/share-collect.js" defer></script>
