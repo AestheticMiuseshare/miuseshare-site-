@@ -454,6 +454,8 @@ body{
   var ttl  = document.getElementById('spectrumTitle');
   var ctx  = cvs.getContext('2d');
   var strip = null, stripLang = null, raf = 0;
+  var PAL_BLUE = [236, 246, 252, 198, 104, 0];
+  var PAL_WARM = [253, 248, 243, 12, 66, 128];
 
   var LANG = {
     cn: { title:'用声音来画画', fallback:45.6 },
@@ -549,11 +551,54 @@ body{
       }
     }
 
+    /* 每列音量（行均值），用于找中点附近最安静的一刻换色 */
+    var en = new Float32Array(cols), best = Math.round(cols * 0.5), bestE = 1e9;
+    for (var ce = 0; ce < cols; ce++){
+      var acc = 0;
+      for (var re2 = 0; re2 < ROWS; re2++) acc += sm[ce * ROWS + re2];
+      en[ce] = acc / ROWS;
+    }
+    var W = Math.max(2, Math.round(PPS * dpr() * 0.4));
+    for (var cb = Math.round(cols * 0.38); cb < Math.round(cols * 0.62); cb++){
+      var e2 = 0, n2 = 0;
+      for (var ci = cb - W; ci <= cb + W; ci++){
+        if (ci < 0 || ci >= cols) continue;
+        e2 += en[ci]; n2++;
+      }
+      e2 = n2 ? e2 / n2 : 1e9;
+      if (e2 < bestE){ bestE = e2; best = cb; }
+    }
+    /* 音量包络：平滑后归一，作为整列浓淡系数（渐弱变淡、渐强变浓） */
+    var sm2 = new Float32Array(cols), RAD = Math.max(2, Math.round(PPS * 0.35));
+    for (var q = 0; q < cols; q++){
+      var a2 = 0, n3 = 0;
+      for (var q2 = q - RAD; q2 <= q + RAD; q2++){
+        if (q2 < 0 || q2 >= cols) continue;
+        a2 += en[q2]; n3++;
+      }
+      sm2[q] = a2 / n3;
+    }
+    var srt = Float32Array.prototype.slice.call(sm2).sort(function (x, y) { return x - y; });
+    var p20 = srt[Math.floor(cols * 0.20)], p90 = srt[Math.floor(cols * 0.90)];
+    var gain = new Float32Array(cols);
+    for (var q3 = 0; q3 < cols; q3++){
+      var g2 = (sm2[q3] - p20) / Math.max(1e-6, p90 - p20);
+      if (g2 < 0) g2 = 0; else if (g2 > 1) g2 = 1;
+      /* 结尾渐弱：最后 8 秒笔触逐渐收没 */
+      var tail = Math.max(4, Math.round(PPS * dpr() * 8));
+      var left = cols - q3;
+      if (left < tail){
+        var f = left / tail;
+        f = f * f * (3 - 2 * f);
+        g2 = g2 * f;
+      }
+      gain[q3] = 0.42 + 0.58 * g2;
+    }
+
     var RANGE = 60;
     var sc = document.createElement('canvas');
     sc.width = cols; sc.height = h;
     var x2 = sc.getContext('2d');
-    x2.fillStyle = BASE; x2.fillRect(0, 0, cols, h);
     var rowH = h / ROWS;
     for (var c3 = 0; c3 < cols; c3++){
       for (var r5 = 0; r5 < ROWS; r5++){
@@ -562,8 +607,13 @@ body{
         if (v > 1) v = 1;
         v = Math.pow(v, 0.9);
         if (v > 0.62) v = 0.62;
-        var cr = Math.round(236 - 198 * v), cg = Math.round(246 - 104 * v);
-        x2.fillStyle = 'rgb(' + cr + ',' + cg + ',252)';
+        var pl = (c3 < best) ? PAL_BLUE : PAL_WARM;
+        var gv = gain[c3];
+        v = v * gv;
+        var cr = Math.round(pl[0] - pl[3] * v);
+        var cg = Math.round(pl[1] - pl[4] * v);
+        var cb = Math.round(pl[2] - pl[5] * v);
+        x2.fillStyle = 'rgb(' + cr + ',' + cg + ',' + cb + ')';
         x2.fillRect(c3, h - (r5 + 1) * rowH, 1, Math.ceil(rowH) + 0.5);
       }
     }
