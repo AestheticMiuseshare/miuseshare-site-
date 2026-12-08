@@ -99,7 +99,7 @@ MB_GROUPS = {
     "Forest Awakening": "fb581100-f273-4bf9-8970-cfccb99fdc10",
     "Love From The Deep Sea": "0cd3df5c-c64f-43b6-bb1f-11e98d8f9b58",
     "Dreams Set Sail": "bb9ba559-bdcf-4811-89ab-470fba681da1",
-]
+}
 
 # 专辑级 MusicBrainz 发行组：一张专辑一个 RG，专辑内所有曲目共用
 # 留空表示尚未在 MusicBrainz 建条目，脚本会自动跳过
