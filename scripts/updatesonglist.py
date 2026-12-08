@@ -14,6 +14,7 @@ import sys
 import tempfile
 import unicodedata
 from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -98,7 +99,7 @@ MB_GROUPS = {
     "Forest Awakening": "fb581100-f273-4bf9-8970-cfccb99fdc10",
     "Love From The Deep Sea": "0cd3df5c-c64f-43b6-bb1f-11e98d8f9b58",
     "Dreams Set Sail": "bb9ba559-bdcf-4811-89ab-470fba681da1",
-}
+]
 
 # 专辑级 MusicBrainz 发行组：一张专辑一个 RG，专辑内所有曲目共用
 # 留空表示尚未在 MusicBrainz 建条目，脚本会自动跳过
@@ -395,7 +396,7 @@ def sync_llms(tracks: list[dict]) -> bool:
         if t["genre"]:
             desc.append(t["genre"] + ".")
         if t["album"]:
-            desc.append(f"《{t['album']}》.")
+            desc.append(f"《{t['album']}》。")
         if t["zh_line"]:
             desc.append(t["zh_line"])
         if t["en_line"]:
@@ -448,8 +449,6 @@ def rfc822(dt: datetime) -> str:
 
 
 def generate_rss(tracks: list[dict]) -> None:
-    now_dt = datetime.now(timezone.utc)
-    build_date = now_dt.strftime("%a, %d %b %Y %H:%M:%S GMT")
     now_cn = datetime.now(CN_TZ)
     today_pub = rfc822(now_cn)
     old_dates = load_existing_pubdates()
@@ -496,6 +495,20 @@ def generate_rss(tracks: list[dict]) -> None:
 <description><![CDATA[{description}]]></description>
 </item>"""
         items.append(item)
+    # lastBuildDate 取所有条目里最新的 pubDate，保证内容不变时该字段不变
+    pubdates = []
+    for line in items:
+        m = re.search(r"<pubDate>(.*?)</pubDate>", line, re.S)
+        if m:
+            try:
+                pubdates.append(parsedate_to_datetime(m.group(1).strip()))
+            except (TypeError, ValueError):
+                pass
+    if pubdates:
+        build_date = max(pubdates).strftime("%a, %d %b %Y %H:%M:%S %z")
+    else:
+        build_date = datetime.now(timezone.utc).strftime("%a, %d %b %Y %H:%M:%S +0000")
+
     rss = f'''<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
 <channel>
@@ -507,7 +520,13 @@ def generate_rss(tracks: list[dict]) -> None:
 </channel>
 </rss>
 '''
-    write_atomic(FEED_FILE, rss)
+    # 内容与磁盘上完全一致就不写文件，避免无意义的 mtime 变化与空提交
+    try:
+        unchanged = FEED_FILE.exists() and FEED_FILE.read_text(encoding="utf-8") == rss
+    except OSError:
+        unchanged = False
+    if not unchanged:
+        write_atomic(FEED_FILE, rss)
     kept = len(tracks) - new_count
     if first_build and total:
         print(f"  首次初始化：{total} 条按目录顺序每首相隔一天，最早 {rfc822(spread[0])}，最新 {rfc822(spread[-1])}")
