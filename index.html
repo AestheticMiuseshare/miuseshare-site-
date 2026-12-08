@@ -453,8 +453,8 @@ body{
   var cvs  = document.getElementById('spectrumCanvas');
   var ttl  = document.getElementById('spectrumTitle');
   var ctx  = cvs.getContext('2d');
-  var levels = null, lvLang = null, raf = 0;
-  var ribbonCv = null, starList = null, builtFor = '';
+  var levels = null, raf = 0, CACHE = { cn: null, en: null };
+  var ribbonCv = null, starList = null;
 
   var LANG = {
     cn: { title:'用声音来画画', fallback:45.6 },
@@ -676,8 +676,10 @@ body{
     ribbonCv = buildRibbon(w, h);
   }
 
-  function loadLevels(a){
-    levels = null;
+  /* 曲线按语言缓存：先算好的存在 CACHE，点击时直接取用，不再等 */
+  function loadLevels(a, l){
+    if (CACHE[l]) return;
+    CACHE[l] = 'loading';
     fetch(a.getAttribute('src'))
       .then(function(r){ return r.arrayBuffer(); })
       .then(function(ab){
@@ -688,10 +690,20 @@ body{
         });
       })
       .then(function(buf){
-        levels = buildLevels(buf);
-        lvLang = curLang;
+        var lv = buildLevels(buf);
+        CACHE[l] = lv;
+        if (cur && curLang === l) levels = lv;
       })
-      .catch(function(e){ console.log('decode fail', e); });
+      .catch(function(e){ CACHE[l] = null; console.log('decode fail', e); });
+  }
+
+  /* 页面空闲时先把中英两条各算一遍，按钮点下去就有图 */
+  function preload(){
+    var idle = window.requestIdleCallback || function(fn){ setTimeout(fn, 900); };
+    idle(function(){
+      loadLevels(aCn, 'cn');
+      setTimeout(function(){ loadLevels(aEn, 'en'); }, 1600);
+    });
   }
 
   function loop(){
@@ -708,9 +720,9 @@ body{
     cvs.width = Math.max(1, Math.round(w * k));
     cvs.height = Math.max(1, Math.round(h * k));
     ctx.fillStyle = BASE; ctx.fillRect(0, 0, cvs.width, cvs.height);
-    if (lvLang !== l) levels = null;
+    levels = CACHE[l] && CACHE[l] !== 'loading' ? CACHE[l] : null;
     buildAll();
-    loadLevels(a);
+    loadLevels(a, l);
     cancelAnimationFrame(raf);
     loop();
   }
@@ -769,6 +781,7 @@ body{
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
   var rt = null;
   window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(fitAll, 120); });
+  preload();
 })();
 </script>
 <script src="assets/share-collect.js" defer></script>
