@@ -11,6 +11,7 @@ Independent art creator's cross-cultural music and visual aesthetic project. Mus
 - `index.html` — Home entry.
 - `pages/` — Site pages
   - `catalog.html` — Listen & Platforms hub (music, video, social and image platform links).
+  - `atlas.html` — Music Travelogue Atlas: world map of the places each piece of music comes from, five numbered pins each opening where it can be listened to.
   - `songlist.html` / `songlist.js` — Song catalog page and its rendering script.
   - `songscatalog.txt` — Single source for track names, styles, links and tags. No platform IDs stored here.
   - `doc/` — Bilingual introduction and aesthetic-system articles (about, asys, asjg, asad, perspective).
