@@ -18,7 +18,7 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-TXT = ROOT / "pages" / "songcatalog.txt"
+TXT = ROOT / "pages" / "songscatalog.txt"
 HTML = ROOT / "pages" / "songlist.html"
 LLMS = ROOT / "llms.txt"
 FEED_FILE = ROOT / "feed.xml"
