@@ -145,11 +145,6 @@ body{
         position:relative;
         z-index:1;
     }
-    .orbit{
-        transform-box:view-box;
-        transform-origin:600px 480px;
-        animation:orbitSpin 80s linear infinite;
-    }
     .site-title{
         font-size:clamp(40px,4vw,56px);
     }
@@ -247,9 +242,6 @@ body{
     background:#f4f7fb;
     border-radius:6px;
 }
-@keyframes orbitSpin{
-    to{transform:rotate(360deg);}
-}
 @media (pointer: fine) and (hover: hover) and (min-width:768px) and (min-height:600px) and (min-aspect-ratio: 1/2){
     .voice-btn{font-size:12px;padding:0 14px}
     .spectrum-card{padding:10px 20px 14px}
@@ -298,36 +290,44 @@ body{
 <body>
 <div class="home-wrap">
 <svg class="deco" viewBox="0 0 1200 1000" preserveAspectRatio="none" aria-hidden="true">
-  <ellipse cx="600" cy="480" rx="560" ry="460" fill="none" stroke="#d9c9a8" stroke-width="1.3" stroke-dasharray="3 9" />
+  <path id="orb" d="M600 20 A560 460 0 0 1 600 940 A560 460 0 0 1 600 20" fill="none" stroke="#d9c9a8" stroke-width="1.3" stroke-dasharray="3 9" />
   <g class="orbit">
-    <g transform="translate(600,20)">
+    <g>
+      <animateMotion dur="80s" repeatCount="indefinite" begin="0s"><mpath href="#orb" /></animateMotion>
       <circle r="10" fill="#9aa0b4" />
       <circle cx="4" cy="-2" r="9" fill="#fff" />
     </g>
-    <g transform="translate(150,180)">
-      <circle r="6" fill="#b9b3a8" />
-    </g>
-    <g transform="translate(1050,180)">
+    <g>
+      <animateMotion dur="80s" repeatCount="indefinite" begin="-11.3s"><mpath href="#orb" /></animateMotion>
       <circle r="7" fill="#e8c98a" />
     </g>
-    <g transform="translate(100,290)">
-      <circle r="12" fill="#d9b48a" />
-      <ellipse cx="0" cy="-4" rx="10" ry="2.8" fill="#c79a63" opacity="0.6" />
-      <ellipse cx="0" cy="3" rx="9" ry="2.8" fill="#c79a63" opacity="0.6" />
-    </g>
-    <g transform="translate(1100,290)">
+    <g>
+      <animateMotion dur="80s" repeatCount="indefinite" begin="-14.5s"><mpath href="#orb" /></animateMotion>
       <path d="M0,-8 L2,-2 L8,0 L2,2 L0,8 L-2,2 L-8,0 L-2,-2 Z" fill="#c7c1d8" />
     </g>
-    <g transform="translate(1000,700)">
+    <g>
+      <animateMotion dur="80s" repeatCount="indefinite" begin="-25.4s"><mpath href="#orb" /></animateMotion>
       <circle r="13" fill="#e6cfae" />
       <ellipse cx="0" cy="-4" rx="11" ry="3" fill="#c79a63" opacity="0.55" />
       <ellipse cx="0" cy="4" rx="10" ry="3" fill="#c79a63" opacity="0.55" />
     </g>
-    <g transform="translate(120,700)">
+    <g>
+      <animateMotion dur="80s" repeatCount="indefinite" begin="-40s"><mpath href="#orb" /></animateMotion>
+      <path d="M0,-8 L2,-2 L8,0 L2,2 L0,8 L-2,2 L-8,0 L-2,-2 Z" fill="#c7c1d8" />
+    </g>
+    <g>
+      <animateMotion dur="80s" repeatCount="indefinite" begin="-53.5s"><mpath href="#orb" /></animateMotion>
       <circle r="7" fill="#d99a7a" />
     </g>
-    <g transform="translate(600,940)">
-      <path d="M0,-8 L2,-2 L8,0 L2,2 L0,8 L-2,2 L-8,0 L-2,-2 Z" fill="#c7c1d8" />
+    <g>
+      <animateMotion dur="80s" repeatCount="indefinite" begin="-65.5s"><mpath href="#orb" /></animateMotion>
+      <circle r="12" fill="#d9b48a" />
+      <ellipse cx="0" cy="-4" rx="10" ry="2.8" fill="#c79a63" opacity="0.6" />
+      <ellipse cx="0" cy="3" rx="9" ry="2.8" fill="#c79a63" opacity="0.6" />
+    </g>
+    <g>
+      <animateMotion dur="80s" repeatCount="indefinite" begin="-68.7s"><mpath href="#orb" /></animateMotion>
+      <circle r="6" fill="#b9b3a8" />
     </g>
   </g>
 </svg>
@@ -380,9 +380,18 @@ body{
             <span class="card-arrow">→</span>
         </div>
       </a>
+      <a class="card" href="pages/atlas.html">
+        <div class="card-text">
+          <span class="card-main">🗺 音乐游记图</span>
+          <span class="card-sub">Music Travelogue Atlas</span>
+        </div>
+        <div class="card-arrow-wrap">
+            <span class="card-arrow">→</span>
+        </div>
+      </a>
       <a class="card" href="pages/catalog.html">
         <div class="card-text">
-          <span class="card-main">艺术网站</span>
+          <span class="card-main">🪶 艺术网站</span>
           <span class="card-sub">Art Platforms</span>
         </div>
         <div class="card-arrow-wrap">
