@@ -18,7 +18,7 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-TXT = ROOT / "pages" / "songscatalog.txt"
+TXT = ROOT / "pages" / "songcatalog.txt"
 HTML = ROOT / "pages" / "songlist.html"
 LLMS = ROOT / "llms.txt"
 FEED_FILE = ROOT / "feed.xml"
@@ -29,6 +29,8 @@ TRACK_HEAD = "## 曲目 / Tracks"
 PAGES_HEAD = "## 页面 / Pages"
 # 说明文字默认值；运行时优先读取各页 <meta name="description">，这里只是读取失败时的兜底
 PAGES = [
+    ("音乐游记图", "pages/atlas.html",
+     "The music on this map comes from the places marked in it."),
     ("创作者简介", "pages/doc/about-cn.html",
      "Miuseshare 创作者简介：自学吉他、钢琴、萨克斯与摄影，跨文化世界音乐创作与教学。"),
     ("Creator Introduction", "pages/doc/about-en.html",
@@ -255,7 +257,7 @@ def parse_tracks(body: str) -> list[dict]:
                 m_alt = re.search(r'alt="([^"]+)"', l)
                 if m_src:
                     cover_url = m_src.group(1)
-                # 直接取songscatalog.txt文件中原有的alt文本
+                # 直接取songcatalog.txt文件中原有的alt文本
                 if m_alt:
                     cover_alt = m_alt.group(1)
                 else:
@@ -467,7 +469,7 @@ def generate_rss(tracks: list[dict]) -> None:
         link = html.escape(tr["link"]) if tr["link"] else SITE
         desc_parts = []
         if tr["cover_url"]:
-            # RSS img alt 完全取自 songscatalog.txt 文件里原始 alt 内容
+            # RSS img alt 完全取自 songcatalog.txt 文件里原始 alt 内容
             desc_parts.append(
                 f'<img src="{html.escape(tr["cover_url"])}" alt="{html.escape(tr["cover_alt"])}" style="max-width:400px;">'
             )
@@ -543,7 +545,7 @@ def verify(tracks: list[dict]) -> None:
         ("JSON-LD 曲目数", page.count('"MusicRecording"') == len(tracks)),
         ("RSS item 数", feed.count("<item>") == len(tracks)),
         ("RSS guid 数与唯一性", feed.count("<guid ") == len(tracks) and
-         len(re.findall(r"<guid[^>]*>(.*?)</guid>", feed)) == len(set(re.findall(r"<guid[^>]*>(.*?)</guid>", feed)))),
+         len(re.findall(r"<guid[^>]*>(.*?)</guid>", feed)) == len(set(re.findall(r"<guid[^>]*>(.*?)</guid>", feed))),
         ("RSS pubDate 数", feed.count("<pubDate>") == len(tracks)),
         ("llms 站点标题", llms.startswith("# ")),
         ("llms 摘要", llms.count("\n> ") >= 1),
