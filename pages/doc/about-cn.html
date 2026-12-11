@@ -85,6 +85,41 @@ body p {
     display:block;
     margin:0 auto;
 }
+/* ===== 显影相片（露出 2/3 才自动显影） ===== */
+.dev-figure{
+    margin:0 0 1.8rem;
+    text-align:center;
+}
+.dev-frame{
+    position:relative;
+    width:100%;
+    max-width:600px;
+    margin:0 auto;
+    border:1px solid #e8e8e8;
+    border-radius:16px;
+    overflow:hidden;
+    background:#f2f2f2;
+    line-height:0;
+    box-shadow:0 1px 3px rgba(0,0,0,.04);
+}
+.dev-img{
+    display:block;
+    width:100%;
+    height:auto;
+    filter:url(#devFilter);
+    -webkit-filter:url(#devFilter);
+}
+.dev-caption{
+    display:block;
+    margin-top:.7rem;
+    font-size:.82rem;
+    line-height:1.7;
+    color:#9a9a9a;
+    text-align:left;
+    max-width:600px;
+    margin-left:auto;
+    margin-right:auto;
+}
 @media (pointer: fine) and (hover: hover) and (min-width:768px) and (min-height:600px) and (min-aspect-ratio: 1/2){
     body{
         display:flex;
@@ -97,6 +132,9 @@ body p {
         max-width:640px;
     }
     .cover-img{
+        max-width:640px;
+    }
+    .dev-frame{
         max-width:640px;
     }
     .card{
@@ -142,6 +180,31 @@ body p {
 <link rel="icon" type="image/svg+xml" href="/miuseshare-site-/favicon.svg">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute;left:-9999px" aria-hidden="true" focusable="false">
+  <filter id="devFilter" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feColorMatrix in="SourceGraphic" type="matrix" result="lum" values="
+      0.2126 0.7152 0.0722 0 0
+      0.2126 0.7152 0.0722 0 0
+      0.2126 0.7152 0.0722 0 0
+      0 0 0 1 0"/>
+    <feComponentTransfer in="lum" id="devTransfer" result="edge">
+      <feFuncR type="table" tableValues="0 0"/>
+      <feFuncG type="table" tableValues="0 0"/>
+      <feFuncB type="table" tableValues="0 0"/>
+    </feComponentTransfer>
+    <feColorMatrix in="edge" type="matrix" result="mask" values="
+      0 0 0 0 0
+      0 0 0 0 0
+      0 0 0 0 0
+      1 0 0 0 0"/>
+    <feComposite in="SourceGraphic" in2="mask" operator="in" result="dev"/>
+    <feComponentTransfer in="dev" id="devTone">
+      <feFuncR type="gamma" amplitude="1.02" exponent="0.74" offset="0.300"/>
+      <feFuncG type="gamma" amplitude="1.00" exponent="0.74" offset="0.300"/>
+      <feFuncB type="gamma" amplitude="0.94" exponent="0.74" offset="0.300"/>
+    </feComponentTransfer>
+  </filter>
+</svg>
 <div class="doc-wrap">
 <figure class="cover-figure">
   <img class="cover-img" src="https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/oglinkportal.jpg" alt="Miuseshare aesthetic portal artwork">
@@ -151,6 +214,12 @@ body p {
 <div class="divider"></div>
 <p>自学吉他、钢琴、萨克斯，编写面向多声部作曲的吉他教材；拥有五年钢琴弹唱练习经验，可进行钢琴调音；制作五线谱记忆辅助教学卡，独立开发乐理与作曲学习软件。十余年摄影积淀。以上全部为自学。创作初期以复调为主，后走向多风格创作，打造面向跨文化聆听、富有审美质感群体的音乐项目：Miuseshare。</p>
 <p>经过多年的学习与探索，如今成为一名注重艺术内涵与文化底蕴的独立艺术创作者，作品涵盖音乐、图片与文字。</p>
+<figure class="dev-figure">
+  <div class="dev-frame" id="devFrame">
+    <img class="dev-img" id="devPhoto" width="1400" height="1050" src="https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/darkroom.jpg" alt="暗房显影场景：卤化银相纸在黑色显影盘中显影，旁置旁轴胶片相机与暗房照片夹，红色安全灯照明，Miuseshare 制作">
+  </div>
+  <figcaption class="dev-caption">暗房显影数字图像：卤化银（银盐）相纸在显影液中显影。制作：Miuseshare</figcaption>
+</figure>
 <br>
 <a class="card" href="../songlist.html">
   <div class="card-text">
@@ -172,5 +241,133 @@ body p {
   </div>
 </a>
 </div>
+<script>
+/* 显影效果：露出约 2/3 才自动显影；按亮度分位推进，前 19.5 秒均匀显影，最后 0.5 秒收尾 */
+(function(){
+  var funcs = [
+    document.querySelector('#devTransfer feFuncR'),
+    document.querySelector('#devTransfer feFuncG'),
+    document.querySelector('#devTransfer feFuncB')
+  ];
+  var tones = [
+    document.querySelector('#devTone feFuncR'),
+    document.querySelector('#devTone feFuncG'),
+    document.querySelector('#devTone feFuncB')
+  ];
+  var frame = document.getElementById('devFrame');
+  if (!frame || !funcs[0] || !tones[0]) return;
+
+  var SAMP = 128;   /* 遮罩曲线采样数 */
+  var SOFT = 0.05;  /* 显影边缘柔化宽度（越宽越像银盐的软过渡，也压掉颗粒噪点） */
+  var TICK = 80;    /* 刷新间隔（毫秒） */
+
+  /* 阈值映射表：这张图的亮度几乎全挤在 0~0.12，线性推阈值会“前 2 秒全出、后面十几秒不动”。
+     这里按亮度分位排布，使每 10% 进度露出大致相同面积的画面 */
+  var T_MAP = [
+    [0.00, 0.000], [0.10, 0.009], [0.20, 0.028], [0.30, 0.039],
+    [0.40, 0.048], [0.50, 0.057], [0.60, 0.069], [0.70, 0.082],
+    [0.80, 0.091], [0.90, 0.102], [0.95, 0.126], [1.00, 0.950]
+  ];
+
+  /* 分段时间表：to 为本段结束时的显影进度，dur 为本段时长（秒）
+     前 19.5 秒走完 0→0.90，最后 0.5 秒走完 0.90→1.00 收尾，全程 20 秒 */
+  var PHASES = [
+    { to: 0.90, dur: 19.5 },
+    { to: 1.00, dur: 0.50 }
+  ];
+
+  var started = false;
+  var timer = null;
+  var total = 0;
+  for (var i = 0; i < PHASES.length; i++) total += PHASES[i].dur;
+
+  function tableFor(t){
+    var arr = [];
+    for (var i = 0; i < SAMP; i++){
+      var x = i / (SAMP - 1);
+      var v = (t - x) / SOFT;
+      if (v < 0) v = 0;
+      if (v > 1) v = 1;
+      arr.push(v.toFixed(3));
+    }
+    return arr.join(' ');
+  }
+
+  function thresholdFor(p){   /* 进度 → 亮度阈值，按 T_MAP 分段线性插值 */
+    for (var i = 1; i < T_MAP.length; i++){
+      if (p <= T_MAP[i][0]){
+        var x0 = T_MAP[i - 1][0], y0 = T_MAP[i - 1][1];
+        var x1 = T_MAP[i][0], y1 = T_MAP[i][1];
+        return y0 + (y1 - y0) * (p - x0) / (x1 - x0);
+      }
+    }
+    return T_MAP[T_MAP.length - 1][1];
+  }
+
+  function setDevelop(p){   /* p: 0~1 */
+    var tv = tableFor(thresholdFor(p));
+    for (var i = 0; i < funcs.length; i++){
+      funcs[i].setAttribute('tableValues', tv);
+    }
+    /* 已显影区域的整体色阶也随时间下沉：刚出来是浅灰，最后才压到全黑 */
+    var off = (0.30 * (1 - p) + 0.012).toFixed(3);
+    for (var j = 0; j < tones.length; j++){
+      tones[j].setAttribute('offset', off);
+    }
+  }
+
+  function progress(elapsed){  /* 秒 → 显影进度，按分段线性推进 */
+    var acc = 0;
+    var from = 0;
+    for (var i = 0; i < PHASES.length; i++){
+      if (elapsed < acc + PHASES[i].dur){
+        var u = (elapsed - acc) / PHASES[i].dur;
+        return from + (PHASES[i].to - from) * u;
+      }
+      acc += PHASES[i].dur;
+      from = PHASES[i].to;
+    }
+    return 1;
+  }
+
+  function develop(){
+    if (started) return;
+    started = true;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      setDevelop(1);
+      return;
+    }
+    var t0 = Date.now();
+    setDevelop(0);
+    timer = setInterval(function(){
+      var el = (Date.now() - t0) / 1000;
+      if (el >= total){
+        setDevelop(1);
+        clearInterval(timer);
+        timer = null;
+        return;
+      }
+      setDevelop(progress(el));
+    }, TICK);
+  }
+
+  setDevelop(0);
+
+  if ('IntersectionObserver' in window){
+    var ob = new IntersectionObserver(function(entries){
+      for (var i = 0; i < entries.length; i++){
+        if (entries[i].isIntersecting){
+          ob.disconnect();
+          setTimeout(develop, 260);
+          return;
+        }
+      }
+    }, { threshold: 0.67, rootMargin: '0px 0px -8% 0px' });
+    ob.observe(frame);
+  } else {
+    setTimeout(develop, 400);
+  }
+})();
+</script>
 </body>
 </html>
