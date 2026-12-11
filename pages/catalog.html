@@ -52,7 +52,24 @@ body {
   background:#f7f7f5;
 }
 .link-name{font-size:0.95rem;}
+button.link-row{
+  width:100%;
+  font:inherit;
+  text-align:left;
+  cursor:pointer;
+  appearance:none;
+  -webkit-appearance:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.feed-hint{
+  font-size:0.8rem;
+  color:#777;
+  padding:0.35rem 0.2rem 0;
+  word-break:break-all;
+}
 .link-arrow{color:#666;font-size:1.1rem;}
+.row-right{display:flex;align-items:center;gap:0.45rem;flex:none;}
+.link-tag{color:#666;font-size:0.78rem;}
 .site-title{font-size:1.45rem !important; margin:0 0 0.1rem !important; padding-top:0 !important; text-align:center !important;}
 .site-subtitle{margin-bottom:0.45rem !important; font-size:0.9rem !important; text-align:center !important}
 .divider{margin-bottom:0.6rem !important}
@@ -177,11 +194,11 @@ body{padding-top:0 !important}
       <span class="link-arrow">→</span>
     </a>
   </li>
-  <li class="link-item">
-    <a class="link-row" href="/miuseshare-site-/feed.xml">
-      <span class="link-name">RSS · feed.xml</span>
-      <span class="link-arrow">→</span>
-    </a>
+  <li class="link-item" id="feedItem">
+    <button class="link-row" type="button" id="feedCopy" data-feed="https://aestheticmiuseshare.github.io/miuseshare-site-/feed.xml">
+      <span class="link-name" id="feedCopyLabel">RSS · feed.xml</span>
+      <span class="row-right"><span class="link-tag">copy</span><span class="link-arrow">→</span></span>
+    </button>
   </li>
 </ul>
 <div class="divider"></div>
@@ -215,5 +232,60 @@ body{padding-top:0 !important}
 }
 </script>
 <script src="../assets/share-collect.js" defer></script>
+<script>
+/* RSS 卡片：点一下复制源地址，不再跳去 XML 页面 */
+(function(){
+  var btn = document.getElementById('feedCopy');
+  var label = document.getElementById('feedCopyLabel');
+  var item = document.getElementById('feedItem');
+  if (!btn || !label || !item) return;
+
+  var url = btn.getAttribute('data-feed');
+  var NAME = 'RSS · feed.xml';
+  var timer = null;
+
+  function flash(txt){
+    label.textContent = txt;
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(function(){ label.textContent = NAME; }, 1600);
+  }
+
+  function showUrl(){
+    if (document.getElementById('feedHint')) return;
+    var d = document.createElement('div');
+    d.id = 'feedHint';
+    d.className = 'feed-hint';
+    d.textContent = url;
+    item.appendChild(d);
+  }
+
+  function legacyCopy(){
+    var ta = document.createElement('textarea');
+    ta.value = url;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function done(){ flash('Copied ✓'); }
+  function fail(){ flash('Copy failed'); showUrl(); }
+
+  btn.addEventListener('click', function(){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done, function(){
+        legacyCopy() ? done() : fail();
+      });
+    } else {
+      legacyCopy() ? done() : fail();
+    }
+  });
+})();
+</script>
 </body>
 </html>
