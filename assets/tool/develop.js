@@ -1,11 +1,12 @@
-/* VERSION 2026-12-12-H · 成片 10 秒 · 手机 720p · 去掉 start(1000) 分秒落盘（手机浏览器会因此录出空文件）· 等编码器真的开录才起表 · 成片自检 · 无署名无水印 · 祝福语左下角单行 · 中英双语文案
-   认这个标记：文件第一行有 VERSION 2026-12-12-H 就是最新版 */
+/* VERSION 2026-12-12-H2 · 成片 10 秒 · 手机 720p · 去掉 start(1000) 分秒落盘（手机浏览器会因此录出空文件）· 等编码器真的开录才起表 · 成片自检 · 无署名无水印 · 祝福语左下角单行 · 中英双语文案
+   认这个标记：文件第一行有 VERSION 2026-12-12-H2 就是最新版 */
 /* assets/tool/develop.js — 显影视频生成：上传任意照片 → 按照片自身的横竖比例出片 → 录成 10 秒短片。
    渲染：WebGL 单 pass，逐帧只更新亮度阈值；白底/文字层只画一次。
    录制：MediaRecorder，支持 MP4 的浏览器直接出 MP4，否则退回 WebM。 */
 (function(){
   /* 文案跟随页面语言：英文页 lang="en" 出英文，其余一律中文 */
   var IS_EN = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
+  var TAG = 'H2';   /* 排障标记：出错提示会带这个字母，用来确认手机跑的是哪一版 */
   var TXT = IS_EN ? {
     noWebgl: 'This browser does not support WebGL, so the clip cannot be generated on this device.',
     shaderFail: 'The development filter failed to start. Try another browser.',
@@ -133,7 +134,7 @@
     return arr[k];
   }
 
-  /* 横图给横版、竖图给竖版：短边 1080、长边不超过 LONG_CAP（手机 1280、桌面 1920）；极端比例按中心裁到 16:9 / 9:16 */
+  /* 横图给横版、竖图给竖版：短边 1080、长边不超 LONG_CAP（手机 1280、桌面 1920）；极端比例按中心裁到 16:9 / 9:16 */
   function frameSize(sw, sh){
     var ar = sw / sh;
     if (ar > 1.7778) ar = 1.7778;
@@ -399,12 +400,13 @@
         if (window.MediaRecorder && MediaRecorder.isTypeSupported(types[i])){ mime = types[i]; break; }
       }
       if (!mime){ res({ blob: null, mime: '', real: 0, why: 'nomime' }); return; }
-      var stream = canvas.captureStream(FPS);
+      var stream;
+      try { stream = canvas.captureStream(FPS); }
+      catch(e){ res({ blob: null, mime: mime, real: 0, why: 'stream', msg: e && e.message }); return; }
       var rec;
       try { rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: VBR }); }
-      catch(e){ res({ blob: null, mime: mime, real: 0, why: 'ctor' }); return; }
+      catch(e){ try { tracksStop(stream); } catch(e2){} res({ blob: null, mime: mime, real: 0, why: 'ctor', msg: e && e.message }); return; }
       var chunks = [];
-      var got = 0;
       rec.ondataavailable = function(e){ if (e.data && e.data.size){ chunks.push(e.data); got += e.data.size; } };
       rec.onerror = function(){ if (!rec._ended){ try { rec.stop(); } catch(e){} } };
       rec.onstop = function(){
@@ -415,6 +417,7 @@
         res({ blob: blob, mime: mime, real: real, why: chunks.length ? '' : 'nodata' });
       };
       var ended = false, begun = false, beat = null, tail = null, guard = null, t0 = 0;
+      var got = 0;
       function paint(){
         var el = t0 ? (performance.now() - t0) / 1000 : 0;
         draw(el >= TOTAL ? 1 : progress(el));
@@ -460,7 +463,7 @@
       if (!started){
         try { rec.start(500); started = true; } catch(e2){ started = false; }
       }
-      if (!started){ tracksStop(stream); res({ blob: null, mime: mime, real: 0, why: 'start' }); return; }
+      if (!started){ try { tracksStop(stream); } catch(e3){} res({ blob: null, mime: mime, real: 0, why: 'start' }); return; }
       guard = setTimeout(begin, 1000);
     });
   }
@@ -471,11 +474,12 @@
       ['video/mp4;codecs=avc1.42E01E', 'video/mp4'],
       ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm']
     ];
-    var i = 0, why = '';
+    var i = 0, why = '', msg = '';
     function step(){
-      if (i >= tries.length) return Promise.resolve({ blob: null, mime: '', real: 0, why: why });
+      if (i >= tries.length) return Promise.resolve({ blob: null, mime: '', real: 0, why: why, msg: msg });
       var list = tries[i++];
       return recordOnce(list).then(function(r){
+        if (r.msg) msg = r.msg;
         if (!r.blob || !r.blob.size){ why = r.why || 'nodata'; return step(); }
         return blobSeconds(r.blob).then(function(sec){
           if (i < tries.length && sec > 0 && sec < TOTAL * 0.7){ why = 'short'; return step(); }
@@ -483,7 +487,7 @@
         });
       });
     }
-    return step();
+    return step().catch(function(e){ return { blob: null, mime: '', real: 0, why: 'code', msg: (e && e.message) || String(e) }; });
   }
 
   /* 第二张的入口：点「换一张照片」先弹玩笑框，逗完再请他点一下去选图 */
@@ -533,7 +537,8 @@
     record().then(function(r){
       if (!r.blob || !r.blob.size){
         btn.disabled = false;
-        note.textContent = r.why === 'nomime' ? TXT.whyNoMime : (r.why === 'start' ? TXT.whyStart : TXT.whyNoData);
+        var why = r.why === 'nomime' ? TXT.whyNoMime : (r.why === 'start' ? TXT.whyStart : TXT.whyNoData);
+        note.textContent = why + ' [' + TAG + '·' + (r.why || '?') + (r.msg ? '·' + r.msg : '') + ']';
         return;
       }
       var ext = r.mime.indexOf('mp4') >= 0 ? 'mp4' : 'webm';
@@ -545,9 +550,9 @@
       btn.style.display = 'none';
       if (pickLabel) pickLabel.textContent = TXT.changePhoto;
       deliverFile(r.blob, 'miuseshare-develop-' + stamp + '.' + ext);
-    }, function(){
+    }, function(err){
       btn.disabled = false;
-      note.textContent = TXT.failed;
+      note.textContent = TXT.failed + ' [' + TAG + '·reject' + (err && err.message ? '·' + err.message : '') + ']';
     });
   });
 })();
