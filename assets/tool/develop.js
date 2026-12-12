@@ -1,6 +1,6 @@
-/* VERSION 2026-12-12-B · 无署名无水印 · 祝福语左下角单行 · 中英双语文案
-   认这个标记：文件第一行有 VERSION 2026-12-12-B 就是最新版 */
-/* assets/tool/develop.js — 显影视频生成：上传任意照片 → 按照片自身的横竖比例出片 → 录成 8 秒短片。
+/* VERSION 2026-12-12-C · 成片拉长到 8.5 秒 · 无署名无水印 · 祝福语左下角单行 · 中英双语文案
+   认这个标记：文件第一行有 VERSION 2026-12-12-C 就是最新版 */
+/* assets/tool/develop.js — 显影视频生成：上传任意照片 → 按照片自身的横竖比例出片 → 录成 8.5 秒短片。
    渲染：WebGL 单 pass，逐帧只更新亮度阈值；白底/文字层只画一次。
    录制：MediaRecorder，支持 MP4 的浏览器直接出 MP4，否则退回 WebM。 */
 (function(){
@@ -13,12 +13,11 @@
     after: 'Want another one? Tap “Change photo” above.',
     jokeA: 'Listen to one of my songs first, then make a second one.',
     jokeB: '…Just kidding.',
-    pickGood: 'All right, tap here to choose a photo',
     notImage: 'Please choose an image file.',
     reading: 'Reading your photo…',
     loaded: function(w, h){ return 'Loaded. Here is a preview of the development (' + w + '×' + h + ').'; },
     unreadable: 'That image could not be read. Try another one.',
-    recording: 'Recording 8 seconds. Keep this page in front and do not switch away.',
+    recording: 'Recording 8.5 seconds. Keep this page in front and do not switch away.',
     changePhoto: 'Change photo',
     pickPhoto: 'Choose a photo',
     failed: 'Generation failed. Try another image or another browser.'
@@ -29,12 +28,11 @@
     after: '想再做一张，点上面「换一张照片」。',
     jokeA: '先听我一首歌，再做第二张。',
     jokeB: '…这只是个玩笑。',
-    pickGood: '好，点这里选照片',
     notImage: '请选择一张图片。',
     reading: '正在读取照片…',
     loaded: function(w, h){ return '已载入，先给你看一遍显影效果（' + w + '×' + h + '）。'; },
     unreadable: '这张图读不出来，换一张试试。',
-    recording: '正在录制 8 秒，请让页面留在前台、不要切走。',
+    recording: '正在录制 8.5 秒，请让页面留在前台、不要切走。',
     changePhoto: '换一张照片',
     pickPhoto: '选择照片',
     failed: '生成失败，换一张图或换浏览器再试。'
@@ -50,7 +48,7 @@
   var jokeB = document.getElementById('jokeB');
   if (!input || !canvas || !btn || !note) return;
 
-  var FPS = 30, TOTAL = 8;
+  var FPS = 30, TOTAL = 8.5;
   var W = 1080, H = 1920;          /* 出片尺寸：按照片比例算，见 frameSize() */
   var ctx = canvas.getContext('2d');
 
@@ -84,7 +82,9 @@
     return;
   }
   var prog = gl.createProgram();
-  gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+  gl.attachShader(prog, vs);
+  gl.attachShader(prog, fs);
+  gl.linkProgram(prog);
   gl.useProgram(prog);
 
   var buf = gl.createBuffer();
@@ -242,15 +242,16 @@
   function thresholdFor(p){
     if (p <= 0.90) return quantile(quant, 0.97 * (p / 0.90));
     var a = quantile(quant, 0.97);
-    var b = Math.min(1, quant[quant.length - 1] + 0.03);
+    /* 收口要越过最亮那一点，还要让 smoothstep 的 s=0.05 整个让过去，否则高光始终留一层灰 */
+    var b = Math.min(1.2, quant[quant.length - 1] + 0.10);
     return a + (b - a) * ((p - 0.90) / 0.10);
   }
 
-  /* 8 秒时间表：0–0.4 秒原样停留，0.4–6.6 秒显影到 90%，6.6–7.0 秒收口，最后 1 秒定格 */
+  /* 8.5 秒时间表：0–0.4 原样停留，0.4–7.1 显影到 90%，7.1–7.5 收口，最后 1 秒定格 */
   function progress(el){
     if (el < 0.4) return 0;
-    if (el < 6.6) return 0.90 * (el - 0.4) / 6.2;
-    if (el < 7.0) return 0.90 + 0.10 * (el - 6.6) / 0.4;
+    if (el < 7.1) return 0.90 * (el - 0.4) / 6.7;
+    if (el < 7.5) return 0.90 + 0.10 * (el - 7.1) / 0.4;
     return 1;
   }
 
@@ -295,7 +296,7 @@
         jokeMask.hidden = true;
         jokeTimer = null;
         jokedOnce = true;
-        if (pickLabel) pickLabel.textContent = TXT.pickGood;
+        if (pickLabel) pickLabel.textContent = TXT.changePhoto;
       }, 1400);
     }, 2000);
   }
