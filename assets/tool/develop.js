@@ -1,5 +1,5 @@
-/* VERSION 2026-12-12-E · 成片 10 秒 · 每秒落盘 + 码率降到 3.5M（治手机录到一半就断） · 无署名无水印 · 祝福语左下角单行 · 中英双语文案
-   认这个标记：文件第一行有 VERSION 2026-12-12-E 就是最新版 */
+/* VERSION 2026-12-12-G · 成片 10 秒 · 手机 720p · 等编码器真的开录才起表（录多久＝显影实际走多久）· 成片自检 · 无署名无水印 · 祝福语左下角单行 · 中英双语文案
+   认这个标记：文件第一行有 VERSION 2026-12-12-G 就是最新版 */
 /* assets/tool/develop.js — 显影视频生成：上传任意照片 → 按照片自身的横竖比例出片 → 录成 10 秒短片。
    渲染：WebGL 单 pass，逐帧只更新亮度阈值；白底/文字层只画一次。
    录制：MediaRecorder，支持 MP4 的浏览器直接出 MP4，否则退回 WebM。 */
@@ -49,6 +49,10 @@
   if (!input || !canvas || !btn || !note) return;
 
   var FPS = 30, TOTAL = 10;
+  /* 屏幕窄的（手机）按 720p 出片：手机硬件编码器扛不住 1080×1920，会录到一半就断档 */
+  var NARROW = (window.matchMedia && window.matchMedia('(max-width: 860px)').matches) || Math.min(window.innerWidth, window.innerHeight) < 600;
+  var LONG_CAP = NARROW ? 1280 : 1920;
+  var VBR = NARROW ? 2200000 : 3500000;
   var W = 1080, H = 1920;          /* 出片尺寸：按照片比例算，见 frameSize() */
   var ctx = canvas.getContext('2d');
 
@@ -123,16 +127,17 @@
     return arr[k];
   }
 
-  /* 横图给横版、竖图给竖版：短边 1080、长边不超过 1920；极端比例按中心裁到 16:9 / 9:16 */
+  /* 横图给横版、竖图给竖版：短边 1080、长边不超过 LONG_CAP（手机 1280、桌面 1920）；极端比例按中心裁到 16:9 / 9:16 */
   function frameSize(sw, sh){
     var ar = sw / sh;
     if (ar > 1.7778) ar = 1.7778;
     if (ar < 0.5625) ar = 0.5625;
     var w, h;
-    if (ar >= 1){ w = Math.min(1920, Math.round(1080 * ar)); h = Math.round(w / ar); }
-    else { h = Math.min(1920, Math.round(1080 / ar)); w = Math.round(h * ar); }
-    if (w > 1920){ w = 1920; h = Math.round(w / ar); }
-    if (h > 1920){ h = 1920; w = Math.round(h * ar); }
+    /* 短边跟着长边一起降，比例不变：长边超上限就整体缩小 */
+    if (ar >= 1){ w = Math.min(LONG_CAP, Math.round(1080 * ar)); h = Math.round(w / ar); }
+    else { h = Math.min(LONG_CAP, Math.round(1080 / ar)); w = Math.round(h * ar); }
+    if (w > LONG_CAP){ w = LONG_CAP; h = Math.round(w / ar); }
+    if (h > LONG_CAP){ h = LONG_CAP; w = Math.round(h * ar); }
     if (w % 2) w++;
     if (h % 2) h++;
     return { w: w, h: h };
@@ -344,52 +349,122 @@
     requestAnimationFrame(loop);
   }
 
-  function record(){
+  /* 读 MP4 里 mvhd 的时长：手机编码器偶尔写出时长为 0 的空壳文件（相册显示 00:00、播到一半就停），
+     录完先自检一遍，不合格就换下一个编码重录，免得把坏文件交出去。 */
+  function mp4Seconds(buf){
+    var u = new Uint8Array(buf);
+    var i, n = u.length - 8;
+    for (i = 0; i < n; i++){
+      if (u[i+4] === 0x6d && u[i+5] === 0x76 && u[i+6] === 0x68 && u[i+7] === 0x64){   /* 'mvhd' */
+        var p = i + 8;
+        var ver = u[p];
+        if (ver === 0){
+          var ts0 = (u[p+12] << 24 | u[p+13] << 16 | u[p+14] << 8 | u[p+15]) >>> 0;
+          var d0 = (u[p+16] << 24 | u[p+17] << 16 | u[p+18] << 8 | u[p+19]) >>> 0;
+          return ts0 ? d0 / ts0 : 0;
+        }
+        var ts1 = (u[p+20] << 24 | u[p+21] << 16 | u[p+22] << 8 | u[p+23]) >>> 0;
+        var hi = (u[p+24] << 24 | u[p+25] << 16 | u[p+26] << 8 | u[p+27]) >>> 0;
+        var lo = (u[p+28] << 24 | u[p+29] << 16 | u[p+30] << 8 | u[p+31]) >>> 0;
+        return ts1 ? (hi * 4294967296 + lo) / ts1 : 0;
+      }
+    }
+    return 0;
+  }
+
+  function blobSeconds(blob){
+    if (!blob || !blob.size) return 0;
+    if (blob.type.indexOf('mp4') < 0) return TOTAL;   /* webm 不查，直接收 */
+    return blob.arrayBuffer ? blob.arrayBuffer().then(mp4Seconds) : Promise.resolve(TOTAL);
+  }
+
+  /* 录一条片子：固定按真实时钟走到 TOTAL，再掐停；编码器中途出问题也照样把已录的段落交出来 */
+  function recordOnce(types){
     return new Promise(function(res){
-      var types = ['video/mp4;codecs=avc1.42E01E', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
       var mime = '';
       for (var i = 0; i < types.length; i++){
         if (window.MediaRecorder && MediaRecorder.isTypeSupported(types[i])){ mime = types[i]; break; }
       }
+      if (!mime){ res({ blob: null, mime: '', real: 0 }); return; }
       var stream = canvas.captureStream(FPS);
-      var rec = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 3500000 } : {});
+      var rec;
+      try { rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: VBR }); }
+      catch(e){ res({ blob: null, mime: mime, real: 0 }); return; }
       var chunks = [];
-      rec.ondataavailable = function(e){ if (e.data && e.data.size) chunks.push(e.data); };
+      var got = 0;
+      rec.ondataavailable = function(e){ if (e.data && e.data.size){ chunks.push(e.data); got += e.data.size; } };
+      rec.onerror = function(){ if (!rec._ended){ try { rec.stop(); } catch(e){} } };
       rec.onstop = function(){
         var real = rec._t0 ? Math.round((performance.now() - rec._t0) / 100) / 10 : 0;
-        try { console.log('[develop] recorded ' + real + 's, chunks ' + chunks.length + ', bytes ' + chunks.reduce(function(a, c){ return a + c.size; }, 0)); } catch(e){}
-        res({ blob: new Blob(chunks, { type: mime || 'video/webm' }), mime: mime, real: real });
+        var blob = new Blob(chunks, { type: mime || 'video/webm' });
+        try { console.log('[develop] ' + mime + ' recorded ' + real + 's, chunks ' + chunks.length + ', bytes ' + blob.size); } catch(e){}
+        var tracks = stream.getVideoTracks ? stream.getVideoTracks() : [];
+        for (var k = 0; k < tracks.length; k++){ try { tracks[k].stop(); } catch(e){} }
+        res({ blob: blob, mime: mime, real: real });
       };
-      rec.start(1000);
-      var t0 = performance.now();
-      rec._t0 = t0;
-      var ended = false, beat = null, tail = null;
+      var ended = false, begun = false, beat = null, tail = null, guard = null, t0 = 0;
       function paint(){
-        var el = (performance.now() - t0) / 1000;
+        var el = t0 ? (performance.now() - t0) / 1000 : 0;
         draw(el >= TOTAL ? 1 : progress(el));
       }
       /* 收尾只看真实时钟：手机把逐帧刷新降频时，片子也不会被截短 */
       function finish(){
         if (ended) return;
         ended = true;
+        rec._ended = true;
         if (beat){ clearInterval(beat); beat = null; }
         if (tail){ clearTimeout(tail); tail = null; }
+        if (guard){ clearTimeout(guard); guard = null; }
         draw(1);
-        setTimeout(function(){ rec.stop(); }, 120);
+        setTimeout(function(){ try { rec.stop(); } catch(e){} }, 120);
       }
-      function loop(){
-        paint();
-        if (!ended) requestAnimationFrame(loop);
+      /* 编码器在手机上要一两秒才真的开始出画格；原先一按就起表，那段显影没被录进去，
+         文件自然比 10 秒短、后面也没显完。这里等 onstart（或 1 秒兜底）再开始走表。 */
+      function begin(){
+        if (begun || ended) return;
+        begun = true;
+        if (guard){ clearTimeout(guard); guard = null; }
+        t0 = performance.now();
+        rec._t0 = t0;
+        draw(0);
+        function loop(){
+          paint();
+          if (!ended) requestAnimationFrame(loop);
+        }
+        requestAnimationFrame(loop);
+        /* 心跳补帧：即使 rAF 被压到几帧一秒，也按 250ms 重画，保证每一秒都有画格进文件 */
+        beat = setInterval(function(){
+          if (ended) return;
+          paint();
+          if ((performance.now() - t0) / 1000 >= TOTAL) finish();
+        }, 250);
+        tail = setTimeout(finish, TOTAL * 1000 + 400);
       }
-      requestAnimationFrame(loop);
-      /* 心跳补帧：即使 rAF 被压到几帧一秒，也按 250ms 重画，保证每一秒都有画格进文件 */
-      beat = setInterval(function(){
-        if (ended) return;
-        paint();
-        if ((performance.now() - t0) / 1000 >= TOTAL) finish();
-      }, 250);
-      tail = setTimeout(finish, TOTAL * 1000 + 200);
+      rec.onstart = begin;
+      rec.start(1000);
+      guard = setTimeout(begin, 1000);
     });
+  }
+
+  /* 先试 MP4；成片时长为 0 或只有半截，就退回 WebM（安卓上 WebM 编码稳得多），最多试两轮 */
+  function record(){
+    var tries = [
+      ['video/mp4;codecs=avc1.42E01E', 'video/mp4'],
+      ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm']
+    ];
+    var i = 0;
+    function step(){
+      if (i >= tries.length) return Promise.resolve({ blob: null, mime: '', real: 0 });
+      var list = tries[i++];
+      return recordOnce(list).then(function(r){
+        if (!r.blob || !r.blob.size) return step();
+        return blobSeconds(r.blob).then(function(sec){
+          if (i < tries.length && sec > 0 && sec < TOTAL * 0.7) return step();
+          return r;
+        });
+      });
+    }
+    return step();
   }
 
   /* 第二张的入口：点「换一张照片」先弹玩笑框，逗完再请他点一下去选图 */
@@ -437,6 +512,7 @@
     btn.disabled = true;
     note.textContent = TXT.recording;
     record().then(function(r){
+      if (!r.blob || !r.blob.size){ btn.disabled = false; note.textContent = TXT.failed; return; }
       var ext = r.mime.indexOf('mp4') >= 0 ? 'mp4' : 'webm';
       var d = new Date();
       var pad = function(n){ return n < 10 ? '0' + n : '' + n; };
