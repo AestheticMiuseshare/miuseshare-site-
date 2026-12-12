@@ -1,3 +1,5 @@
+/* VERSION 2026-12-12-A · 无署名无水印 · 祝福语左下角单行
+   认这个标记：文件第一行有 VERSION 2026-12-12-A 就是最新版 */
 /* assets/tool/develop.js — 显影视频生成：上传任意照片 → 按照片自身的横竖比例出片 → 录成 8 秒短片。
    渲染：WebGL 单 pass，逐帧只更新亮度阈值；白底/文字层只画一次。
    录制：MediaRecorder，支持 MP4 的浏览器直接出 MP4，否则退回 WebM。 */
@@ -122,15 +124,7 @@
     g.addColorStop(1, 'rgba(0,0,0,0.62)');
     c.fillStyle = g;
     c.fillRect(0, H - Math.round(360 * s), W, Math.round(360 * s));
-    c.fillStyle = '#fff';
-    c.textBaseline = 'alphabetic';
-    c.textAlign = 'left';
-    c.font = Math.round(44 * s) + 'px system-ui, sans-serif';
-    c.fillText('Miuseshare', Math.round(56 * s), H - Math.round(54 * s));
-    c.textAlign = 'right';
-    c.fillStyle = 'rgba(255,255,255,0.86)';
-    c.font = Math.round(28 * s) + 'px system-ui, sans-serif';
-    c.fillText('aestheticmiuseshare.github.io/miuseshare-site-', W - Math.round(56 * s), H - Math.round(56 * s));
+    /* 片子里不加署名和网址：祝福语或签名就落在左下角这一处 */
   }
 
   function prepare(img){
@@ -167,7 +161,7 @@
     buildMessage();
   }
 
-  /* 把输入的文字排成最多 3 行、居中、白字带阴影，单独存一层，逐帧只调透明度 */
+  /* 祝福语或签名：固定在左下角、只排一行，字号从 48 起随长度自动收到 28 */
   function buildMessage(){
     msgLayer = null;
     if (!msgInput) return;
@@ -175,42 +169,38 @@
     if (!raw) return;
 
     var s = W / 1080;
-    var size = Math.round(42 * s);
-    var lineH = Math.round(60 * s);
-    var maxW = W - Math.round(180 * s);
+    var padX = Math.round(56 * s);
+    var maxW = W - padX * 2;
+    var size = Math.round(48 * s);
+    var minSize = Math.round(28 * s);
     var c = document.createElement('canvas');
-    c.width = W;
     var x = c.getContext('2d');
+    for (; size >= minSize; size -= Math.round(2 * s)){
+      x.font = '500 ' + size + 'px system-ui, sans-serif';
+      if (x.measureText(raw).width <= maxW) break;
+    }
     x.font = '500 ' + size + 'px system-ui, sans-serif';
 
-    var lines = [], line = '', i, ch;
-    for (i = 0; i < raw.length; i++){
-      ch = raw.charAt(i);
-      var tryLine = line + ch;
-      if (x.measureText(tryLine).width > maxW && line){
-        lines.push(line);
-        line = ch;
-        if (lines.length === 3) break;
-      } else {
-        line = tryLine;
-      }
+    /* 一行放不下就一直收到最小号，还不够就截断加省略号 */
+    var line = raw;
+    if (x.measureText(line).width > maxW){
+      while (line.length > 1 && x.measureText(line + '…').width > maxW) line = line.slice(0, -1);
+      line = line + '…';
     }
-    if (lines.length < 3 && line) lines.push(line);
 
-    c.height = Math.max(lineH * lines.length + Math.round(24 * s), 1);
+    c.width = W;
+    c.height = Math.round(size * 1.6);
     x = c.getContext('2d');
     x.font = '500 ' + size + 'px system-ui, sans-serif';
-    x.textAlign = 'center';
+    x.textAlign = 'left';
     x.textBaseline = 'alphabetic';
     x.fillStyle = 'rgba(255,255,255,0.95)';
     x.shadowColor = 'rgba(0,0,0,0.55)';
-    x.shadowBlur = Math.round(18 * s);
+    x.shadowBlur = Math.round(16 * s);
     x.shadowOffsetY = Math.round(2 * s);
-    for (i = 0; i < lines.length; i++){
-      x.fillText(lines[i], W / 2, Math.round(12 * s) + lineH * (i + 1) - Math.round(12 * s));
-    }
+    x.fillText(line, padX, Math.round(size * 1.15));
     msgLayer = c;
-    msgLayer.bottom = H - Math.round(118 * s);
+    msgLayer.bottom = H - Math.round(40 * s);
   }
 
   function thresholdFor(p){
@@ -281,13 +271,13 @@
     try { f = new File([blob], name, { type: blob.type }); } catch(e){ f = null; }
     var canShare = !!(f && navigator.canShare && navigator.canShare({ files: [f] }) && navigator.share);
     if (canShare){
-      note.textContent = '生成好了，接着会弹出保存面板，自己挑存到哪。';
+      note.textContent = '想再做一张，点上面「换一张照片」。';
       navigator.share({ files: [f], title: 'Miuseshare 显影短片' }).then(function(){
-        note.textContent = '已交给你保存。想再做一张，点上面「换一张照片」。';
+        note.textContent = '想再做一张，点上面「换一张照片」。';
       }, function(err){
         if (err && err.name === 'AbortError'){
           /* 访客自己按了取消，就什么都不存 */
-          note.textContent = '这次没有保存。想再做一张，点上面「换一张照片」。';
+          note.textContent = '想再做一张，点上面「换一张照片」。';
         } else {
           /* 系统面板不让唤起（比如激活已过）：退回浏览器下载，别让片子白录 */
           downloadFile(blob, name);
@@ -306,7 +296,7 @@
     a.click();
     document.body.removeChild(a);
     setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
-    note.textContent = '已存到手机的「下载」文件夹。想再做一张，点上面「换一张照片」。';
+    note.textContent = '想再做一张，点上面「换一张照片」。';
   }
 
   function playPreview(){
