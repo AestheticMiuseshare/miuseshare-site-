@@ -1,5 +1,5 @@
-/* VERSION 2026-12-12-D · 成片 10 秒 · 按真实时钟收尾 · 无署名无水印 · 祝福语左下角单行 · 中英双语文案
-   认这个标记：文件第一行有 VERSION 2026-12-12-D 就是最新版 */
+/* VERSION 2026-12-12-E · 成片 10 秒 · 每秒落盘 + 码率降到 3.5M（治手机录到一半就断） · 无署名无水印 · 祝福语左下角单行 · 中英双语文案
+   认这个标记：文件第一行有 VERSION 2026-12-12-E 就是最新版 */
 /* assets/tool/develop.js — 显影视频生成：上传任意照片 → 按照片自身的横竖比例出片 → 录成 10 秒短片。
    渲染：WebGL 单 pass，逐帧只更新亮度阈值；白底/文字层只画一次。
    录制：MediaRecorder，支持 MP4 的浏览器直接出 MP4，否则退回 WebM。 */
@@ -74,11 +74,9 @@
   ].join('\n');
 
   var vs = gl.createShader(gl.VERTEX_SHADER);
-  gl.shaderSource(vs, vsrc);
-  gl.compileShader(vs);
+  gl.shaderSource(vs, vsrc); gl.compileShader(vs);
   var fs = gl.createShader(gl.FRAGMENT_SHADER);
-  gl.shaderSource(fs, fsrc);
-  gl.compileShader(fs);
+  gl.shaderSource(fs, fsrc); gl.compileShader(fs);
   if (!gl.getShaderParameter(fs, gl.COMPILE_STATUS)){
     note.textContent = TXT.shaderFail;
     return;
@@ -354,12 +352,17 @@
         if (window.MediaRecorder && MediaRecorder.isTypeSupported(types[i])){ mime = types[i]; break; }
       }
       var stream = canvas.captureStream(FPS);
-      var rec = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 5000000 } : {});
+      var rec = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 3500000 } : {});
       var chunks = [];
       rec.ondataavailable = function(e){ if (e.data && e.data.size) chunks.push(e.data); };
-      rec.onstop = function(){ res({ blob: new Blob(chunks, { type: mime || 'video/webm' }), mime: mime }); };
-      rec.start();
+      rec.onstop = function(){
+        var real = rec._t0 ? Math.round((performance.now() - rec._t0) / 100) / 10 : 0;
+        try { console.log('[develop] recorded ' + real + 's, chunks ' + chunks.length + ', bytes ' + chunks.reduce(function(a, c){ return a + c.size; }, 0)); } catch(e){}
+        res({ blob: new Blob(chunks, { type: mime || 'video/webm' }), mime: mime, real: real });
+      };
+      rec.start(1000);
       var t0 = performance.now();
+      rec._t0 = t0;
       var ended = false, beat = null, tail = null;
       function paint(){
         var el = (performance.now() - t0) / 1000;
