@@ -1,12 +1,12 @@
-/* VERSION 2026-12-12-H9 · 显完才停：完成帧确认 + 再数 30 帧定格 · 采样提到 512 长边（最亮像素取得更准） · 录完把 mvhd 时长写实 · 提示不报秒数 · 手机 720p · 去掉 start(1000) 分秒落盘（手机浏览器会因此录出空文件）· 等编码器真的开录才起表 · 成片自检 · 无署名无水印 · 祝福语左下角单行 · 中英双语文案
-   认这个标记：文件第一行有 VERSION 2026-12-12-H9 就是最新版 */
-/* assets/tool/develop.js — 显影视频生成：上传任意照片 → 按照片自身的横竖比例出片 → 显完才停表。
+/* VERSION 2026-12-12-H11 · 完成判据改成拿原图当基准：整张 160×120 亮度表逐像素比（亮部到顶、暗部到底、全图最大差都要过，缺一不算完）· 录一遍就交，不按秒数重录 · 显影完按钮变「保存这条短片」，手指点一下才弹系统保存面板 · 定格 30 帧 / 1.5 秒 · 手机 720p · 录完把 mvhd 时长写实 · 无署名无水印 · 祝福语左下角单行 · 中英双语文案
+   认这个标记：文件第一行有 VERSION 2026-12-12-H11 就是最新版 */
+/* assets/tool/develop.js — 显影视频生成：上传任意照片 → 按照片自身的横竖比例出片 → 显完才停。
    渲染：WebGL 单 pass，逐帧只更新亮度阈值；白底/文字层只画一次。
    录制：MediaRecorder，支持 MP4 的浏览器直接出 MP4，否则退回 WebM。 */
 (function(){
   /* 文案跟随页面语言：英文页 lang="en" 出英文，其余一律中文 */
   var IS_EN = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
-  var TAG = 'H9';   /* 排障标记：出错提示会带这个字母，用来确认手机跑的是哪一版 */
+  var TAG = 'H11';   /* 排障标记：出错提示会带这个字母，用来确认手机跑的是哪一版 */
   var TXT = IS_EN ? {
     noWebgl: 'This browser does not support WebGL, so the clip cannot be generated on this device.',
     shaderFail: 'The development filter failed to start. Try another browser.',
@@ -19,6 +19,9 @@
     loaded: function(w, h){ return 'Loaded. Here is a preview of the development (' + w + '×' + h + ').'; },
     unreadable: 'That image could not be read. Try another one.',
     recording: 'Recording. It stops by itself once the frame is fully developed. Keep this page in front.',
+    ready: 'Done. Tap “Save this clip” above to put it in your files or album.',
+    make: 'Generate',
+    save: 'Save this clip',
     changePhoto: 'Change photo',
     pickPhoto: 'Choose a photo',
     failed: 'Generation failed. Try another image or another browser.',
@@ -37,6 +40,9 @@
     loaded: function(w, h){ return '已载入，先给你看一遍显影效果（' + w + '×' + h + '）。'; },
     unreadable: '这张图读不出来，换一张试试。',
     recording: '正在录制，整张显完它会自己停；请让页面留在前台、不要切走。',
+    ready: '已生成，点上面「保存这条短片」，把片子存到文件或相册。',
+    make: '确定生成',
+    save: '保存这条短片',
     changePhoto: '换一张照片',
     pickPhoto: '选择照片',
     failed: '生成失败，换一张图或换浏览器再试。',
@@ -56,12 +62,15 @@
   if (!input || !canvas || !btn || !note) return;
 
   var FPS = 30;
-  /* DEV：显影时长，每张照片读了自己的明暗参数后重算，落在 8–14 秒，显完就停 */
+  /* DEV：显影时长，每张照片读了自己的明暗参数后重算，落在 8–14 秒。
+     它只管显影的节奏，不参与判断「有没有显完」——那个看的是画面和原图对不对得上 */
   var DEV = 10;
-  /* 显完之后的定格：先把「整张显完」这一帧确认到位，再数 30 帧（约 1 秒）并且至少站住 1.5 秒，才停表。
-     这两个数是帧数和时间，不是猜出来的——都从完成帧那一刻起算 */
+  /* 显完之后的定格：完成判据通过之后，再数 30 帧（约 1 秒）并且至少站住 1.5 秒，才停表 */
   var HOLD_FRAMES = 30;
   var HOLD_MIN = 1.5;
+  /* 开录后先空等一段再走显影：手机硬件编码器起头会丢一小段画格，把等待垫在显影前面，
+     丢的就只是开头那段空画面，显影本体不会缺 */
+  var LEAD = 1500;
   /* 屏幕窄的（手机）按 720p 出片：手机硬件编码器扛不住 1080×1920，会录到一半就断档 */
   var NARROW = (window.matchMedia && window.matchMedia('(max-width: 860px)').matches) || Math.min(window.innerWidth, window.innerHeight) < 600;
   var LONG_CAP = NARROW ? 1280 : 1920;
@@ -84,9 +93,9 @@
     'void main(){',
     '  vec4 c=texture2D(u,v);',
     '  float l=0.2126*c.r+0.7152*c.g+0.0722*c.b;',
-    '  float a=1.0-smoothstep(t-s,t+s,l);',
+    '  float a=1.0-smoothstep(t-s,t+s,l);',   /* 0 = 还没显影：直接出黑，不靠透明 */
     '  vec3 col=pow(c.rgb,vec3(0.74))*vec3(1.02,1.00,0.94)+vec3(o);',
-    '  gl_FragColor=vec4(min(col,vec3(1.0)),a);',
+    '  gl_FragColor=vec4(min(col,vec3(1.0))*a,1.0);',
     '}'
   ].join('\n');
 
@@ -128,6 +137,7 @@
   var made = 0;            /* 已经出过几条片子，用来决定第二张要不要开个小玩笑 */
   var jokeTimer = null;
   var jokedOnce = false;   /* 玩笑开过一次就放过，不再拦第二次点按 */
+  var pending = null;      /* 录好待保存的片子：等手指点一下再交给系统 */
   var quant = null;
   var bg = null;
   var msgLayer = null;     /* 祝福语层：可选输入，显影收口时淡入 */
@@ -197,8 +207,7 @@
     gl.bindTexture(gl.TEXTURE_2D, tex);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
 
-    /* 采样提到长边 512：180×135 会把只有一两个像素的镜面高光抹平，
-       取到的最大亮度偏低，收口就略欠。这里按成片比例缩到 512 长边，再隔一个像素取一个，约 5 万个样本 */
+    /* 采样按长边 512：缩得太小会把只有一两个像素的镜面高光抹平，取到的最大亮度偏低、收口就略欠 */
     var sw2 = W >= H ? 512 : Math.round(512 * W / H);
     var sh2 = W >= H ? Math.round(512 * H / W) : 512;
     var small = document.createElement('canvas');
@@ -213,8 +222,7 @@
     arr.sort(function(a, b){ return a - b; });
     quant = arr;
 
-    /* 显影时长跟着照片走：明暗拉得开、暗部厚的照片慢一点，平淡的快一点，落在 8–14 秒。
-       它只决定显影的节奏；什么时候停表，看的是完成帧有没有真的画到位 */
+    /* 显影时长跟着照片走：明暗拉得开、暗部厚的照片慢一点，平淡的快一点，落在 8–14 秒 */
     var q10 = quantile(quant, 0.10), q90 = quantile(quant, 0.90);
     var spread = q90 - q10;
     if (spread < 0) spread = 0;
@@ -229,7 +237,7 @@
 
     buildBackground();
     buildMessage();
-    makeRefThumb();
+    buildRef(c);          /* 基准就从这张原图（已按出片比例裁好）建，不另外采样 */
   }
 
   /* 祝福语或签名：固定在左下角、只排一行，字号从 48 起随长度自动收到 28 */
@@ -274,37 +282,103 @@
     msgLayer.bottom = H - Math.round(40 * s);
   }
 
-  /* 完成态参照：把照片按 p=1 渲一次，缩成 64×48 记下亮度，作为「整张显完」的画面底稿。
-     运行中拿当前画面对这个底稿，差得够小才算真的到位 */
-  var refThumb = null;
-  var thumbCv = document.createElement('canvas');
-  thumbCv.width = 64; thumbCv.height = 48;
-  var thumbCx = thumbCv.getContext('2d');
+  /* ===== 完成判据：拿原图做基准 =====
+     把原图（裁好那张）缩成 160×120，逐像素算出「过完片内同一套色调之后该有的亮度」，整张表留着。
+     运行中把当前画面也缩成 160×120 取亮度，跟这张表一格一格比。
+     四条同时过才算显完：
+       ① 整张平均差 ≤ 3
+       ② 全图逐像素最大差 ≤ 14（平均值会掩盖局部没显的块，这条挡住）
+       ③ 亮部：原图最亮那 1% 必须到顶（差 ≤ 8 级，最多容 2 格重采样噪声，等于 100%）
+       ④ 暗部：原图最暗那 1% 必须沉到底（差 ≤ 4 级），整张不能还带灰雾 */
+  var REF_W = 160, REF_H = 120;
+  var refLum = null;       /* 原图那条亮度表，0–255，一个格子一个数 */
+  var refBright = null;    /* 原图最亮 1% 的格子序号 */
+  var refDark = null;      /* 原图最暗 1% 的格子序号 */
+  var cmpCv = document.createElement('canvas');
+  cmpCv.width = REF_W; cmpCv.height = REF_H;
+  var cmpCx = cmpCv.getContext('2d');
+  var curBuf = new Uint8Array(REF_W * REF_H);
 
-  function thumbLum(){
-    thumbCx.drawImage(glc, 0, 0, 64, 48);
-    var td = thumbCx.getImageData(0, 0, 64, 48).data;
-    var out = [];
-    for (var i = 0; i < td.length; i += 4){
-      out.push(0.2126 * td[i] + 0.7152 * td[i+1] + 0.0722 * td[i+2]);
+  function buildRef(src){
+    refLum = null; refBright = null; refDark = null;
+    var n = REF_W * REF_H;
+    var c = document.createElement('canvas');
+    c.width = REF_W; c.height = REF_H;
+    var x = c.getContext('2d');
+    x.drawImage(src, 0, 0, REF_W, REF_H);
+    var d;
+    try { d = x.getImageData(0, 0, REF_W, REF_H).data; } catch(e){ return; }   /* 读不到就不设判据，宁可长一点也不误判 */
+
+    var arr = new Uint8Array(n);
+    for (var i = 0, k = 0; k < n; i += 4, k++){
+      /* 跟片内着色器同一套变换：gamma 0.74、抬底 0.012、通道系数 1.02 / 1.00 / 0.94 */
+      var r = d[i] / 255, g = d[i+1] / 255, b = d[i+2] / 255;
+      var R = Math.pow(r, 0.74) * 1.02 + 0.012;
+      var G = Math.pow(g, 0.74) * 1.00 + 0.012;
+      var B = Math.pow(b, 0.74) * 0.94 + 0.012;
+      if (R > 1) R = 1; if (G > 1) G = 1; if (B > 1) B = 1;
+      arr[k] = Math.round((0.2126 * R + 0.7152 * G + 0.0722 * B) * 255);
     }
-    return out;
+    refLum = arr;
+
+    /* 两头各取 1%：最亮管收口，最暗管黑位 */
+    var tmp = [];
+    for (var t = 0; t < n; t++) tmp.push(arr[t]);
+    tmp.sort(function(a, b){ return a - b; });
+    var lo = tmp[Math.floor(n * 0.01)];
+    var hi = tmp[Math.floor(n * 0.99)];
+    var bright = [], dark = [];
+    for (var j = 0; j < n; j++){
+      if (arr[j] >= hi) bright.push(j);
+      if (arr[j] <= lo) dark.push(j);
+    }
+    refBright = bright;
+    refDark = dark;
   }
 
-  function makeRefThumb(){
-    refThumb = null;
-    renderGL(1);
-    try { refThumb = thumbLum(); } catch(e){ refThumb = null; }
+  /* 当前画面取亮度：先铺黑再贴图，未显影（黑）的地方就是黑，跟看片子看到的一致 */
+  function curLum(){
+    cmpCx.clearRect(0, 0, REF_W, REF_H);
+    cmpCx.fillStyle = '#000';
+    cmpCx.fillRect(0, 0, REF_W, REF_H);
+    cmpCx.drawImage(glc, 0, 0, REF_W, REF_H);
+    var d = cmpCx.getImageData(0, 0, REF_W, REF_H).data;
+    for (var i = 0, k = 0; k < curBuf.length; i += 4, k++){
+      curBuf[k] = Math.round(0.2126 * d[i] + 0.7152 * d[i+1] + 0.0722 * d[i+2]);
+    }
+    return curBuf;
   }
 
-  /* 当前画面离完成态还差多少：0 表示一模一样 */
   function devDone(){
-    if (!refThumb) return true;
+    if (!refLum) return true;
     var cur;
-    try { cur = thumbLum(); } catch(e){ return true; }
-    var sum = 0;
-    for (var i = 0; i < cur.length; i++) sum += Math.abs(cur[i] - refThumb[i]);
-    return (sum / cur.length) <= 4;
+    try { cur = curLum(); } catch(e){ return true; }
+    var n = refLum.length;
+    var sum = 0, maxD = 0;
+    for (var i = 0; i < n; i++){
+      var dif = cur[i] - refLum[i];
+      if (dif < 0) dif = -dif;
+      sum += dif;
+      if (dif > maxD) maxD = dif;
+    }
+    if (sum / n > 3) return false;      /* 整张平均差 */
+    if (maxD > 14) return false;        /* 局部最大差：90% 的时候平均值已经很小，这条挡住没显的块 */
+    var k;
+    if (refBright){                     /* 亮部专项：最亮那 1% 必须到顶（差 ≤ 8 级，最多容 2 格重采样噪声） */
+      var failN = 0;
+      for (var b = 0; b < refBright.length; b++){
+        k = refBright[b];
+        if (cur[k] < refLum[k] - 8){ failN++; if (failN > 2) return false; }
+      }
+    }
+    if (refDark){                       /* 暗部专项：最暗那 1% 必须沉到底 */
+      for (var q = 0; q < refDark.length; q++){
+        k = refDark[q];
+        var d2 = cur[k] - refLum[k];
+        if (d2 < -4 || d2 > 4) return false;
+      }
+    }
+    return true;
   }
 
   function thresholdFor(p){
@@ -371,22 +445,21 @@
     }, 2000);
   }
 
-  /* 生成完把文件交给系统：手机上会弹出保存/分享面板，让访客自己挑存到哪（文件、相册、发给谁）。
-     这个面板是浏览器唯一能给到「选位置」的入口；桌面或不支持时退回普通下载。 */
+  /* 把文件交给系统：手机上弹出保存/分享面板，让访客自己挑存到哪（文件、相册、发给谁）。
+     这一步必须在手指刚点的那一下里调，隔了十几秒再自动调，浏览器会直接拒绝。 */
   function deliverFile(blob, name){
     var f = null;
     try { f = new File([blob], name, { type: blob.type }); } catch(e){ f = null; }
     var canShare = !!(f && navigator.canShare && navigator.canShare({ files: [f] }) && navigator.share);
     if (canShare){
-      note.textContent = TXT.after;
       navigator.share({ files: [f], title: TXT.shareTitle }).then(function(){
-        note.textContent = TXT.after;
+        saved();
       }, function(err){
         if (err && err.name === 'AbortError'){
-          /* 访客自己按了取消，就什么都不存 */
-          note.textContent = TXT.after;
+          /* 访客自己按了取消，就不算存过，片子还留在按钮上可以再点一次 */
+          note.textContent = TXT.ready;
         } else {
-          /* 系统面板不让唤起（比如激活已过）：退回浏览器下载，别让片子白录 */
+          /* 系统面板没能唤起：退回浏览器下载，别让片子白录 */
           downloadFile(blob, name);
         }
       });
@@ -403,6 +476,14 @@
     a.click();
     document.body.removeChild(a);
     setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+    saved();
+  }
+
+  function saved(){
+    pending = null;
+    btn.disabled = false;
+    btn.style.display = 'none';
+    btn.textContent = TXT.make;
     note.textContent = TXT.after;
   }
 
@@ -416,8 +497,7 @@
     requestAnimationFrame(loop);
   }
 
-  /* 读 MP4 里 mvhd 的时长：手机编码器偶尔写出时长为 0 的空壳文件（相册显示 00:00、播到一半就停），
-     录完先自检一遍，不合格就换下一个编码重录，免得把坏文件交出去。 */
+  /* 读 MP4 里 mvhd 的时长，只用来回填真实秒数，不拿来当「要不要重录」的判据 */
   function mp4Seconds(buf){
     var u = new Uint8Array(buf);
     var i, n = u.length - 8;
@@ -496,8 +576,8 @@
   /* 一律返回 Promise：早先这里对 webm 直接返回数字，后面接 .then 就炸，手机端因此整条失败 */
   function blobSeconds(blob){
     if (!blob || !blob.size) return Promise.resolve(0);
-    if (blob.type.indexOf('mp4') < 0) return Promise.resolve(DEV);   /* webm 不查，直接收 */
-    if (!blob.arrayBuffer) return Promise.resolve(DEV);
+    if (blob.type.indexOf('mp4') < 0) return Promise.resolve(0);
+    if (!blob.arrayBuffer) return Promise.resolve(0);
     return blob.arrayBuffer().then(function(b){
       try { return mp4Seconds(b); } catch(e){ return 0; }
     });
@@ -510,8 +590,8 @@
     } catch(e){}
   }
 
-  /* 录一条片子：走完 DEV 之后先认「完成帧」，再数 30 帧并且站住 1.5 秒，然后才掐停；
-     编码器中途出问题也照样把已录的段落交出来 */
+  /* 录一条片子：走完 DEV 之后每隔 250ms 拿画面跟原图基准对一次，认了「整张显完」才开始数帧，
+     数满 30 帧并且站住 1.5 秒才掐停；编码器中途出问题也照样把已录的段落交出来 */
   /* lead：开录后先空等多少毫秒再走显影。手机硬件编码器刚开始会丢一段画面，
      把这段等待垫在显影前面，动画就整段都能进文件 */
   function recordOnce(types, lead){
@@ -529,6 +609,7 @@
       try { rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: VBR }); }
       catch(e){ try { tracksStop(stream); } catch(e2){} res({ blob: null, mime: mime, real: 0, why: 'ctor', msg: e && e.message }); return; }
       var chunks = [];
+      var got = 0;
       rec.ondataavailable = function(e){ if (e.data && e.data.size){ chunks.push(e.data); got += e.data.size; } };
       rec.onerror = function(){ if (!rec._ended){ try { rec.stop(); } catch(e){} } };
       rec.onstop = function(){
@@ -539,21 +620,18 @@
         res({ blob: blob, mime: mime, real: real, why: chunks.length ? '' : 'nodata' });
       };
       var ended = false, begun = false, beat = null, tail = null, guard = null, t0 = 0;
-      var got = 0;
-      var okSeen = false;      /* 完成帧是否已经真的画到位 */
-      var holdFrames = 0;      /* 到位之后又画了多少帧 */
-      var holdT0 = 0;          /* 到位那一刻的时刻 */
+      var okSeen = false;      /* 完成判据是否已经真的过 */
+      var holdFrames = 0;      /* 过了之后又画了多少帧 */
+      var holdT0 = 0;          /* 过了那一刻的时刻 */
       function paint(){
         var el = t0 ? (performance.now() - t0) / 1000 : 0;
         var p = el >= DEV ? 1 : progress(el);
         draw(p);
-        if (p >= 1){
-          if (!okSeen && devDone()) okSeen = true;
-          if (okSeen){
-            holdFrames++;
-            if (!holdT0) holdT0 = performance.now();
-          }
+        if (p >= 1 && okSeen){
+          holdFrames++;
+          if (!holdT0) holdT0 = performance.now();
         }
+        return p;
       }
       /* 收尾只看真实时钟：手机把逐帧刷新降频时，片子也不会被截短 */
       function finish(){
@@ -564,34 +642,38 @@
         if (tail){ clearTimeout(tail); tail = null; }
         if (guard){ clearTimeout(guard); guard = null; }
         draw(1);
-        /* 完成帧确认之后的那 30 帧已经画完；这里再多留 300ms，让它真的被编码器吃进去 */
+        /* 判据通过之后的那 30 帧已经画完；这里再多留 300ms，让它真的被编码器吃进去 */
         setTimeout(function(){ try { rec.stop(); } catch(e){} }, 300);
       }
-      /* 编码器在手机上要一两秒才真的开始出画格；原先一按就起表，那段显影没被录进去，
-         文件自然比 10 秒短、后面也没显完。这里等 onstart（或 1 秒兜底）再开始走表。 */
+      /* 编码器在手机上要一两秒才真的开始出画格；原先一按就起表，那段显影没被录进去。
+         这里等 onstart（或 1 秒兜底）再开始走表。 */
       function begin(){
         if (begun || ended) return;
         begun = true;
         if (guard){ clearTimeout(guard); guard = null; }
         rec._t0 = performance.now();
-        t0 = rec._t0 + lead;      /* 显影从 lead 之后才起步，前面这段画格只有第一帧原样画面 */
+        t0 = rec._t0 + lead;      /* 显影从 lead 之后才起步，前面这段画格只有一张原样画面 */
         draw(0);
         function loop(){
           paint();
           if (!ended) requestAnimationFrame(loop);
         }
         requestAnimationFrame(loop);
-        /* 心跳补帧：即使 rAF 被压到几帧一秒，也按 250ms 重画，保证每一秒都有画格进文件 */
+        /* 心跳：既补帧（rAF 被压到几帧一秒时保证每秒都有画格进文件），也在这里比对原图基准。
+           比对挪到 250ms 一次，手机不用每帧都读像素 */
         beat = setInterval(function(){
           if (ended) return;
-          paint();
-          /* 停表条件：完成帧已确认 + 又画满 30 帧（或站住 2.5 秒兜底）+ 至少 1.5 秒 */
+          var p = paint();
+          if (p >= 1 && !okSeen){
+            if (devDone()){ okSeen = true; holdT0 = performance.now(); holdFrames = 0; }
+          }
           if (okSeen && holdT0){
             var holdMs = performance.now() - holdT0;
+            /* 数满 30 帧 + 至少 1.5 秒；万一帧被压得极稀，2.5 秒兜底 */
             if (holdMs >= HOLD_MIN * 1000 && (holdFrames >= HOLD_FRAMES || holdMs >= 2500)) finish();
           }
         }, 250);
-        tail = setTimeout(finish, lead + (DEV + 4) * 1000 + 800);
+        tail = setTimeout(finish, lead + (DEV + 6) * 1000 + 800);
       }
       rec.onstart = begin;
       /* 不用 start(1000)：安卓的 MP4 封装在分秒落盘时常常吐空数据（相册 00:00、或者干脆生成失败），
@@ -606,61 +688,42 @@
     });
   }
 
-  /* 先试 MP4；成片时长为 0 或只有半截，就退回 WebM（安卓上 WebM 编码稳得多）。
-     同一种编码下最多录三遍：手机编码器开录时会丢掉开头一段，丢多少就看成品比预期短多少，
-     把这个差值垫到 lead 里再录一遍，显影就能整段进文件。 */
+  /* 录一遍就交：mp4 只要出了字节就收下（时长能回填就回填），
+     完全没字节才退回 webm 再录一次。不再拿秒数当门槛重录——重录会让画面从头再显一遍。 */
   function record(){
-    var codecs = [
-      ['video/mp4;codecs=avc1.42E01E', 'video/mp4;codecs=avc1.4D401F', 'video/mp4'],
-      ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm']
-    ];
-    var ci = 0, best = null, msg = '', why = '', trail = [];
-    var NEED = DEV + 1.2;
+    var mp4 = ['video/mp4;codecs=avc1.42E01E', 'video/mp4;codecs=avc1.4D401F', 'video/mp4'];
+    var webm = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+    var msg = '', trail = [];
 
-    function pick(r){
-      if (!best || (r.sec || 0) > (best.sec || 0)) best = r;
-    }
-    function tryCodec(){
-      if (ci >= codecs.length){
-        var out = best || { blob: null, mime: '', real: 0, why: why || 'nodata', msg: msg };
-        out.trail = trail.join('+');
-        return Promise.resolve(out);
-      }
-      var list = codecs[ci++];
+    function once(list){
       var tag = list[0].indexOf('mp4') >= 0 ? 'mp4' : 'webm';
-      var lead = 0, attempt = 0;
-
-      function attemptOnce(){
-        attempt++;
-        return recordOnce(list, lead).then(function(r){
-          if (r.msg) msg = r.msg;
-          if (!r.blob || !r.blob.size){
-            why = r.why || 'nodata';
-            trail.push(tag + ':e' + (r.why || 'nodata'));
-            return tryCodec();
-          }
-          return fixDuration(r.blob, r.real || 0).then(function(fixed){
-            r.blob = fixed;
-            return blobSeconds(r.blob);
-          }).then(function(sec){
-            r.sec = sec;
-            trail.push(tag + ':' + (Math.round(sec * 10) / 10) + 's@' + (Math.round(lead / 100) / 10));
-            if (sec >= NEED) return r;
-            pick(r);
-            if (attempt <= 2){
-              /* 差多少就往后垫多少，再多留 300ms 余量 */
-              lead = lead + Math.max(500, Math.round((DEV + 2.2 - sec) * 1000) + 300);
-              return attemptOnce();
-            }
-            return tryCodec();
-          });
+      return recordOnce(list, LEAD).then(function(r){
+        if (r.msg) msg = r.msg;
+        if (!r.blob || !r.blob.size){
+          trail.push(tag + ':e' + (r.why || 'nodata'));
+          return null;
+        }
+        return fixDuration(r.blob, r.real || 0).then(function(fixed){
+          r.blob = fixed;
+          return blobSeconds(r.blob);
+        }).then(function(sec){
+          r.sec = sec;
+          trail.push(tag + ':' + (Math.round((sec || 0) * 10) / 10) + 's');
+          return r;
         });
-      }
-      return attemptOnce();
+      }, function(e){
+        trail.push(tag + ':reject');
+        msg = msg || (e && e.message);
+        return null;
+      });
     }
 
-    return tryCodec().catch(function(e){
-      return { blob: null, mime: '', real: 0, why: 'code', msg: (e && e.message) || String(e), trail: trail.join('+') };
+    return once(mp4).then(function(a){
+      if (a && a.blob && a.blob.size) return a;
+      return once(webm).then(function(b){
+        if (b && b.blob && b.blob.size) return b;
+        return { blob: null, mime: '', real: 0, why: 'nodata', msg: msg, trail: trail.join('+') };
+      });
     });
   }
 
@@ -685,7 +748,9 @@
     var f = input.files && input.files[0];
     if (!f) return;
     if (!/^image\//.test(f.type)){ note.textContent = TXT.notImage; return; }
-    /* 换了一张照片：重新走一遍显影 */
+    /* 换了一张照片：旧的待保存片子作废，按钮回到「确定生成」 */
+    pending = null;
+    btn.textContent = TXT.make;
     if (pickLabel) pickLabel.textContent = TXT.pickPhoto;
     note.textContent = TXT.reading;
     var fr = new FileReader();
@@ -704,7 +769,15 @@
     fr.readAsDataURL(f);
   });
 
+  /* 同一个按钮两个身份：还没录时是「确定生成」，录好之后变成「保存这条短片」。
+     点保存这一步必须落在手指刚按下去的那一下，系统面板才肯出来。 */
   btn.addEventListener('click', function(){
+    if (pending){
+      btn.disabled = true;
+      var p = pending;
+      deliverFile(p.blob, p.name);
+      return;
+    }
     if (btn.disabled) return;
     btn.disabled = true;
     note.textContent = TXT.recording;
@@ -720,10 +793,13 @@
       var pad = function(n){ return n < 10 ? '0' + n : '' + n; };
       var stamp = '' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '-' + pad(d.getHours()) + pad(d.getMinutes()) + pad(d.getSeconds());
       made++;
+      pending = { blob: r.blob, name: 'miuseshare-develop-' + stamp + '.' + ext };
       btn.disabled = false;
-      btn.style.display = 'none';
+      btn.textContent = TXT.save;      /* 换身份：下一步等手指点保存 */
+      btn.style.display = 'block';
       if (pickLabel) pickLabel.textContent = TXT.changePhoto;
-      deliverFile(r.blob, 'miuseshare-develop-' + stamp + '.' + ext);
+      note.textContent = TXT.ready;
+      draw(1);
     }, function(err){
       btn.disabled = false;
       note.textContent = TXT.failed + ' [' + TAG + '·reject' + (err && err.message ? '·' + err.message : '') + ']';
