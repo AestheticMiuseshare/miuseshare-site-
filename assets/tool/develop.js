@@ -1,12 +1,12 @@
-/* VERSION 2026-12-12-H15 · 改成常规 MP4（安卓相册才认时长）· 定格再站一秒（90 帧 / 3.5 秒）· 未显影处是相纸底色 · 完成判据拿原图 160×120 亮度表逐像素比（亮部到顶、暗部到底、最大差）· 录一遍就交 · 显影完按钮变「保存这条短片」· 手机 720p · 无署名无水印 · 祝福语左下角单行 · 中英双语文案
-   认这个标记：文件第一行有 VERSION 2026-12-12-H15 就是最新版 */
+/* VERSION 2026-12-12-H16 · 常规 MP4 + moov 挪到文件头（ftyp → moov → mdat）· 定格 90 帧 / 3.5 秒 · 未显影处是相纸底色 · 完成判据拿原图 160×120 亮度表逐像素比（亮部到顶、暗部到底、最大差）· 录一遍就交 · 显影完按钮变「保存这条短片」· 手机 720p · 无署名无水印 · 祝福语左下角单行 · 中英双语文案
+   认这个标记：文件第一行有 VERSION 2026-12-12-H16 就是最新版 */
 /* assets/tool/develop.js — 显影视频生成：上传任意照片 → 按照片自身的横竖比例出片 → 显完才停。
    渲染：WebGL 单 pass，逐帧只更新亮度阈值；白底/文字层只画一次。
    录制：MediaRecorder，支持 MP4 的浏览器直接出 MP4，否则退回 WebM。 */
 (function(){
   /* 文案跟随页面语言：英文页 lang="en" 出英文，其余一律中文 */
   var IS_EN = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
-  var TAG = 'H15';   /* 排障标记：出错提示会带这个字母，用来确认手机跑的是哪一版 */
+  var TAG = 'H16';   /* 排障标记：出错提示会带这个字母，用来确认手机跑的是哪一版 */
   var TXT = IS_EN ? {
     noWebgl: 'This browser does not support WebGL, so the clip cannot be generated on this device.',
     shaderFail: 'The development filter failed to start. Try another browser.',
@@ -546,8 +546,9 @@
   function num64(n){ var hi = Math.floor(n / 4294967296), lo = n % 4294967296; return new Uint8Array([(hi>>>24)&255,(hi>>>16)&255,(hi>>>8)&255,hi&255,(lo>>>24)&255,(lo>>>16)&255,(lo>>>8)&255,lo&255]); }
   function sub(b, s, e){ return b.subarray(s, e); }
 
-  /* 把浏览器录的分片 MP4（moof/mdat/mfra）改写成常规 MP4（ftyp + mdat + moov）。
-     安卓相册只认后者：分片 MP4 哪怕头部时长写对了，媒体库照样记成 0 毫秒、缩略图 00:00。 */
+  /* 把浏览器录的分片 MP4（moof/mdat/mfra）改写成常规 MP4（ftyp + moov + mdat）。
+     安卓相册只认后者：分片 MP4 哪怕头部时长写对了，媒体库照样记成 0 毫秒、缩略图 00:00；
+     moov 还必须在 mdat 前面，否则相册要扫到文件末尾才拿到时长，点播放也要等整份文件读完才起播。 */
   function defragMp4(buf){
     var b = new Uint8Array(buf);
     var top = listBoxes(b, 0, b.length);
@@ -700,20 +701,29 @@
     else mvhdArr.set(num64(movieDur), 8 + 4 + 8 + 8 + 4);
 
     var moovNew = boxOf('moov', [mvhdArr, trakNew]);
-    var ftyp = pick(top, 'ftyp');
-    var ftypBytes = ftyp ? sub(b, ftyp.s, ftyp.pe) : new Uint8Array([0,0,0,20, 0x66,0x74,0x79,0x70, 0x69,0x73,0x6f,0x6d, 0,0,2,0, 0x69,0x73,0x6f,0x6d]);
+    /* ftyp 固定写常见的兼容组合：安卓相册与播放器先认这四个字母，认得快才肯往下读 moov */
+    var ftypBytes = new Uint8Array([
+      0, 0, 0, 28, 0x66, 0x74, 0x79, 0x70,        /* 28 字节 'ftyp' */
+      0x69, 0x73, 0x6f, 0x6d,                    /* isom */
+      0, 0, 2, 0,                                /* minor version */
+      0x69, 0x73, 0x6f, 0x6d,                    /* isom */
+      0x69, 0x73, 0x6f, 0x32,                    /* iso2 */
+      0x6d, 0x70, 0x34, 0x31                     /* mp41 */
+    ]);
 
     var mdatBox = boxOf('mdat', [payload]);
-    var outLen = ftypBytes.length + mdatBox.length + moovNew.length;
+    /* 布局改成 ftyp → moov → mdat：moov 挪到文件头，媒体库一打开文件就能读到时长和样本表，
+       缩略图上的 00:00、以及「点播放要点好几次才动」（得先把整个文件读到尾部才找得到 moov）都跟着好 */
+    var outLen = ftypBytes.length + moovNew.length + mdatBox.length;
     var out = new Uint8Array(outLen);
     var w = 0;
     out.set(ftypBytes, w); w += ftypBytes.length;
-    out.set(mdatBox, w); w += mdatBox.length;
     var moovAt = w;
-    out.set(moovNew, w);
+    out.set(moovNew, w); w += moovNew.length;
+    out.set(mdatBox, w);
 
-    /* 回填 stco：mdat 内容起点 + 每片在 payload 里的位置 */
-    var mdatPayloadStart = ftypBytes.length + 8;
+    /* 回填 stco：mdat 内容起点 = ftyp + moov + mdat 头 8 字节 */
+    var mdatPayloadStart = ftypBytes.length + moovNew.length + 8;
     var stcoPos = findType(out, moovAt, outLen, 'stco');
     if (stcoPos < 0) return null;
     var entries = u32b(out, stcoPos + 12);
@@ -818,7 +828,7 @@
   }
 
   /* 录完先整理封装：浏览器给的是分片 MP4（moof 一片一片），安卓相册只认常规 MP4
-     （ftyp + mdat + moov 一次写全），分片的它记不住时长，缩略图就 00:00。
+     （ftyp + moov + mdat 一次写全），分片的它记不住时长，缩略图就 00:00。
      认得出来就改写成常规 MP4；认不出来（没有 moof）才退回只补时长的做法。 */
   function normalizeMp4(blob, sec){
     if (!blob || !blob.size) return Promise.resolve({ blob: blob, sec: 0 });
