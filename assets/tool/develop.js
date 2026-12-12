@@ -1,6 +1,6 @@
-/* VERSION 2026-12-12-C · 成片拉长到 8.5 秒 · 无署名无水印 · 祝福语左下角单行 · 中英双语文案
-   认这个标记：文件第一行有 VERSION 2026-12-12-C 就是最新版 */
-/* assets/tool/develop.js — 显影视频生成：上传任意照片 → 按照片自身的横竖比例出片 → 录成 8.5 秒短片。
+/* VERSION 2026-12-12-D · 成片 10 秒 · 按真实时钟收尾 · 无署名无水印 · 祝福语左下角单行 · 中英双语文案
+   认这个标记：文件第一行有 VERSION 2026-12-12-D 就是最新版 */
+/* assets/tool/develop.js — 显影视频生成：上传任意照片 → 按照片自身的横竖比例出片 → 录成 10 秒短片。
    渲染：WebGL 单 pass，逐帧只更新亮度阈值；白底/文字层只画一次。
    录制：MediaRecorder，支持 MP4 的浏览器直接出 MP4，否则退回 WebM。 */
 (function(){
@@ -17,7 +17,7 @@
     reading: 'Reading your photo…',
     loaded: function(w, h){ return 'Loaded. Here is a preview of the development (' + w + '×' + h + ').'; },
     unreadable: 'That image could not be read. Try another one.',
-    recording: 'Recording 8.5 seconds. Keep this page in front and do not switch away.',
+    recording: 'Recording 10 seconds. Keep this page in front and do not switch away.',
     changePhoto: 'Change photo',
     pickPhoto: 'Choose a photo',
     failed: 'Generation failed. Try another image or another browser.'
@@ -32,7 +32,7 @@
     reading: '正在读取照片…',
     loaded: function(w, h){ return '已载入，先给你看一遍显影效果（' + w + '×' + h + '）。'; },
     unreadable: '这张图读不出来，换一张试试。',
-    recording: '正在录制 8.5 秒，请让页面留在前台、不要切走。',
+    recording: '正在录制 10 秒，请让页面留在前台、不要切走。',
     changePhoto: '换一张照片',
     pickPhoto: '选择照片',
     failed: '生成失败，换一张图或换浏览器再试。'
@@ -48,7 +48,7 @@
   var jokeB = document.getElementById('jokeB');
   if (!input || !canvas || !btn || !note) return;
 
-  var FPS = 30, TOTAL = 8.5;
+  var FPS = 30, TOTAL = 10;
   var W = 1080, H = 1920;          /* 出片尺寸：按照片比例算，见 frameSize() */
   var ctx = canvas.getContext('2d');
 
@@ -74,17 +74,17 @@
   ].join('\n');
 
   var vs = gl.createShader(gl.VERTEX_SHADER);
-  gl.shaderSource(vs, vsrc); gl.compileShader(vs);
+  gl.shaderSource(vs, vsrc);
+  gl.compileShader(vs);
   var fs = gl.createShader(gl.FRAGMENT_SHADER);
-  gl.shaderSource(fs, fsrc); gl.compileShader(fs);
+  gl.shaderSource(fs, fsrc);
+  gl.compileShader(fs);
   if (!gl.getShaderParameter(fs, gl.COMPILE_STATUS)){
     note.textContent = TXT.shaderFail;
     return;
   }
   var prog = gl.createProgram();
-  gl.attachShader(prog, vs);
-  gl.attachShader(prog, fs);
-  gl.linkProgram(prog);
+  gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
   gl.useProgram(prog);
 
   var buf = gl.createBuffer();
@@ -247,11 +247,11 @@
     return a + (b - a) * ((p - 0.90) / 0.10);
   }
 
-  /* 8.5 秒时间表：0–0.4 原样停留，0.4–7.1 显影到 90%，7.1–7.5 收口，最后 1 秒定格 */
+  /* 10 秒时间表：0–0.5 原样停留，0.5–8.5 显影到 90%，8.5–9.0 收口，最后 1 秒定格 */
   function progress(el){
-    if (el < 0.4) return 0;
-    if (el < 7.1) return 0.90 * (el - 0.4) / 6.7;
-    if (el < 7.5) return 0.90 + 0.10 * (el - 7.1) / 0.4;
+    if (el < 0.5) return 0;
+    if (el < 8.5) return 0.90 * (el - 0.5) / 8.0;
+    if (el < 9.0) return 0.90 + 0.10 * (el - 8.5) / 0.5;
     return 1;
   }
 
@@ -360,13 +360,32 @@
       rec.onstop = function(){ res({ blob: new Blob(chunks, { type: mime || 'video/webm' }), mime: mime }); };
       rec.start();
       var t0 = performance.now();
-      function loop(now){
-        var el = (now - t0) / 1000;
+      var ended = false, beat = null, tail = null;
+      function paint(){
+        var el = (performance.now() - t0) / 1000;
         draw(el >= TOTAL ? 1 : progress(el));
-        if (el < TOTAL) requestAnimationFrame(loop);
-        else setTimeout(function(){ rec.stop(); }, 90);
+      }
+      /* 收尾只看真实时钟：手机把逐帧刷新降频时，片子也不会被截短 */
+      function finish(){
+        if (ended) return;
+        ended = true;
+        if (beat){ clearInterval(beat); beat = null; }
+        if (tail){ clearTimeout(tail); tail = null; }
+        draw(1);
+        setTimeout(function(){ rec.stop(); }, 120);
+      }
+      function loop(){
+        paint();
+        if (!ended) requestAnimationFrame(loop);
       }
       requestAnimationFrame(loop);
+      /* 心跳补帧：即使 rAF 被压到几帧一秒，也按 250ms 重画，保证每一秒都有画格进文件 */
+      beat = setInterval(function(){
+        if (ended) return;
+        paint();
+        if ((performance.now() - t0) / 1000 >= TOTAL) finish();
+      }, 250);
+      tail = setTimeout(finish, TOTAL * 1000 + 200);
     });
   }
 
