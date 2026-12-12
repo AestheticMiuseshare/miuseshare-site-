@@ -1,12 +1,12 @@
-/* VERSION 2026-12-12-H2 · 成片 10 秒 · 手机 720p · 去掉 start(1000) 分秒落盘（手机浏览器会因此录出空文件）· 等编码器真的开录才起表 · 成片自检 · 无署名无水印 · 祝福语左下角单行 · 中英双语文案
-   认这个标记：文件第一行有 VERSION 2026-12-12-H2 就是最新版 */
+/* VERSION 2026-12-12-H3 · 成片 10 秒 · 手机 720p · 去掉 start(1000) 分秒落盘（手机浏览器会因此录出空文件）· 等编码器真的开录才起表 · 成片自检 · 无署名无水印 · 祝福语左下角单行 · 中英双语文案
+   认这个标记：文件第一行有 VERSION 2026-12-12-H3 就是最新版 */
 /* assets/tool/develop.js — 显影视频生成：上传任意照片 → 按照片自身的横竖比例出片 → 录成 10 秒短片。
    渲染：WebGL 单 pass，逐帧只更新亮度阈值；白底/文字层只画一次。
    录制：MediaRecorder，支持 MP4 的浏览器直接出 MP4，否则退回 WebM。 */
 (function(){
   /* 文案跟随页面语言：英文页 lang="en" 出英文，其余一律中文 */
   var IS_EN = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
-  var TAG = 'H2';   /* 排障标记：出错提示会带这个字母，用来确认手机跑的是哪一版 */
+  var TAG = 'H3';   /* 排障标记：出错提示会带这个字母，用来确认手机跑的是哪一版 */
   var TXT = IS_EN ? {
     noWebgl: 'This browser does not support WebGL, so the clip cannot be generated on this device.',
     shaderFail: 'The development filter failed to start. Try another browser.',
@@ -134,7 +134,7 @@
     return arr[k];
   }
 
-  /* 横图给横版、竖图给竖版：短边 1080、长边不超 LONG_CAP（手机 1280、桌面 1920）；极端比例按中心裁到 16:9 / 9:16 */
+  /* 横图给横版、竖图给竖版：短边 1080、长边不超过 LONG_CAP（手机 1280、桌面 1920）；极端比例按中心裁到 16:9 / 9:16 */
   function frameSize(sw, sh){
     var ar = sw / sh;
     if (ar > 1.7778) ar = 1.7778;
@@ -379,10 +379,14 @@
     return 0;
   }
 
+  /* 一律返回 Promise：早先这里对 webm 直接返回数字，后面接 .then 就炸，手机端因此整条失败 */
   function blobSeconds(blob){
-    if (!blob || !blob.size) return 0;
-    if (blob.type.indexOf('mp4') < 0) return TOTAL;   /* webm 不查，直接收 */
-    return blob.arrayBuffer ? blob.arrayBuffer().then(mp4Seconds) : Promise.resolve(TOTAL);
+    if (!blob || !blob.size) return Promise.resolve(0);
+    if (blob.type.indexOf('mp4') < 0) return Promise.resolve(TOTAL);   /* webm 不查，直接收 */
+    if (!blob.arrayBuffer) return Promise.resolve(TOTAL);
+    return blob.arrayBuffer().then(function(b){
+      try { return mp4Seconds(b); } catch(e){ return 0; }
+    });
   }
 
   function tracksStop(stream){
@@ -471,23 +475,28 @@
   /* 先试 MP4；成片时长为 0 或只有半截，就退回 WebM（安卓上 WebM 编码稳得多），最多试两轮 */
   function record(){
     var tries = [
-      ['video/mp4;codecs=avc1.42E01E', 'video/mp4'],
+      ['video/mp4;codecs=avc1.42E01E', 'video/mp4;codecs=avc1.4D401F', 'video/mp4'],
       ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm']
     ];
-    var i = 0, why = '', msg = '';
+    var i = 0, why = '', msg = '', trail = [];
+    /* 每轮试了什么、结果如何都记下来：失败时提示里带出来，方便在手机上直接看出卡在哪一步 */
     function step(){
-      if (i >= tries.length) return Promise.resolve({ blob: null, mime: '', real: 0, why: why, msg: msg });
+      if (i >= tries.length) return Promise.resolve({ blob: null, mime: '', real: 0, why: why, msg: msg, trail: trail.join('+') });
       var list = tries[i++];
+      var tag = list[0].indexOf('mp4') >= 0 ? 'mp4' : 'webm';
       return recordOnce(list).then(function(r){
         if (r.msg) msg = r.msg;
-        if (!r.blob || !r.blob.size){ why = r.why || 'nodata'; return step(); }
+        if (!r.blob || !r.blob.size){ why = r.why || 'nodata'; trail.push(tag + ':' + (r.why || 'nodata')); return step(); }
         return blobSeconds(r.blob).then(function(sec){
-          if (i < tries.length && sec > 0 && sec < TOTAL * 0.7){ why = 'short'; return step(); }
+          /* sec 为 0 也是坏片（相册会显示 00:00），和只有半截一样退回下一轮 */
+          if (i < tries.length && sec < TOTAL * 0.7){ why = 'short'; trail.push(tag + ':' + (Math.round(sec * 10) / 10) + 's'); return step(); }
+          trail.push(tag + ':ok' + (Math.round(sec * 10) / 10) + 's');
+          r.trail = trail.join('+');
           return r;
         });
       });
     }
-    return step().catch(function(e){ return { blob: null, mime: '', real: 0, why: 'code', msg: (e && e.message) || String(e) }; });
+    return step().catch(function(e){ return { blob: null, mime: '', real: 0, why: 'code', msg: (e && e.message) || String(e), trail: trail.join('+') }; });
   }
 
   /* 第二张的入口：点「换一张照片」先弹玩笑框，逗完再请他点一下去选图 */
@@ -538,7 +547,7 @@
       if (!r.blob || !r.blob.size){
         btn.disabled = false;
         var why = r.why === 'nomime' ? TXT.whyNoMime : (r.why === 'start' ? TXT.whyStart : TXT.whyNoData);
-        note.textContent = why + ' [' + TAG + '·' + (r.why || '?') + (r.msg ? '·' + r.msg : '') + ']';
+        note.textContent = why + ' [' + TAG + '·' + (r.trail || r.why || '?') + (r.msg ? '·' + r.msg : '') + ']';
         return;
       }
       var ext = r.mime.indexOf('mp4') >= 0 ? 'mp4' : 'webm';
