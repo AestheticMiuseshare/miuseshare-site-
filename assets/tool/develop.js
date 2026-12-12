@@ -1,12 +1,12 @@
-/* VERSION 2026-12-12-H11 · 完成判据改成拿原图当基准：整张 160×120 亮度表逐像素比（亮部到顶、暗部到底、全图最大差都要过，缺一不算完）· 录一遍就交，不按秒数重录 · 显影完按钮变「保存这条短片」，手指点一下才弹系统保存面板 · 定格 30 帧 / 1.5 秒 · 手机 720p · 录完把 mvhd 时长写实 · 无署名无水印 · 祝福语左下角单行 · 中英双语文案
-   认这个标记：文件第一行有 VERSION 2026-12-12-H11 就是最新版 */
+/* VERSION 2026-12-12-H12 · 未显影处改成相纸底色（不再一片黑）· 时长写回 mvhd / tkhd / mdhd / mehd 四处，相册不再 00:00 · 完成判据拿原图 160×120 亮度表逐像素比（亮部到顶、暗部到底、最大差）· 录一遍就交 · 显影完按钮变「保存这条短片」· 定格 30 帧 / 1.5 秒 · 手机 720p · 无署名无水印 · 祝福语左下角单行 · 中英双语文案
+   认这个标记：文件第一行有 VERSION 2026-12-12-H12 就是最新版 */
 /* assets/tool/develop.js — 显影视频生成：上传任意照片 → 按照片自身的横竖比例出片 → 显完才停。
-   渲染：WebGL 单 pass，逐帧只更新亮度阈值；白底/文字层只画一次。
+   渲染：WebGL 单 pass，逐帧只更新亮度阈值；相纸层、文字层只画一次。
    录制：MediaRecorder，支持 MP4 的浏览器直接出 MP4，否则退回 WebM。 */
 (function(){
   /* 文案跟随页面语言：英文页 lang="en" 出英文，其余一律中文 */
   var IS_EN = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
-  var TAG = 'H11';   /* 排障标记：出错提示会带这个字母，用来确认手机跑的是哪一版 */
+  var TAG = 'H12';   /* 排障标记：出错提示会带这个字母，用来确认手机跑的是哪一版 */
   var TXT = IS_EN ? {
     noWebgl: 'This browser does not support WebGL, so the clip cannot be generated on this device.',
     shaderFail: 'The development filter failed to start. Try another browser.',
@@ -75,6 +75,8 @@
   var NARROW = (window.matchMedia && window.matchMedia('(max-width: 860px)').matches) || Math.min(window.innerWidth, window.innerHeight) < 600;
   var LONG_CAP = NARROW ? 1280 : 1920;
   var VBR = NARROW ? 2200000 : 3500000;
+  /* 相纸底色：显影前是这张米色纸，不是黑场。亮度约 199，比照片最亮处低四十来级，高光浮出来才看得见 */
+  var PAPER = '#cfc7b6';
   var W = 1080, H = 1920;          /* 出片尺寸：按照片比例算，见 frameSize() */
   var ctx = canvas.getContext('2d');
 
@@ -93,9 +95,9 @@
     'void main(){',
     '  vec4 c=texture2D(u,v);',
     '  float l=0.2126*c.r+0.7152*c.g+0.0722*c.b;',
-    '  float a=1.0-smoothstep(t-s,t+s,l);',   /* 0 = 还没显影：直接出黑，不靠透明 */
+    '  float a=1.0-smoothstep(t-s,t+s,l);',   /* a=1 已显影、a=0 还没显影：靠 alpha 叠在相纸底上 */
     '  vec3 col=pow(c.rgb,vec3(0.74))*vec3(1.02,1.00,0.94)+vec3(o);',
-    '  gl_FragColor=vec4(min(col,vec3(1.0))*a,1.0);',
+    '  gl_FragColor=vec4(min(col,vec3(1.0)),a);',
     '}'
   ].join('\n');
 
@@ -336,7 +338,8 @@
     refDark = dark;
   }
 
-  /* 当前画面取亮度：先铺黑再贴图，未显影（黑）的地方就是黑，跟看片子看到的一致 */
+  /* 当前画面取亮度：比对这一层仍铺黑底——已显影的地方是照片本色，没显影的地方落到黑，
+     两者跟原图基准的差就拉得最开。片子看到的是相纸底，这里只是量尺 */
   function curLum(){
     cmpCx.clearRect(0, 0, REF_W, REF_H);
     cmpCx.fillStyle = '#000';
@@ -410,7 +413,7 @@
 
   function draw(p){
     ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = '#000';
+    ctx.fillStyle = PAPER;
     ctx.fillRect(0, 0, W, H);
     renderGL(p);
     ctx.drawImage(glc, 0, 0);
@@ -526,46 +529,50 @@
     u[i] = (v >>> 24) & 255; u[i+1] = (v >>> 16) & 255; u[i+2] = (v >>> 8) & 255; u[i+3] = v & 255;
   }
 
-  /* 手机编码器写的分片 MP4 里，mvhd 的 duration 常常是 0（相册就显示 00:00、也拖不到结尾）。
-     录完整段都在手里，直接把真实秒数写回 mvhd 和 mehd，文件头和内容是一致的，只是补全时长字段。 */
+  /* 手机编码器写的分片 MP4 里，mvhd / tkhd / mdhd 的 duration 常常是 0，相册就显示 00:00。
+     录完整段都在手里，把真实秒数写回这四处时长字段（各按自己的时间刻度换算）。 */
   function fixDuration(blob, sec){
     if (!blob || !blob.size) return Promise.resolve(blob);
     if (blob.type.indexOf('mp4') < 0) return Promise.resolve(blob);
     if (!blob.arrayBuffer || !sec || sec <= 0) return Promise.resolve(blob);
     return blob.arrayBuffer().then(function(buf){
       var u = new Uint8Array(buf);
-      var ts = 0, i, n = u.length - 8, done = false;
+      var n = u.length - 8, i;
+      /* 电影时间刻度从 mvhd 取，tkhd / mehd 都按它换算 */
+      var movieTs = 0;
       for (i = 0; i < n; i++){
-        if (u[i+4] === 0x6d && u[i+5] === 0x76 && u[i+6] === 0x68 && u[i+7] === 0x64){   /* mvhd */
-          var p = i + 8;
-          if (u[p] === 0){
-            ts = be32(u, p + 12);
-            if (ts){ put32(u, p + 16, Math.round(sec * ts)); done = true; }
-          } else {
-            ts = be32(u, p + 20);
-            if (ts){
-              var ticks = Math.round(sec * ts);
-              put32(u, p + 24, Math.floor(ticks / 4294967296));
-              put32(u, p + 28, ticks % 4294967296);
-              done = true;
-            }
-          }
+        if (u[i+4] === 0x6d && u[i+5] === 0x76 && u[i+6] === 0x68 && u[i+7] === 0x64){
+          movieTs = u[i+8] === 0 ? be32(u, i+8+12) : be32(u, i+8+20);
           break;
         }
       }
-      if (ts){
-        for (i = 0; i < n; i++){
-          if (u[i+4] === 0x6d && u[i+5] === 0x65 && u[i+6] === 0x68 && u[i+7] === 0x64){   /* mehd */
-            var q = i + 8;
-            if (u[q] === 0) put32(u, q + 4, Math.round(sec * ts));
-            else {
-              var t2 = Math.round(sec * ts);
-              put32(u, q + 4, Math.floor(t2 / 4294967296));
-              put32(u, q + 8, t2 % 4294967296);
-            }
-            done = true;
-            break;
-          }
+      if (!movieTs) return blob;
+      var done = false;
+      function set32(pos, ts){
+        if (!ts) return false;
+        put32(u, pos, Math.round(sec * ts));
+        return true;
+      }
+      function set64(pos, ts){
+        if (!ts) return false;
+        var t = Math.round(sec * ts);
+        put32(u, pos, Math.floor(t / 4294967296));
+        put32(u, pos + 4, t % 4294967296);
+        return true;
+      }
+      for (i = 0; i < n; i++){
+        var t1 = u[i+4], t2 = u[i+5], t3 = u[i+6], t4 = u[i+7];
+        var q = i + 8;
+        var v = u[q];
+        if (t1 === 0x6d && t2 === 0x76 && t3 === 0x68 && t4 === 0x64){        /* mvhd */
+          done = (v === 0 ? set32(q + 16, movieTs) : set64(q + 24, movieTs)) || done;
+        } else if (t1 === 0x74 && t2 === 0x6b && t3 === 0x68 && t4 === 0x64){  /* tkhd */
+          done = (v === 0 ? set32(q + 20, movieTs) : set64(q + 28, movieTs)) || done;
+        } else if (t1 === 0x6d && t2 === 0x64 && t3 === 0x68 && t4 === 0x64){  /* mdhd：自己的媒体时间刻度 */
+          var ts = v === 0 ? be32(u, q + 12) : be32(u, q + 20);
+          done = (v === 0 ? set32(q + 16, ts) : set64(q + 24, ts)) || done;
+        } else if (t1 === 0x6d && t2 === 0x65 && t3 === 0x68 && t4 === 0x64){  /* mehd */
+          done = (v === 0 ? set32(q + 4, movieTs) : set64(q + 4, movieTs)) || done;
         }
       }
       if (!done) return blob;
