@@ -1,5 +1,5 @@
-/* VERSION 2026-12-12-G · 成片 10 秒 · 手机 720p · 等编码器真的开录才起表（录多久＝显影实际走多久）· 成片自检 · 无署名无水印 · 祝福语左下角单行 · 中英双语文案
-   认这个标记：文件第一行有 VERSION 2026-12-12-G 就是最新版 */
+/* VERSION 2026-12-12-H · 成片 10 秒 · 手机 720p · 去掉 start(1000) 分秒落盘（手机浏览器会因此录出空文件）· 等编码器真的开录才起表 · 成片自检 · 无署名无水印 · 祝福语左下角单行 · 中英双语文案
+   认这个标记：文件第一行有 VERSION 2026-12-12-H 就是最新版 */
 /* assets/tool/develop.js — 显影视频生成：上传任意照片 → 按照片自身的横竖比例出片 → 录成 10 秒短片。
    渲染：WebGL 单 pass，逐帧只更新亮度阈值；白底/文字层只画一次。
    录制：MediaRecorder，支持 MP4 的浏览器直接出 MP4，否则退回 WebM。 */
@@ -20,7 +20,10 @@
     recording: 'Recording 10 seconds. Keep this page in front and do not switch away.',
     changePhoto: 'Change photo',
     pickPhoto: 'Choose a photo',
-    failed: 'Generation failed. Try another image or another browser.'
+    failed: 'Generation failed. Try another image or another browser.',
+    whyNoMime: 'This browser cannot record video. Try Chrome.',
+    whyStart: 'The browser refused to start recording. Try Chrome.',
+    whyNoData: 'Recording produced no data. Try Chrome.'
   } : {
     noWebgl: '这个浏览器不支持 WebGL，暂时没法在这台设备上生成视频。',
     shaderFail: '显影滤镜初始化失败，换一个浏览器再试。',
@@ -35,7 +38,10 @@
     recording: '正在录制 10 秒，请让页面留在前台、不要切走。',
     changePhoto: '换一张照片',
     pickPhoto: '选择照片',
-    failed: '生成失败，换一张图或换浏览器再试。'
+    failed: '生成失败，换一张图或换浏览器再试。',
+    whyNoMime: '这个浏览器不能录视频，换 Chrome 再试。',
+    whyStart: '浏览器不让开始录制，换 Chrome 再试。',
+    whyNoData: '录制没有产出数据，换 Chrome 再试。'
   };
 
   var input = document.getElementById('devUpload');
@@ -378,6 +384,13 @@
     return blob.arrayBuffer ? blob.arrayBuffer().then(mp4Seconds) : Promise.resolve(TOTAL);
   }
 
+  function tracksStop(stream){
+    try {
+      var tracks = stream.getVideoTracks ? stream.getVideoTracks() : [];
+      for (var k = 0; k < tracks.length; k++){ try { tracks[k].stop(); } catch(e){} }
+    } catch(e){}
+  }
+
   /* 录一条片子：固定按真实时钟走到 TOTAL，再掐停；编码器中途出问题也照样把已录的段落交出来 */
   function recordOnce(types){
     return new Promise(function(res){
@@ -385,11 +398,11 @@
       for (var i = 0; i < types.length; i++){
         if (window.MediaRecorder && MediaRecorder.isTypeSupported(types[i])){ mime = types[i]; break; }
       }
-      if (!mime){ res({ blob: null, mime: '', real: 0 }); return; }
+      if (!mime){ res({ blob: null, mime: '', real: 0, why: 'nomime' }); return; }
       var stream = canvas.captureStream(FPS);
       var rec;
       try { rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: VBR }); }
-      catch(e){ res({ blob: null, mime: mime, real: 0 }); return; }
+      catch(e){ res({ blob: null, mime: mime, real: 0, why: 'ctor' }); return; }
       var chunks = [];
       var got = 0;
       rec.ondataavailable = function(e){ if (e.data && e.data.size){ chunks.push(e.data); got += e.data.size; } };
@@ -398,9 +411,8 @@
         var real = rec._t0 ? Math.round((performance.now() - rec._t0) / 100) / 10 : 0;
         var blob = new Blob(chunks, { type: mime || 'video/webm' });
         try { console.log('[develop] ' + mime + ' recorded ' + real + 's, chunks ' + chunks.length + ', bytes ' + blob.size); } catch(e){}
-        var tracks = stream.getVideoTracks ? stream.getVideoTracks() : [];
-        for (var k = 0; k < tracks.length; k++){ try { tracks[k].stop(); } catch(e){} }
-        res({ blob: blob, mime: mime, real: real });
+        tracksStop(stream);
+        res({ blob: blob, mime: mime, real: real, why: chunks.length ? '' : 'nodata' });
       };
       var ended = false, begun = false, beat = null, tail = null, guard = null, t0 = 0;
       function paint(){
@@ -441,7 +453,14 @@
         tail = setTimeout(finish, TOTAL * 1000 + 400);
       }
       rec.onstart = begin;
-      rec.start(1000);
+      /* 不用 start(1000)：安卓的 MP4 封装在分秒落盘时常常吐空数据（相册 00:00、或者干脆生成失败），
+         老老实实一次录完，停的时候一次性交出整段。 */
+      var started = false;
+      try { rec.start(); started = true; } catch(e){ started = false; }
+      if (!started){
+        try { rec.start(500); started = true; } catch(e2){ started = false; }
+      }
+      if (!started){ tracksStop(stream); res({ blob: null, mime: mime, real: 0, why: 'start' }); return; }
       guard = setTimeout(begin, 1000);
     });
   }
@@ -452,14 +471,14 @@
       ['video/mp4;codecs=avc1.42E01E', 'video/mp4'],
       ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm']
     ];
-    var i = 0;
+    var i = 0, why = '';
     function step(){
-      if (i >= tries.length) return Promise.resolve({ blob: null, mime: '', real: 0 });
+      if (i >= tries.length) return Promise.resolve({ blob: null, mime: '', real: 0, why: why });
       var list = tries[i++];
       return recordOnce(list).then(function(r){
-        if (!r.blob || !r.blob.size) return step();
+        if (!r.blob || !r.blob.size){ why = r.why || 'nodata'; return step(); }
         return blobSeconds(r.blob).then(function(sec){
-          if (i < tries.length && sec > 0 && sec < TOTAL * 0.7) return step();
+          if (i < tries.length && sec > 0 && sec < TOTAL * 0.7){ why = 'short'; return step(); }
           return r;
         });
       });
@@ -512,7 +531,11 @@
     btn.disabled = true;
     note.textContent = TXT.recording;
     record().then(function(r){
-      if (!r.blob || !r.blob.size){ btn.disabled = false; note.textContent = TXT.failed; return; }
+      if (!r.blob || !r.blob.size){
+        btn.disabled = false;
+        note.textContent = r.why === 'nomime' ? TXT.whyNoMime : (r.why === 'start' ? TXT.whyStart : TXT.whyNoData);
+        return;
+      }
       var ext = r.mime.indexOf('mp4') >= 0 ? 'mp4' : 'webm';
       var d = new Date();
       var pad = function(n){ return n < 10 ? '0' + n : '' + n; };
