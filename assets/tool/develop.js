@@ -1,12 +1,12 @@
-/* VERSION 2026-12-12-H5 · 成片 8–14 秒（按照片明暗自定） · 手机 720p · 去掉 start(1000) 分秒落盘（手机浏览器会因此录出空文件）· 等编码器真的开录才起表 · 成片自检 · 无署名无水印 · 祝福语左下角单行 · 中英双语文案
-   认这个标记：文件第一行有 VERSION 2026-12-12-H5 就是最新版 */
-/* assets/tool/develop.js — 显影视频生成：上传任意照片 → 按照片自身的横竖比例出片 → 显影走满格就停表。
+/* VERSION 2026-12-12-H7 · 显影 8–14 秒（按照片明暗自定）+ 显完定格 1 秒 · 定格那段是给手机编码器的余量，尾巴被吃也显完 · 手机 720p · 去掉 start(1000) 分秒落盘（手机浏览器会因此录出空文件）· 等编码器真的开录才起表 · 成片自检 · 无署名无水印 · 祝福语左下角单行 · 中英双语文案
+   认这个标记：文件第一行有 VERSION 2026-12-12-H7 就是最新版 */
+/* assets/tool/develop.js — 显影视频生成：上传任意照片 → 按照片自身的横竖比例出片 → 显影走满再定格 1 秒才停表。
    渲染：WebGL 单 pass，逐帧只更新亮度阈值；白底/文字层只画一次。
    录制：MediaRecorder，支持 MP4 的浏览器直接出 MP4，否则退回 WebM。 */
 (function(){
   /* 文案跟随页面语言：英文页 lang="en" 出英文，其余一律中文 */
   var IS_EN = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
-  var TAG = 'H5';   /* 排障标记：出错提示会带这个字母，用来确认手机跑的是哪一版 */
+  var TAG = 'H7';   /* 排障标记：出错提示会带这个字母，用来确认手机跑的是哪一版 */
   var TXT = IS_EN ? {
     noWebgl: 'This browser does not support WebGL, so the clip cannot be generated on this device.',
     shaderFail: 'The development filter failed to start. Try another browser.',
@@ -36,7 +36,7 @@
     reading: '正在读取照片…',
     loaded: function(w, h){ return '已载入，先给你看一遍显影效果（' + w + '×' + h + '）。'; },
     unreadable: '这张图读不出来，换一张试试。',
-    recording: '正在录制，显影走完就停；请让页面留在前台、不要切走。',
+    recording: '正在录制，显影走完再定格 1 秒就停；请让页面留在前台、不要切走。',
     changePhoto: '换一张照片',
     pickPhoto: '选择照片',
     failed: '生成失败，换一张图或换浏览器再试。',
@@ -58,6 +58,9 @@
   var FPS = 30;
   /* DEV：显影时长，每张照片读了自己的明暗参数后重算，落在 8–14 秒，显完就停 */
   var DEV = 10;
+  /* HOLD：显影走满之后再定格 1 秒才停表。手机编码器最后几帧常常写不进文件，
+     这 1 秒就是留给它的余量——停表之前画面已经整张显完并静止 */
+  var HOLD = 1.0;
   /* 屏幕窄的（手机）按 720p 出片：手机硬件编码器扛不住 1080×1920，会录到一半就断档 */
   var NARROW = (window.matchMedia && window.matchMedia('(max-width: 860px)').matches) || Math.min(window.innerWidth, window.innerHeight) < 600;
   var LONG_CAP = NARROW ? 1280 : 1920;
@@ -206,7 +209,7 @@
     quant = arr;
 
     /* 显影时长跟着照片走：明暗拉得开、暗部厚的照片慢一点，平淡的快一点，落在 8–14 秒。
-       这个值同时决定录制多长——显影走到满格的那一刻就是停表的那一刻 */
+       这个值同时决定录制多长——显影走到满格的那一刻再加 1 秒定格，就是停表的那一刻 */
     var q10 = quantile(quant, 0.10), q90 = quantile(quant, 0.90);
     var spread = q90 - q10;
     if (spread < 0) spread = 0;
@@ -273,14 +276,14 @@
     return a + (b - a) * ((p - 0.90) / 0.10);
   }
 
-  /* 时间表按 DEV 的比例切：停留 5%、显影 80%、收口 5%、定格 10%。
-     所以片子长短由这张照片的 DEV 决定，和写死的秒数无关 */
+  /* 时间表分两段：0→DEV 是这张照片的显影（停留 5%、显影到 0.90、再收口），
+     DEV→DEV+HOLD 是定格——画面已经整张显完，静止 1 秒，然后才停表 */
   function progress(el){
     var u = el / DEV;
+    if (u >= 1) return 1;
     if (u < 0.05) return 0;
-    if (u < 0.85) return 0.90 * (u - 0.05) / 0.80;
-    if (u < 0.90) return 0.90 + 0.10 * (u - 0.85) / 0.05;
-    return 1;
+    if (u < 0.90) return 0.90 * (u - 0.05) / 0.85;
+    return 0.90 + 0.10 * (u - 0.90) / 0.10;
   }
 
   function renderGL(p){
@@ -369,7 +372,7 @@
     function loop(now){
       var el = (now - t0) / 1000;
       draw(el >= DEV ? 1 : progress(el));
-      if (el < DEV) requestAnimationFrame(loop);
+      if (el < DEV + HOLD) requestAnimationFrame(loop);
     }
     requestAnimationFrame(loop);
   }
@@ -414,7 +417,8 @@
     } catch(e){}
   }
 
-  /* 录一条片子：按真实时钟走到 DEV（这张图自己的显影时长），再掐停；编码器中途出问题也照样把已录的段落交出来 */
+  /* 录一条片子：固定按真实时钟走完 DEV（这张图的显影时长）再多定格 HOLD 秒，然后才掐停；
+     编码器中途出问题也照样把已录的段落交出来 */
   /* lead：开录后先空等多少毫秒再走显影。手机硬件编码器刚开始会丢一段画面，
      把这段等待垫在显影前面，动画就整段都能进文件 */
   function recordOnce(types, lead){
@@ -456,7 +460,8 @@
         if (tail){ clearTimeout(tail); tail = null; }
         if (guard){ clearTimeout(guard); guard = null; }
         draw(1);
-        setTimeout(function(){ try { rec.stop(); } catch(e){} }, 120);
+        /* 定格那 1 秒走完再停；这里再多留 300ms，让满格那几帧真的被编码器吃进去 */
+        setTimeout(function(){ try { rec.stop(); } catch(e){} }, 300);
       }
       /* 编码器在手机上要一两秒才真的开始出画格；原先一按就起表，那段显影没被录进去，
          文件自然比应有时长短、后面也没显完。这里等 onstart（或 1 秒兜底）再开始走表。 */
@@ -476,9 +481,9 @@
         beat = setInterval(function(){
           if (ended) return;
           paint();
-          if ((performance.now() - t0) / 1000 >= DEV) finish();
+          if ((performance.now() - t0) / 1000 >= DEV + HOLD) finish();
         }, 250);
-        tail = setTimeout(finish, lead + DEV * 1000 + 400);
+        tail = setTimeout(finish, lead + (DEV + HOLD) * 1000 + 500);
       }
       rec.onstart = begin;
       /* 不用 start(1000)：安卓的 MP4 封装在分秒落盘时常常吐空数据（相册 00:00、或者干脆生成失败），
@@ -502,7 +507,7 @@
       ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm']
     ];
     var ci = 0, best = null, msg = '', why = '', trail = [];
-    var NEED = DEV * 0.95;
+    var NEED = (DEV + HOLD) * 0.90;
 
     function pick(r){
       if (!best || (r.sec || 0) > (best.sec || 0)) best = r;
@@ -533,7 +538,7 @@
             pick(r);
             if (attempt <= 2){
               /* 差多少就往后垫多少，再多留 300ms 余量 */
-              lead = lead + Math.max(500, Math.round((DEV + 0.4 - sec) * 1000) + 300);
+              lead = lead + Math.max(500, Math.round((DEV + HOLD + 0.4 - sec) * 1000) + 300);
               return attemptOnce();
             }
             return tryCodec();
@@ -579,7 +584,7 @@
         canvas.style.display = 'block';
         btn.style.display = 'block';
         btn.disabled = false;
-        note.textContent = TXT.loaded(W, H) + ' ' + DEV.toFixed(1) + 's';   /* 顺带把这张照片的显影时长写出来 */
+        note.textContent = TXT.loaded(W, H) + ' ' + DEV.toFixed(1) + 's + ' + HOLD.toFixed(1) + 's';   /* 显影时长 + 末尾定格 1 秒 */
         playPreview();
       }, function(){
         note.textContent = TXT.unreadable;
