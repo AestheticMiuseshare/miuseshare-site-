@@ -1,4 +1,4 @@
-<!-- 电脑星空版 -->
+<!-- VERSION 2026-12-12-B · English page with the developing-film tool -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -128,6 +128,101 @@ p.site-subtitle {
     text-align:left;
     max-width:600px;
 }
+/* ===== Developing-film tool (upload a photo, get a short clip) ===== */
+.dev-tool{
+    max-width:600px;
+    margin:0 auto 1.8rem;
+    padding:.95rem 1rem 1.05rem;
+    border:1px solid #e8e8e8;
+    border-radius:16px;
+    background:#fcfcfc;
+    text-align:left;
+}
+.dev-tool-title{display:block;font-size:1rem;font-weight:500;color:#3c3c3c;}
+.dev-tool-sub{display:block;font-size:.78rem;line-height:1.6;color:#8f8f8f;margin-top:.2rem;}
+.dev-tool-pick{
+    display:block;
+    margin-top:.85rem;
+    padding:.6rem .9rem;
+    border:1px solid #ccc;
+    border-radius:10px;
+    background:#fff;
+    font-size:.9rem;
+    color:#333;
+    text-align:center;
+    cursor:pointer;
+}
+.dev-tool-msg{
+    display:block;
+    width:100%;
+    margin-top:.75rem;
+    padding:.55rem .8rem;
+    border:1px solid #ddd;
+    border-radius:10px;
+    background:#fff;
+    font-family:inherit;
+    font-size:.88rem;
+    color:#333;
+}
+.dev-tool-msg::placeholder{color:#a8a8a8;}
+.dev-tool-msg:focus{outline:none;border-color:#bbb;}
+.dev-tool-canvas{
+    display:none;
+    width:auto;
+    max-width:100%;
+    max-height:420px;
+    margin:.9rem auto 0;
+    border:1px solid #ececec;
+    border-radius:8px;
+}
+.dev-tool-btn{
+    display:none;
+    width:auto;
+    min-width:62%;
+    max-width:100%;
+    margin:.7rem auto 0;
+    padding:.6rem .9rem;
+    border:1px solid #222;
+    border-radius:10px;
+    background:#222;
+    color:#fff;
+    font-size:.9rem;
+    cursor:pointer;
+}
+.dev-tool-btn:disabled{opacity:.55;}
+.joke-mask{
+    display:none;
+    position:fixed;
+    left:0;top:0;right:0;bottom:0;
+    background:rgba(255,255,255,.86);
+    z-index:20;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+}
+.joke-mask[data-show="1"]{display:flex;}
+.joke-box{
+    max-width:320px;
+    padding:1.1rem 1.2rem;
+    border:1px solid #e8e8e8;
+    border-radius:16px;
+    background:#fff;
+    box-shadow:0 6px 24px rgba(0,0,0,.08);
+    text-align:center;
+}
+.joke-line{
+    margin:0 !important;
+    font-size:.92rem;
+    line-height:1.8;
+    color:#3c3c3c;
+}
+.joke-soft{
+    color:#9a9a9a;
+    font-style:italic;
+    margin-top:.5rem !important;
+    min-height:1.8em;
+}
+.dev-tool-note{font-size:.76rem;line-height:1.6;color:#8f8f8f;margin:.6rem 0 0 !important;}
 @media (pointer: fine) and (hover: hover) and (min-width:768px) and (min-height:600px) and (min-aspect-ratio: 1/2){
     body{
         display:flex;
@@ -143,6 +238,9 @@ p.site-subtitle {
         max-width:640px;
     }
     .dev-frame{
+        max-width:640px;
+    }
+    .dev-tool{
         max-width:640px;
     }
     .card{
@@ -229,6 +327,22 @@ p.site-subtitle {
   </div>
   <figcaption class="dev-caption">Digital image of darkroom development: silver halide photographic paper developing in developer solution. Made by Miuseshare</figcaption>
 </figure>
+<div class="dev-tool" id="devTool">
+  <span class="dev-tool-title">Make a developing film of your own</span>
+  <span class="dev-tool-sub">A photo comes up the way silver-halide paper does: shadows show first, highlights settle last. Eight seconds, one short clip; the frame follows your photo, portrait or landscape.</span>
+  <label class="dev-tool-pick" for="devUpload" id="devPick">Choose a photo</label>
+  <input class="dev-tool-msg" id="devMsg" type="text" maxlength="40" placeholder="A message or a signature (optional)">
+  <input type="file" id="devUpload" accept="image/*" hidden>
+  <canvas class="dev-tool-canvas" id="devCanvas" width="1080" height="1920"></canvas>
+  <button class="dev-tool-btn" id="devMake" type="button" disabled>Generate</button>
+  <div class="joke-mask" id="jokeMask" hidden>
+    <div class="joke-box">
+      <p class="joke-line" id="jokeA">Listen to one of my songs first, then make a second one.</p>
+      <p class="joke-line joke-soft" id="jokeB"></p>
+    </div>
+  </div>
+  <p class="dev-tool-note" id="devNote">A digital simulation of darkroom development, not a photograph of the process. Your photo and message stay on your phone; nothing is uploaded. Output: 30fps, shorter side 1080, longer side up to 1920, MP4 when supported.</p>
+</div>
 <br>
 <a class="card" href="../songlist.html">
   <div class="card-text">
@@ -379,5 +493,6 @@ p.site-subtitle {
   }
 })();
 </script>
+<script src="../../assets/tool/develop.js" defer></script>
 </body>
 </html>
