@@ -1,12 +1,12 @@
-/* VERSION 2026-12-12-H12 · 未显影处改成相纸底色（不再一片黑）· 时长写回 mvhd / tkhd / mdhd / mehd 四处，相册不再 00:00 · 完成判据拿原图 160×120 亮度表逐像素比（亮部到顶、暗部到底、最大差）· 录一遍就交 · 显影完按钮变「保存这条短片」· 定格 30 帧 / 1.5 秒 · 手机 720p · 无署名无水印 · 祝福语左下角单行 · 中英双语文案
-   认这个标记：文件第一行有 VERSION 2026-12-12-H12 就是最新版 */
+/* VERSION 2026-12-12-H13 · 定格多站一秒（60 帧 / 2.5 秒，片子收尾更从容）· 未显影处是相纸底色 · 时长写回 mvhd / tkhd / mdhd / mehd 四处 · 完成判据拿原图 160×120 亮度表逐像素比（亮部到顶、暗部到底、最大差）· 录一遍就交 · 显影完按钮变「保存这条短片」· 手机 720p · 无署名无水印 · 祝福语左下角单行 · 中英双语文案
+   认这个标记：文件第一行有 VERSION 2026-12-12-H13 就是最新版 */
 /* assets/tool/develop.js — 显影视频生成：上传任意照片 → 按照片自身的横竖比例出片 → 显完才停。
    渲染：WebGL 单 pass，逐帧只更新亮度阈值；相纸层、文字层只画一次。
    录制：MediaRecorder，支持 MP4 的浏览器直接出 MP4，否则退回 WebM。 */
 (function(){
   /* 文案跟随页面语言：英文页 lang="en" 出英文，其余一律中文 */
   var IS_EN = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
-  var TAG = 'H12';   /* 排障标记：出错提示会带这个字母，用来确认手机跑的是哪一版 */
+  var TAG = 'H13';   /* 排障标记：出错提示会带这个字母，用来确认手机跑的是哪一版 */
   var TXT = IS_EN ? {
     noWebgl: 'This browser does not support WebGL, so the clip cannot be generated on this device.',
     shaderFail: 'The development filter failed to start. Try another browser.',
@@ -65,9 +65,10 @@
   /* DEV：显影时长，每张照片读了自己的明暗参数后重算，落在 8–14 秒。
      它只管显影的节奏，不参与判断「有没有显完」——那个看的是画面和原图对不对得上 */
   var DEV = 10;
-  /* 显完之后的定格：完成判据通过之后，再数 30 帧（约 1 秒）并且至少站住 1.5 秒，才停表 */
-  var HOLD_FRAMES = 30;
-  var HOLD_MIN = 1.5;
+  /* 显完之后的定格：完成判据通过之后，再数 60 帧（约 2 秒）并且至少站住 2.5 秒，才停表。
+     比原来的 30 帧 / 1.5 秒多站一秒，末尾不至于显得被掐掉 */
+  var HOLD_FRAMES = 60;
+  var HOLD_MIN = 2.5;
   /* 开录后先空等一段再走显影：手机硬件编码器起头会丢一小段画格，把等待垫在显影前面，
      丢的就只是开头那段空画面，显影本体不会缺 */
   var LEAD = 1500;
@@ -598,7 +599,7 @@
   }
 
   /* 录一条片子：走完 DEV 之后每隔 250ms 拿画面跟原图基准对一次，认了「整张显完」才开始数帧，
-     数满 30 帧并且站住 1.5 秒才掐停；编码器中途出问题也照样把已录的段落交出来 */
+     数满 60 帧并且站住 2.5 秒才掐停；编码器中途出问题也照样把已录的段落交出来 */
   /* lead：开录后先空等多少毫秒再走显影。手机硬件编码器刚开始会丢一段画面，
      把这段等待垫在显影前面，动画就整段都能进文件 */
   function recordOnce(types, lead){
@@ -649,7 +650,7 @@
         if (tail){ clearTimeout(tail); tail = null; }
         if (guard){ clearTimeout(guard); guard = null; }
         draw(1);
-        /* 判据通过之后的那 30 帧已经画完；这里再多留 300ms，让它真的被编码器吃进去 */
+        /* 判据通过之后的那 60 帧已经画完；这里再多留 300ms，让它真的被编码器吃进去 */
         setTimeout(function(){ try { rec.stop(); } catch(e){} }, 300);
       }
       /* 编码器在手机上要一两秒才真的开始出画格；原先一按就起表，那段显影没被录进去。
@@ -676,8 +677,8 @@
           }
           if (okSeen && holdT0){
             var holdMs = performance.now() - holdT0;
-            /* 数满 30 帧 + 至少 1.5 秒；万一帧被压得极稀，2.5 秒兜底 */
-            if (holdMs >= HOLD_MIN * 1000 && (holdFrames >= HOLD_FRAMES || holdMs >= 2500)) finish();
+            /* 数满 60 帧 + 至少 2.5 秒；万一帧被压得极稀，3.5 秒兜底 */
+            if (holdMs >= HOLD_MIN * 1000 && (holdFrames >= HOLD_FRAMES || holdMs >= 3500)) finish();
           }
         }, 250);
         tail = setTimeout(finish, lead + (DEV + 6) * 1000 + 800);
