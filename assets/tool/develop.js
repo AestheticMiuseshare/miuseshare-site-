@@ -6,6 +6,10 @@
   var canvas = document.getElementById('devCanvas');
   var btn = document.getElementById('devMake');
   var note = document.getElementById('devNote');
+  var pickLabel = document.getElementById('devPick');
+  var jokeMask = document.getElementById('jokeMask');
+  var jokeA = document.getElementById('jokeA');
+  var jokeB = document.getElementById('jokeB');
   if (!input || !canvas || !btn || !note) return;
 
   var FPS = 30, TOTAL = 8;
@@ -68,6 +72,9 @@
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
   gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
 
+  var made = 0;            /* 已经出过几条片子，用来决定第二张要不要开个小玩笑 */
+  var jokeTimer = null;
+  var jokedOnce = false;   /* 玩笑开过一次就放过，不再拦第二次点按 */
   var quant = null;
   var bg = null;
   var msgLayer = null;     /* 祝福语层：可选输入，显影收口时淡入 */
@@ -247,6 +254,61 @@
     }
   }
 
+  /* 第二张开始之前先逗一句：点「换一张照片」时弹框，两秒后自己拆台，收起后再请他点一下去选图 */
+  function jokeThenPick(inputEl){
+    if (!jokeMask){ inputEl.click(); return; }
+    if (jokeTimer){ clearTimeout(jokeTimer); jokeTimer = null; }
+    if (jokeA) jokeA.textContent = '先听我一首歌，再做第二张。';
+    if (jokeB) jokeB.textContent = '';
+    jokeMask.hidden = false;
+    jokeMask.setAttribute('data-show', '1');
+    jokeTimer = setTimeout(function(){
+      if (jokeB) jokeB.textContent = '…这只是个玩笑。';
+      jokeTimer = setTimeout(function(){
+        jokeMask.setAttribute('data-show', '0');
+        jokeMask.hidden = true;
+        jokeTimer = null;
+        jokedOnce = true;
+        if (pickLabel) pickLabel.textContent = '好，点这里选照片';
+      }, 1400);
+    }, 2000);
+  }
+
+  /* 生成完把文件交给系统：手机上会弹出保存/分享面板，让访客自己挑存到哪（文件、相册、发给谁）。
+     这个面板是浏览器唯一能给到「选位置」的入口；桌面或不支持时退回普通下载。 */
+  function deliverFile(blob, name){
+    var f = null;
+    try { f = new File([blob], name, { type: blob.type }); } catch(e){ f = null; }
+    var canShare = !!(f && navigator.canShare && navigator.canShare({ files: [f] }) && navigator.share);
+    if (canShare){
+      note.textContent = '生成好了，接着会弹出保存面板，自己挑存到哪。';
+      navigator.share({ files: [f], title: 'Miuseshare 显影短片' }).then(function(){
+        note.textContent = '已交给你保存。想再做一张，点上面「换一张照片」。';
+      }, function(err){
+        if (err && err.name === 'AbortError'){
+          /* 访客自己按了取消，就什么都不存 */
+          note.textContent = '这次没有保存。想再做一张，点上面「换一张照片」。';
+        } else {
+          /* 系统面板不让唤起（比如激活已过）：退回浏览器下载，别让片子白录 */
+          downloadFile(blob, name);
+        }
+      });
+      return;
+    }
+    downloadFile(blob, name);
+  }
+
+  function downloadFile(blob, name){
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+    note.textContent = '已存到手机的「下载」文件夹。想再做一张，点上面「换一张照片」。';
+  }
+
   function playPreview(){
     var t0 = performance.now();
     function loop(now){
@@ -281,6 +343,15 @@
     });
   }
 
+  /* 第二张的入口：点「换一张照片」先弹玩笑框，逗完再请他点一下去选图 */
+  if (pickLabel){
+    pickLabel.addEventListener('click', function(e){
+      if (made < 1 || jokedOnce) return;
+      e.preventDefault();
+      jokeThenPick(input);
+    });
+  }
+
   if (msgInput){
     msgInput.addEventListener('input', function(){
       if (!quant) return;
@@ -293,6 +364,8 @@
     var f = input.files && input.files[0];
     if (!f) return;
     if (!/^image\//.test(f.type)){ note.textContent = '请选择一张图片。'; return; }
+    /* 换了一张照片：重新走一遍显影 */
+    if (pickLabel) pickLabel.textContent = '选择照片';
     note.textContent = '正在读取照片…';
     var fr = new FileReader();
     fr.onload = function(){
@@ -319,17 +392,11 @@
       var d = new Date();
       var pad = function(n){ return n < 10 ? '0' + n : '' + n; };
       var stamp = '' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '-' + pad(d.getHours()) + pad(d.getMinutes()) + pad(d.getSeconds());
-      var a = document.createElement('a');
-      a.href = URL.createObjectURL(r.blob);
-      a.download = 'miuseshare-develop-' + stamp + '.' + ext;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+      made++;
       btn.disabled = false;
-      note.textContent = ext === 'mp4'
-        ? '已生成 MP4（' + W + '×' + H + '），可以直接传到 Pinterest。'
-        : '已生成 WebM；传到 Pinterest 之前需要先转成 MP4。';
+      btn.style.display = 'none';
+      if (pickLabel) pickLabel.textContent = '换一张照片';
+      deliverFile(r.blob, 'miuseshare-develop-' + stamp + '.' + ext);
     }, function(){
       btn.disabled = false;
       note.textContent = '生成失败，换一张图或换浏览器再试。';
