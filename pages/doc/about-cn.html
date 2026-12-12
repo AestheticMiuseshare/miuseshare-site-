@@ -84,7 +84,7 @@ body p {
     display:block;
     margin:0 auto;
 }
-/* ===== 显影相片（露出约 2/3 自动显影） ===== */
+/* ===== 显影相片（滚动到此处自动显影） ===== */
 .dev-figure{
     margin:0 0 1.8rem;
     text-align:center;
@@ -171,8 +171,10 @@ body p {
     width:auto;
     min-width:62%;
     max-width:100%;
-    margin:.7rem auto 0;
+    margin-top:.7rem;
     padding:.6rem .9rem;
+    margin-left:auto;
+    margin-right:auto;
     border:1px solid #222;
     border-radius:10px;
     background:#222;
@@ -321,7 +323,7 @@ body p {
   <span class="dev-tool-title">做一条同款显影视频</span>
   <span class="dev-tool-sub">把一张照片按银盐显影的顺序浮出：暗部先显现、高光最后收口，8 秒生成一条短片，横竖比例跟着照片走。</span>
   <label class="dev-tool-pick" for="devUpload" id="devPick">选择照片</label>
-  <input class="dev-tool-msg" id="devMsg" type="text" maxlength="28" placeholder="祝福语（可选）">
+  <input class="dev-tool-msg" id="devMsg" type="text" maxlength="28" placeholder="祝福语或签名（可选）">
   <input type="file" id="devUpload" accept="image/*" hidden>
   <canvas class="dev-tool-canvas" id="devCanvas" width="1080" height="1920"></canvas>
   <button class="dev-tool-btn" id="devMake" type="button" disabled>确定生成</button>
