@@ -1,9 +1,45 @@
-/* VERSION 2026-12-12-A · 无署名无水印 · 祝福语左下角单行
-   认这个标记：文件第一行有 VERSION 2026-12-12-A 就是最新版 */
+/* VERSION 2026-12-12-B · 无署名无水印 · 祝福语左下角单行 · 中英双语文案
+   认这个标记：文件第一行有 VERSION 2026-12-12-B 就是最新版 */
 /* assets/tool/develop.js — 显影视频生成：上传任意照片 → 按照片自身的横竖比例出片 → 录成 8 秒短片。
    渲染：WebGL 单 pass，逐帧只更新亮度阈值；白底/文字层只画一次。
    录制：MediaRecorder，支持 MP4 的浏览器直接出 MP4，否则退回 WebM。 */
 (function(){
+  /* 文案跟随页面语言：英文页 lang="en" 出英文，其余一律中文 */
+  var IS_EN = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
+  var TXT = IS_EN ? {
+    noWebgl: 'This browser does not support WebGL, so the clip cannot be generated on this device.',
+    shaderFail: 'The development filter failed to start. Try another browser.',
+    shareTitle: 'Miuseshare developing short',
+    after: 'Want another one? Tap “Change photo” above.',
+    jokeA: 'Listen to one of my songs first, then make a second one.',
+    jokeB: '…Just kidding.',
+    pickGood: 'All right, tap here to choose a photo',
+    notImage: 'Please choose an image file.',
+    reading: 'Reading your photo…',
+    loaded: function(w, h){ return 'Loaded. Here is a preview of the development (' + w + '×' + h + ').'; },
+    unreadable: 'That image could not be read. Try another one.',
+    recording: 'Recording 8 seconds. Keep this page in front and do not switch away.',
+    changePhoto: 'Change photo',
+    pickPhoto: 'Choose a photo',
+    failed: 'Generation failed. Try another image or another browser.'
+  } : {
+    noWebgl: '这个浏览器不支持 WebGL，暂时没法在这台设备上生成视频。',
+    shaderFail: '显影滤镜初始化失败，换一个浏览器再试。',
+    shareTitle: 'Miuseshare 显影短片',
+    after: '想再做一张，点上面「换一张照片」。',
+    jokeA: '先听我一首歌，再做第二张。',
+    jokeB: '…这只是个玩笑。',
+    pickGood: '好，点这里选照片',
+    notImage: '请选择一张图片。',
+    reading: '正在读取照片…',
+    loaded: function(w, h){ return '已载入，先给你看一遍显影效果（' + w + '×' + h + '）。'; },
+    unreadable: '这张图读不出来，换一张试试。',
+    recording: '正在录制 8 秒，请让页面留在前台、不要切走。',
+    changePhoto: '换一张照片',
+    pickPhoto: '选择照片',
+    failed: '生成失败，换一张图或换浏览器再试。'
+  };
+
   var input = document.getElementById('devUpload');
   var canvas = document.getElementById('devCanvas');
   var btn = document.getElementById('devMake');
@@ -21,7 +57,7 @@
   var glc = document.createElement('canvas');
   var gl = glc.getContext('webgl', { alpha: true, premultipliedAlpha: false, preserveDrawingBuffer: true });
   if (!gl){
-    note.textContent = '这个浏览器不支持 WebGL，暂时没法在这台设备上生成视频。';
+    note.textContent = TXT.noWebgl;
     return;
   }
 
@@ -44,7 +80,7 @@
   var fs = gl.createShader(gl.FRAGMENT_SHADER);
   gl.shaderSource(fs, fsrc); gl.compileShader(fs);
   if (!gl.getShaderParameter(fs, gl.COMPILE_STATUS)){
-    note.textContent = '显影滤镜初始化失败，换一个浏览器再试。';
+    note.textContent = TXT.shaderFail;
     return;
   }
   var prog = gl.createProgram();
@@ -248,18 +284,18 @@
   function jokeThenPick(inputEl){
     if (!jokeMask){ inputEl.click(); return; }
     if (jokeTimer){ clearTimeout(jokeTimer); jokeTimer = null; }
-    if (jokeA) jokeA.textContent = '先听我一首歌，再做第二张。';
+    if (jokeA) jokeA.textContent = TXT.jokeA;
     if (jokeB) jokeB.textContent = '';
     jokeMask.hidden = false;
     jokeMask.setAttribute('data-show', '1');
     jokeTimer = setTimeout(function(){
-      if (jokeB) jokeB.textContent = '…这只是个玩笑。';
+      if (jokeB) jokeB.textContent = TXT.jokeB;
       jokeTimer = setTimeout(function(){
         jokeMask.setAttribute('data-show', '0');
         jokeMask.hidden = true;
         jokeTimer = null;
         jokedOnce = true;
-        if (pickLabel) pickLabel.textContent = '好，点这里选照片';
+        if (pickLabel) pickLabel.textContent = TXT.pickGood;
       }, 1400);
     }, 2000);
   }
@@ -271,13 +307,13 @@
     try { f = new File([blob], name, { type: blob.type }); } catch(e){ f = null; }
     var canShare = !!(f && navigator.canShare && navigator.canShare({ files: [f] }) && navigator.share);
     if (canShare){
-      note.textContent = '想再做一张，点上面「换一张照片」。';
-      navigator.share({ files: [f], title: 'Miuseshare 显影短片' }).then(function(){
-        note.textContent = '想再做一张，点上面「换一张照片」。';
+      note.textContent = TXT.after;
+      navigator.share({ files: [f], title: TXT.shareTitle }).then(function(){
+        note.textContent = TXT.after;
       }, function(err){
         if (err && err.name === 'AbortError'){
           /* 访客自己按了取消，就什么都不存 */
-          note.textContent = '想再做一张，点上面「换一张照片」。';
+          note.textContent = TXT.after;
         } else {
           /* 系统面板不让唤起（比如激活已过）：退回浏览器下载，别让片子白录 */
           downloadFile(blob, name);
@@ -296,7 +332,7 @@
     a.click();
     document.body.removeChild(a);
     setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
-    note.textContent = '想再做一张，点上面「换一张照片」。';
+    note.textContent = TXT.after;
   }
 
   function playPreview(){
@@ -353,10 +389,10 @@
   input.addEventListener('change', function(){
     var f = input.files && input.files[0];
     if (!f) return;
-    if (!/^image\//.test(f.type)){ note.textContent = '请选择一张图片。'; return; }
+    if (!/^image\//.test(f.type)){ note.textContent = TXT.notImage; return; }
     /* 换了一张照片：重新走一遍显影 */
-    if (pickLabel) pickLabel.textContent = '选择照片';
-    note.textContent = '正在读取照片…';
+    if (pickLabel) pickLabel.textContent = TXT.pickPhoto;
+    note.textContent = TXT.reading;
     var fr = new FileReader();
     fr.onload = function(){
       loadImage(fr.result).then(function(img){
@@ -364,10 +400,10 @@
         canvas.style.display = 'block';
         btn.style.display = 'block';
         btn.disabled = false;
-        note.textContent = '已载入，先给你看一遍显影效果（' + W + '×' + H + '）。';
+        note.textContent = TXT.loaded(W, H);
         playPreview();
       }, function(){
-        note.textContent = '这张图读不出来，换一张试试。';
+        note.textContent = TXT.unreadable;
       });
     };
     fr.readAsDataURL(f);
@@ -376,7 +412,7 @@
   btn.addEventListener('click', function(){
     if (btn.disabled) return;
     btn.disabled = true;
-    note.textContent = '正在录制 8 秒，请让页面留在前台、不要切走。';
+    note.textContent = TXT.recording;
     record().then(function(r){
       var ext = r.mime.indexOf('mp4') >= 0 ? 'mp4' : 'webm';
       var d = new Date();
@@ -385,11 +421,11 @@
       made++;
       btn.disabled = false;
       btn.style.display = 'none';
-      if (pickLabel) pickLabel.textContent = '换一张照片';
+      if (pickLabel) pickLabel.textContent = TXT.changePhoto;
       deliverFile(r.blob, 'miuseshare-develop-' + stamp + '.' + ext);
     }, function(){
       btn.disabled = false;
-      note.textContent = '生成失败，换一张图或换浏览器再试。';
+      note.textContent = TXT.failed;
     });
   });
 })();
