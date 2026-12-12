@@ -70,6 +70,8 @@
 
   var quant = null;
   var bg = null;
+  var msgLayer = null;     /* 祝福语层：可选输入，显影收口时淡入 */
+  var msgInput = document.getElementById('devMsg');
 
   function quantile(arr, q){
     var k = Math.floor(q * (arr.length - 1));
@@ -155,6 +157,53 @@
     quant = arr;
 
     buildBackground();
+    buildMessage();
+  }
+
+  /* 把输入的文字排成最多 3 行、居中、白字带阴影，单独存一层，逐帧只调透明度 */
+  function buildMessage(){
+    msgLayer = null;
+    if (!msgInput) return;
+    var raw = (msgInput.value || '').replace(/\s+/g, ' ').replace(/^ | $/g, '');
+    if (!raw) return;
+
+    var s = W / 1080;
+    var size = Math.round(42 * s);
+    var lineH = Math.round(60 * s);
+    var maxW = W - Math.round(180 * s);
+    var c = document.createElement('canvas');
+    c.width = W;
+    var x = c.getContext('2d');
+    x.font = '500 ' + size + 'px system-ui, sans-serif';
+
+    var lines = [], line = '', i, ch;
+    for (i = 0; i < raw.length; i++){
+      ch = raw.charAt(i);
+      var tryLine = line + ch;
+      if (x.measureText(tryLine).width > maxW && line){
+        lines.push(line);
+        line = ch;
+        if (lines.length === 3) break;
+      } else {
+        line = tryLine;
+      }
+    }
+    if (lines.length < 3 && line) lines.push(line);
+
+    c.height = Math.max(lineH * lines.length + Math.round(24 * s), 1);
+    x = c.getContext('2d');
+    x.font = '500 ' + size + 'px system-ui, sans-serif';
+    x.textAlign = 'center';
+    x.textBaseline = 'alphabetic';
+    x.fillStyle = 'rgba(255,255,255,0.95)';
+    x.shadowColor = 'rgba(0,0,0,0.55)';
+    x.shadowBlur = Math.round(18 * s);
+    x.shadowOffsetY = Math.round(2 * s);
+    for (i = 0; i < lines.length; i++){
+      x.fillText(lines[i], W / 2, Math.round(12 * s) + lineH * (i + 1) - Math.round(12 * s));
+    }
+    msgLayer = c;
+    msgLayer.bottom = H - Math.round(118 * s);
   }
 
   function thresholdFor(p){
@@ -188,6 +237,14 @@
     renderGL(p);
     ctx.drawImage(glc, 0, 0);
     ctx.drawImage(bg, 0, 0);
+    if (msgLayer){
+      var k = (p - 0.90) / 0.08;
+      if (k > 0){
+        ctx.globalAlpha = k > 1 ? 1 : k;
+        ctx.drawImage(msgLayer, 0, msgLayer.bottom - msgLayer.height);
+        ctx.globalAlpha = 1;
+      }
+    }
   }
 
   function playPreview(){
@@ -202,4 +259,80 @@
 
   function record(){
     return new Promise(function(res){
-      var types = ['video/mp4;codecs=avc1.42E01E', 'video/web
+      var types = ['video/mp4;codecs=avc1.42E01E', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+      var mime = '';
+      for (var i = 0; i < types.length; i++){
+        if (window.MediaRecorder && MediaRecorder.isTypeSupported(types[i])){ mime = types[i]; break; }
+      }
+      var stream = canvas.captureStream(FPS);
+      var rec = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 5000000 } : {});
+      var chunks = [];
+      rec.ondataavailable = function(e){ if (e.data && e.data.size) chunks.push(e.data); };
+      rec.onstop = function(){ res({ blob: new Blob(chunks, { type: mime || 'video/webm' }), mime: mime }); };
+      rec.start();
+      var t0 = performance.now();
+      function loop(now){
+        var el = (now - t0) / 1000;
+        draw(el >= TOTAL ? 1 : progress(el));
+        if (el < TOTAL) requestAnimationFrame(loop);
+        else setTimeout(function(){ rec.stop(); }, 90);
+      }
+      requestAnimationFrame(loop);
+    });
+  }
+
+  if (msgInput){
+    msgInput.addEventListener('input', function(){
+      if (!quant) return;
+      buildMessage();
+      draw(1);
+    });
+  }
+
+  input.addEventListener('change', function(){
+    var f = input.files && input.files[0];
+    if (!f) return;
+    if (!/^image\//.test(f.type)){ note.textContent = '请选择一张图片。'; return; }
+    note.textContent = '正在读取照片…';
+    var fr = new FileReader();
+    fr.onload = function(){
+      loadImage(fr.result).then(function(img){
+        prepare(img);
+        canvas.style.display = 'block';
+        btn.style.display = 'block';
+        btn.disabled = false;
+        note.textContent = '已载入，先给你看一遍显影效果（' + W + '×' + H + '）。';
+        playPreview();
+      }, function(){
+        note.textContent = '这张图读不出来，换一张试试。';
+      });
+    };
+    fr.readAsDataURL(f);
+  });
+
+  btn.addEventListener('click', function(){
+    if (btn.disabled) return;
+    btn.disabled = true;
+    note.textContent = '正在录制 8 秒，请让页面留在前台、不要切走。';
+    record().then(function(r){
+      var ext = r.mime.indexOf('mp4') >= 0 ? 'mp4' : 'webm';
+      var d = new Date();
+      var pad = function(n){ return n < 10 ? '0' + n : '' + n; };
+      var stamp = '' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '-' + pad(d.getHours()) + pad(d.getMinutes()) + pad(d.getSeconds());
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(r.blob);
+      a.download = 'miuseshare-develop-' + stamp + '.' + ext;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+      btn.disabled = false;
+      note.textContent = ext === 'mp4'
+        ? '已生成 MP4（' + W + '×' + H + '），可以直接传到 Pinterest。'
+        : '已生成 WebM；传到 Pinterest 之前需要先转成 MP4。';
+    }, function(){
+      btn.disabled = false;
+      note.textContent = '生成失败，换一张图或换浏览器再试。';
+    });
+  });
+})();
