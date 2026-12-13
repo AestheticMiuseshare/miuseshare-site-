@@ -46,8 +46,8 @@ A: When the browser cannot record MP4 the tool falls back to WebM/VP9, which And
 ## 页面 / Pages
 
 - [音乐游记图](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/atlas.html): The music on this map comes from the places marked on it.
-- [创作者简介](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/about-cn.html): Miuseshare 创作者简介：自学吉他、钢琴、萨克斯与摄影，跨文化世界音乐创作与教学。
-- [Creator Introduction](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/about-en.html): Miuseshare creator introduction: self-taught guitarist, pianist, saxophonist and photographer, cross-cultural world music composer and educator.
+- [创作者简介](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/about-cn.html): Miuseshare 创作者简介：自学吉他、钢琴、萨克斯与摄影，编写面向多声部作曲的吉他教材，制作五线谱教学卡，独立开发乐理与作曲学习软件。
+- [Creator Introduction](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/about-en.html): Miuseshare creator introduction: self-taught guitar, piano, saxophone and photography; authored a guitar textbook for polyphonic composition, made staff-notation teaching cards, and developed music theory and composition learning software.
 - [个人艺术见解](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/perspective-cn.html): Miuseshare 个人艺术见解：音乐重层次协调与地域韵律，歌词承载思想与在地精神，影像诠释构图质感与情绪色彩，构建统一的三维审美体系。
 - [My Artistic Perspective](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/perspective-en.html): Miuseshare's artistic perspective: music is about coordination and regional meter; lyrics carry thought, feeling and the spirit of a place; imagery is about form, meaning and color.
 - [审美架构](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/asjg-cn.html): AestheticMiuseshare 审美架构：体系定位、三大支柱与适用范围。
