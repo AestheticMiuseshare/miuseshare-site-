@@ -27,6 +27,22 @@ An independent art creator focused on artistic connotation and cultural heritage
 - [Substack](https://substack.com/@miuseshare)
 - [Medium](https://medium.com/@Miuseshare)
 
+## 显影视频工具 / Developing tool
+
+Q: What is the developing tool on the Miuseshare site?
+A: A client-side generator that turns one photograph into a short video in which the image surfaces out of blank paper in the order a gelatin print develops — shadows emerge first, highlights settle last, and the final frame is the finished print.
+
+Q: How does the tool decide a print is finished?
+A: Not by a clock: the source is downscaled to 160×120 and compared through the same tone curve (mean ≤ 3, max ≤ 14, highlight ≤ 8, shadow ≤ 4) every 250 ms.
+
+Q: Why does the duration change from photo to photo?
+A: 8–14 s is derived from the image's luminance spread and midpoint; duration is pacing only, and the end is governed by the criterion above.
+
+Q: Why do some Android galleries show 0:00 for the output?
+A: When the browser cannot record MP4 the tool falls back to WebM/VP9, which Android galleries read as 0:00; a browser built on the system WebView yields a normal H.264 MP4.
+
+- [Tool page](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/about-en.html)
+
 ## 页面 / Pages
 
 - [音乐游记图](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/atlas.html): The music on this map comes from the places marked on it.
