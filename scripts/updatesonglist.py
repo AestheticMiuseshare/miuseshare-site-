@@ -22,6 +22,7 @@ TXT = ROOT / "pages" / "songscatalog.txt"
 HTML = ROOT / "pages" / "songlist.html"
 LLMS = ROOT / "llms.txt"
 FEED_FILE = ROOT / "feed.xml"
+ATLAS = ROOT / "pages" / "atlas.html"
 
 START = "<!-- ===== 爬虫文本 · 改歌只改这一块 ===== -->"
 END = "<!-- ===== 爬虫文本结束 ===== -->"
@@ -413,6 +414,82 @@ def sync_llms(tracks: list[dict]) -> bool:
     return True
 
 
+def sync_atlas() -> bool:
+    """按 atlas.html 里现有的专辑卡片生成 ItemList 结构化数据。
+
+    卡片就是唯一数据源：新增专辑仍照旧加卡片与标记点，结构数据自动跟着长，
+    不需要再单独维护一份专辑字典。块用 id="atlas-ld" 定位，每轮整段重建。
+    """
+    page = ATLAS.read_text(encoding="utf-8")
+    cards = re.findall(
+        r'<a class="atlas-card"[^>]*href="([^"]+)"[^>]*>\s*'
+        r'<span class="atlas-card__no">.*?</span>\s*'
+        r'<span class="atlas-card__main"><b>(.*?)</b><em>(.*?)</em></span>',
+        page, re.S)
+    if not cards:
+        print("atlas.html 找不到专辑卡片，跳过结构化数据")
+        return False
+    items = []
+    for i, (link, title, zh) in enumerate(cards, 1):
+        title = html.unescape(title.strip())
+        zh = html.unescape(zh.strip())
+        rg = MB_GROUPS.get(title, "")
+        if not rg:
+            for key, val in ALBUM_GROUPS.items():
+                if key == title or key.endswith(": " + title):
+                    rg = val
+                    break
+        node = {"@type": "MusicAlbum", "name": title, "alternateName": zh, "url": link}
+        if rg:
+            node["sameAs"] = ["https://musicbrainz.org/release-group/" + rg]
+        items.append({"@type": "ListItem", "position": i, "item": node})
+    url = SITE + "pages/atlas.html"
+    payload = {"@context": "https://schema.org", "@graph": [
+        {
+            "@type": "CollectionPage",
+            "@id": url + "#webpage",
+            "url": url,
+            "name": "Music Travelogue Atlas · Miuseshare",
+            "description": "The music on this map comes from the places marked on it.",
+            "inLanguage": "en",
+            "isPartOf": {"@id": SITE + "#website"},
+            "about": {"@id": SITE + "#miuseshare"},
+            "mainEntity": {"@id": url + "#albums"},
+        },
+        {
+            "@type": "ItemList",
+            "@id": url + "#albums",
+            "name": "Music Travelogue albums",
+            "numberOfItems": len(items),
+            "itemListOrder": "https://schema.org/ItemListOrderAscending",
+            "itemListElement": items,
+        },
+    ]}
+    block = ('<script type="application/ld+json" id="atlas-ld">\n'
+             + json.dumps(payload, ensure_ascii=False, indent=2) + "\n</script>")
+    open_tag = '<script type="application/ld+json" id="atlas-ld">'
+    i = page.find(open_tag)
+    if i >= 0:
+        j = page.find("</script>", i)
+        if j < 0:
+            print("atlas 结构数据块没有 </script>，跳过")
+            return False
+        new_page = page[:i] + block + page[j + len("</script>"):]
+    else:
+        # 插在统计脚本之前，保持 beacon 仍是 </head> 前最后一个节点
+        k = page.find('<script defer src="https://static.cloudflareinsights.com')
+        if k < 0:
+            k = page.find("</head>")
+        if k < 0:
+            print("atlas.html 找不到插入位置，跳过结构化数据")
+            return False
+        new_page = page[:k] + block + "\n" + page[k:]
+    if new_page == page:
+        return False
+    write_atomic(ATLAS, new_page)
+    return True
+
+
 def slugify(title: str) -> str:
     """把曲目标题转成稳定 slug，仅含 a-z 0-9 与连字符，用作 RSS 的 guid。
 
@@ -576,6 +653,17 @@ def verify(tracks: list[dict]) -> None:
     bad_uuid = [k for k, v in ALBUM_GROUPS.items() if v and not re.fullmatch(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", v)]
     checks.append(("专辑曲目挂发行组", not missing))
     checks.append(("专辑字典 UUID 格式", not bad_uuid))
+    atlas = ATLAS.read_text(encoding="utf-8")
+    n_cards = atlas.count('class="atlas-card"')
+    checks.append(("atlas 结构数据块", atlas.count('id="atlas-ld"') == 1))
+    checks.append(("atlas 专辑数与卡片一致", atlas.count('"MusicAlbum"') == n_cards))
+    try:
+        ald = re.search(r'<script type="application/ld\+json" id="atlas-ld">(.*?)</script>', atlas, re.S)
+        json.loads(ald.group(1)) if ald else None
+        atlas_ok = bool(ald)
+    except (json.JSONDecodeError, AttributeError):
+        atlas_ok = False
+    checks.append(("atlas 结构数据可解析", atlas_ok))
     bad = [name for name, ok in checks if not ok]
     for name, ok in checks:
         print(("  OK   " if ok else "  失败 ") + name)
@@ -597,6 +685,7 @@ def main():
     sync_html(body)
     sync_jsonld(tracks)
     sync_llms(tracks)
+    sync_atlas()
     generate_rss(tracks)
     verify(tracks)
     print("全部同步完成")
