@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Creator Introduction | Miuseshare</title>
-<meta name="description" content="Miuseshare creator introduction: self-taught guitar, piano, saxophone and photography; authored a guitar textbook for polyphonic composition, made staff-notation teaching cards, and developed music theory and composition learning software.">
+<meta name="description" content="Miuseshare creator introduction: self-taught guitarist, pianist, saxophonist and photographer, cross-cultural world music composer and educator; the page includes a free developing-film tool that turns a single photo into a short film.">
 <link rel="canonical" href="https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/about-en.html">
 <link rel="alternate" hreflang="zh-CN" href="https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/about-cn.html">
 <link rel="alternate" hreflang="en" href="https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/about-en.html">
@@ -29,6 +29,37 @@ body {
 body p {
   line-height: 1.5;
   margin: 0 0 0.8rem 0;
+}
+.dev-doc{
+  max-width:640px;
+  margin:26px auto 10px;
+  padding:0 4px;
+  text-align:left;
+}
+.dev-doc-h{
+  font-size:17px;
+  font-weight:600;
+  margin:0 0 10px;
+  color:#222;
+}
+.dev-doc p{
+  font-size:14.5px;
+  line-height:1.85;
+  color:#333;
+  margin:0 0 10px;
+}
+.dev-doc-qa{ margin:12px 0 0; }
+.dev-doc-qa dt{
+  font-size:14px;
+  font-weight:600;
+  color:#222;
+  margin:10px 0 3px;
+}
+.dev-doc-qa dd{
+  font-size:14px;
+  line-height:1.8;
+  color:#444;
+  margin:0 0 6px;
 }
 h1.site-title {
   margin: 1.2rem 0 0.3rem;
@@ -259,7 +290,7 @@ p.site-subtitle {
       "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/about-en.html#webpage",
       "url": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/about-en.html",
       "name": "Creator Introduction | Miuseshare",
-      "description": "Miuseshare creator introduction: self-taught guitar, piano, saxophone and photography; authored a guitar textbook for polyphonic composition, made staff-notation teaching cards, and developed music theory and composition learning software.",
+      "description": "Miuseshare creator introduction: self-taught guitarist, pianist, saxophonist and photographer, cross-cultural world music composer and educator.",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#website"
@@ -284,6 +315,38 @@ p.site-subtitle {
 }
 </script>
 <link rel="icon" type="image/svg+xml" href="/miuseshare-site-/favicon.svg">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Do I need to install anything on my phone?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It runs in the browser: choose a photo, write a line, generate, save. Four steps, no app."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Where does my photo go?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The photo and the message are handled on your own phone. The film is saved to your camera roll, and your original file stays exactly as it was."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How long is the film?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "About fifteen seconds. A brighter photo with more detail develops a little faster, and the frame follows the direction of your photo."
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute;left:-9999px" aria-hidden="true" focusable="false">
@@ -341,8 +404,22 @@ p.site-subtitle {
       <p class="joke-line joke-soft" id="jokeB"></p>
     </div>
   </div>
-  <p class="dev-tool-note" id="devNote">A digital simulation of darkroom development, not a photograph of the process. Your photo and message stay on your phone; nothing is uploaded. Output 30fps; longest side 1280 on phones, 1920 on desktop; MP4 preferred.</p>
+  <p class="dev-tool-note" id="devNote">A digital simulation of darkroom development, not a photograph of the process. Your photo and message stay on your phone, and the film is saved straight to your camera roll.</p>
 </div>
+
+  <section class="dev-doc" aria-labelledby="devDocTitle">
+    <h2 class="dev-doc-h" id="devDocTitle">About the developing-film tool</h2>
+    <p>The Miuseshare developing-film tool is a free web tool: choose one photo, and the picture comes up the way a silver-gelatin print does &mdash; shadows surface first, highlights close last &mdash; then holds for a beat and becomes a short film of about fifteen seconds, ready to save to your phone and share.</p>
+    <p>It suits birthday greetings, anniversaries, holiday messages, and an opening clip for a set of photos. You can add one line of blessing or a signature, up to forty characters, sitting below the picture.</p>
+    <dl class="dev-doc-qa">
+      <dt>Do I need to install anything on my phone?</dt>
+      <dd>It runs in the browser: choose a photo, write a line, generate, save. Four steps, no app.</dd>
+      <dt>Where does my photo go?</dt>
+      <dd>The photo and the message are handled on your own phone. The film is saved to your camera roll, and your original file stays exactly as it was.</dd>
+      <dt>How long is the film?</dt>
+      <dd>About fifteen seconds. A brighter photo with more detail develops a little faster, and the frame follows the direction of your photo.</dd>
+    </dl>
+  </section>
 <br>
 <a class="card" href="../songlist.html">
   <div class="card-text">

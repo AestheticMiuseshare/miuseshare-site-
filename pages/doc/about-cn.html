@@ -1,11 +1,11 @@
-<!-- VERSION 2026-12-12-H16 · 中文页 · 常规 MP4 + moov 前置 -->
+<!-- VERSION 2026-12-12-H17 · 中文页 · WebCodecs 直出 H.264 + MP4 · 定格 3.5 秒 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>创作者简介 | Miuseshare</title>
-<meta name="description" content="Miuseshare 创作者简介：自学吉他、钢琴、萨克斯与摄影，编写面向多声部作曲的吉他教材，制作五线谱教学卡，独立开发乐理与作曲学习软件。">
+<meta name="description" content="Miuseshare 创作者简介：自学吉他、钢琴、萨克斯与摄影，跨文化世界音乐创作与教学；页内附一个免费的显影视频工具，把单张照片做成十几秒短片。">
 <link rel="canonical" href="https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/about-cn.html">
 <link rel="alternate" hreflang="zh-CN" href="https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/about-cn.html">
 <link rel="alternate" hreflang="en" href="https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/about-en.html">
@@ -29,6 +29,36 @@ body {
 body p {
   line-height: 1.8;
   margin-bottom: 1.4rem;
+}
+.dev-doc{
+  max-width:640px;
+  margin:26px auto 10px;
+  padding:0 4px;
+}
+.dev-doc-h{
+  font-size:17px;
+  font-weight:600;
+  margin:0 0 10px;
+  color:#222;
+}
+.dev-doc p{
+  font-size:14.5px;
+  line-height:1.85;
+  color:#333;
+  margin:0 0 10px;
+}
+.dev-doc-qa{ margin:12px 0 0; }
+.dev-doc-qa dt{
+  font-size:14px;
+  font-weight:600;
+  color:#222;
+  margin:10px 0 3px;
+}
+.dev-doc-qa dd{
+  font-size:14px;
+  line-height:1.8;
+  color:#444;
+  margin:0 0 6px;
 }
 /* 自适应手机卡片 */
 .card{
@@ -251,7 +281,7 @@ body p {
       "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/about-cn.html#webpage",
       "url": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/about-cn.html",
       "name": "创作者简介 | Miuseshare",
-      "description": "Miuseshare 创作者简介：自学吉他、钢琴、萨克斯与摄影，编写面向多声部作曲的吉他教材，制作五线谱教学卡，独立开发乐理与作曲学习软件。",
+      "description": "Miuseshare 创作者简介：自学吉他、钢琴、萨克斯与摄影，跨文化世界音乐创作与教学。",
       "inLanguage": "zh-CN",
       "isPartOf": {
         "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#website"
@@ -276,6 +306,38 @@ body p {
 }
 </script>
 <link rel="icon" type="image/svg+xml" href="/miuseshare-site-/favicon.svg">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "要装在手机上吗？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "这是一个网页，浏览器打开就能做，选照片、写祝福语、生成、保存，四步走完。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "照片会跑到别处去吗？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "照片和祝福语都在你手机上处理，做完直接存进相册，你手里的原图保持原样。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "短片多长？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "十几秒。照片亮一点、信息多一点，显影会快一些；横竖比例跟着照片走。"
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute;left:-9999px" aria-hidden="true" focusable="false">
@@ -332,8 +394,22 @@ body p {
       <p class="joke-line joke-soft" id="jokeB"></p>
     </div>
   </div>
-  <p class="dev-tool-note" id="devNote">这是数字模拟的暗房显影，不是实拍照片；照片和祝福语只在你的手机上处理，不会上传到服务器。输出 30fps，手机最长边 1280、桌面 1920，优先 MP4。</p>
+  <p class="dev-tool-note" id="devNote">这是数字模拟的暗房显影，不是实拍照片；照片和祝福语只在你手机上处理，做完就存进相册。</p>
 </div>
+
+  <section class="dev-doc" aria-labelledby="devDocTitle">
+    <h2 class="dev-doc-h" id="devDocTitle">显影视频工具 · 说明</h2>
+    <p>Miuseshare 显影视频工具是一个免费的网页小工具：选一张照片，它按银盐显影的顺序把照片慢慢显出来，显完定格一拍，做成一条十几秒的短片，存进手机相册就能发。</p>
+    <p>适合生日祝福、纪念日、节日问候，也适合给一组照片做个开场。画面上可以写一句祝福语或签名，最多二十八个字，落在照片下方。</p>
+    <dl class="dev-doc-qa">
+      <dt>要装在手机上吗？</dt>
+      <dd>这是一个网页，浏览器打开就能做，选照片、写祝福语、生成、保存，四步走完。</dd>
+      <dt>照片会跑到别处去吗？</dt>
+      <dd>照片和祝福语都在你手机上处理，做完直接存进相册，你手里的原图保持原样。</dd>
+      <dt>短片多长？</dt>
+      <dd>十几秒。照片亮一点、信息多一点，显影会快一些；横竖比例跟着照片走。</dd>
+    </dl>
+  </section>
 <br>
 <a class="card" href="../songlist.html">
   <div class="card-text">
@@ -375,16 +451,12 @@ body p {
   var SOFT = 0.05;  /* 显影边缘柔化宽度（越宽越像银盐的软过渡，也压掉颗粒噪点） */
   var TICK = 80;    /* 刷新间隔（毫秒） */
 
-  /* 阈值映射表：这张图的亮度几乎全挤在 0~0.12，线性推阈值会“前 2 秒全出、后面十几秒不动”。
-     这里按亮度分位排布，使每 10% 进度露出大致相同面积的画面 */
   var T_MAP = [
     [0.00, 0.000], [0.10, 0.009], [0.20, 0.028], [0.30, 0.039],
     [0.40, 0.048], [0.50, 0.057], [0.60, 0.069], [0.70, 0.082],
     [0.80, 0.091], [0.90, 0.102], [0.95, 0.126], [1.00, 0.950]
   ];
 
-  /* 分段时间表：to 为本段结束时的显影进度，dur 为本段时长（秒）
-     前 19.5 秒走完 0→0.90，最后 0.5 秒走完 0.90→1.00 收尾，全程 20 秒 */
   var PHASES = [
     { to: 0.90, dur: 19.5 },
     { to: 1.00, dur: 0.50 }
@@ -407,7 +479,7 @@ body p {
     return arr.join(' ');
   }
 
-  function thresholdFor(p){   /* 进度 → 亮度阈值，按 T_MAP 分段线性插值 */
+  function thresholdFor(p){
     for (var i = 1; i < T_MAP.length; i++){
       if (p <= T_MAP[i][0]){
         var x0 = T_MAP[i - 1][0], y0 = T_MAP[i - 1][1];
@@ -418,19 +490,18 @@ body p {
     return T_MAP[T_MAP.length - 1][1];
   }
 
-  function setDevelop(p){   /* p: 0~1 */
+  function setDevelop(p){
     var tv = tableFor(thresholdFor(p));
     for (var i = 0; i < funcs.length; i++){
       funcs[i].setAttribute('tableValues', tv);
     }
-    /* 已显影区域的整体色阶也随时间下沉：刚出来是浅灰，最后才压到全黑 */
     var off = (0.30 * (1 - p) + 0.012).toFixed(3);
     for (var j = 0; j < tones.length; j++){
       tones[j].setAttribute('offset', off);
     }
   }
 
-  function progress(elapsed){  /* 秒 → 显影进度，按分段线性推进 */
+  function progress(elapsed){
     var acc = 0;
     var from = 0;
     for (var i = 0; i < PHASES.length; i++){
@@ -483,6 +554,6 @@ body p {
   }
 })();
 </script>
-<script src="../../assets/tool/develop.js?v=H16" defer></script>
+<script src="../../assets/tool/develop.js?v=H17" defer></script>
 </body>
 </html>
