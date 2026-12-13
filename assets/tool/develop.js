@@ -1,12 +1,9 @@
-/* VERSION 2026-12-13-H18 · 常规 MP4 + moov 挪到文件头（ftyp → moov → mdat）· 定格 90 帧 / 3.5 秒· 未显影处是相纸底色 · 完成判据拿原图 160×120 亮度表逐像素比（亮部到顶、暗部到底、最大差）· 录一遍就交 · 显影完按钮变「保存这条短片」· 手机 720p · 无署名无水印 · 祝福语左下角单行 · 中英双语文案 · WebM 分支补写 Duration（OPPO 自带浏览器相册 0:00）
-   认这个标记：文件第一行有 VERSION 2026-12-13-H18 就是最新版 */
 /* assets/tool/develop.js — 显影视频生成：上传任意照片 → 按照片自身的横竖比例出片 → 显完才停。
    渲染：WebGL 单 pass，逐帧只更新亮度阈值；白底/文字层只画一次。
    录制：MediaRecorder，支持 MP4 的浏览器直接出 MP4，否则退回 WebM。 */
 (function(){
   /* 文案跟随页面语言：英文页 lang="en" 出英文，其余一律中文 */
   var IS_EN = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
-  var TAG = 'H18';   /* 排障标记：出错提示会带这个字母，用来确认手机跑的是哪一版 */
   var TXT = IS_EN ? {
     noWebgl: 'This browser does not support WebGL, so the clip cannot be generated on this device.',
     shaderFail: 'The development filter failed to start. Try another browser.',
@@ -19,7 +16,7 @@
     loaded: function(w, h){ return 'Loaded. Here is a preview of the development (' + w + '×' + h + ').'; },
     unreadable: 'That image could not be read. Try another one.',
     recording: 'Recording. It stops by itself once the frame is fully developed. Keep this page in front.',
-    ready: 'Done. Tap “Save this clip” above to put it in your files or album.',
+    ready: 'Done.',
     make: 'Generate',
     save: 'Save this clip',
     changePhoto: 'Change photo',
@@ -40,7 +37,7 @@
     loaded: function(w, h){ return '已载入，先给你看一遍显影效果（' + w + '×' + h + '）。'; },
     unreadable: '这张图读不出来，换一张试试。',
     recording: '正在录制，整张显完它会自己停；请让页面留在前台、不要切走。',
-    ready: '已生成，点上面「保存这条短片」，把片子存到文件或相册。',
+    ready: '已生成。',
     make: '确定生成',
     save: '保存这条短片',
     changePhoto: '换一张照片',
@@ -1279,7 +1276,7 @@
       if (!r.blob || !r.blob.size){
         btn.disabled = false;
         var why = r.why === 'nomime' ? TXT.whyNoMime : (r.why === 'start' ? TXT.whyStart : TXT.whyNoData);
-        note.textContent = why + ' [' + TAG + '·' + (r.trail || r.why || '?') + (r.msg ? '·' + r.msg : '') + ']';
+        note.textContent = why;
         return;
       }
       var ext = r.mime.indexOf('mp4') >= 0 ? 'mp4' : 'webm';
@@ -1292,12 +1289,11 @@
       btn.textContent = TXT.save;      /* 换身份：下一步等手指点保存 */
       btn.style.display = 'block';
       if (pickLabel) pickLabel.textContent = TXT.changePhoto;
-      /* 临时诊断（H18）：把走的哪条路、WebM 时长补上没有带出来，实测确认后删掉 */
-      note.textContent = TXT.ready + '·' + TAG + '·' + (r.trail || ext);
+      note.textContent = TXT.ready;
       draw(1);
     }, function(err){
       btn.disabled = false;
-      note.textContent = TXT.failed + ' [' + TAG + '·reject' + (err && err.message ? '·' + err.message : '') + ']';
+      note.textContent = TXT.failed;
     });
   });
 })();
