@@ -1,12 +1,12 @@
-/* VERSION 2026-12-12-H16 · 常规 MP4 + moov 挪到文件头（ftyp → moov → mdat）· 定格 90 帧 / 3.5 秒 · 未显影处是相纸底色 · 完成判据拿原图 160×120 亮度表逐像素比（亮部到顶、暗部到底、最大差）· 录一遍就交 · 显影完按钮变「保存这条短片」· 手机 720p · 无署名无水印 · 祝福语左下角单行 · 中英双语文案
-   认这个标记：文件第一行有 VERSION 2026-12-12-H16 就是最新版 */
+/* VERSION 2026-12-13-H18 · 常规 MP4 + moov 挪到文件头（ftyp → moov → mdat）· 定格 90 帧 / 3.5 秒· 未显影处是相纸底色 · 完成判据拿原图 160×120 亮度表逐像素比（亮部到顶、暗部到底、最大差）· 录一遍就交 · 显影完按钮变「保存这条短片」· 手机 720p · 无署名无水印 · 祝福语左下角单行 · 中英双语文案 · WebM 分支补写 Duration（OPPO 自带浏览器相册 0:00）
+   认这个标记：文件第一行有 VERSION 2026-12-13-H18 就是最新版 */
 /* assets/tool/develop.js — 显影视频生成：上传任意照片 → 按照片自身的横竖比例出片 → 显完才停。
    渲染：WebGL 单 pass，逐帧只更新亮度阈值；白底/文字层只画一次。
    录制：MediaRecorder，支持 MP4 的浏览器直接出 MP4，否则退回 WebM。 */
 (function(){
   /* 文案跟随页面语言：英文页 lang="en" 出英文，其余一律中文 */
   var IS_EN = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
-  var TAG = 'H16';   /* 排障标记：出错提示会带这个字母，用来确认手机跑的是哪一版 */
+  var TAG = 'H18';   /* 排障标记：出错提示会带这个字母，用来确认手机跑的是哪一版 */
   var TXT = IS_EN ? {
     noWebgl: 'This browser does not support WebGL, so the clip cannot be generated on this device.',
     shaderFail: 'The development filter failed to start. Try another browser.',
@@ -546,9 +546,8 @@
   function num64(n){ var hi = Math.floor(n / 4294967296), lo = n % 4294967296; return new Uint8Array([(hi>>>24)&255,(hi>>>16)&255,(hi>>>8)&255,hi&255,(lo>>>24)&255,(lo>>>16)&255,(lo>>>8)&255,lo&255]); }
   function sub(b, s, e){ return b.subarray(s, e); }
 
-  /* 把浏览器录的分片 MP4（moof/mdat/mfra）改写成常规 MP4（ftyp + moov + mdat）。
-     安卓相册只认后者：分片 MP4 哪怕头部时长写对了，媒体库照样记成 0 毫秒、缩略图 00:00；
-     moov 还必须在 mdat 前面，否则相册要扫到文件末尾才拿到时长，点播放也要等整份文件读完才起播。 */
+  /* 把浏览器录的分片 MP4（moof/mdat/mfra）改写成常规 MP4（ftyp + mdat + moov）。
+     安卓相册只认后者：分片 MP4 哪怕头部时长写对了，媒体库照样记成 0 毫秒、缩略图 00:00。 */
   function defragMp4(buf){
     var b = new Uint8Array(buf);
     var top = listBoxes(b, 0, b.length);
@@ -828,10 +827,46 @@
   }
 
   /* 录完先整理封装：浏览器给的是分片 MP4（moof 一片一片），安卓相册只认常规 MP4
-     （ftyp + moov + mdat 一次写全），分片的它记不住时长，缩略图就 00:00。
+     （ftyp + mdat + moov 一次写全），分片的它记不住时长，缩略图就 00:00。
      认得出来就改写成常规 MP4；认不出来（没有 moof）才退回只补时长的做法。 */
+  /* ===== WebM 分支：补写 Duration =====
+     用 MediaRecorder 录出来的 WebM，Segment Info 里的 Duration 常常是空的，
+     安卓相册读到就算 0:00。OPPO 自带浏览器尤其明显：它没有 H.264 编码器，
+     走不了上面 WebCodecs 直出 MP4 那条路，只能落到 MediaRecorder 出 WebM。
+     这里把录制时算出来的真实秒数补进容器，不转码、不重封，文件还是 WebM。
+     库没拉下来、或补写失败，就原样交出去，绝不让保存卡住。 */
+  var fixLibLoaded = null;
+  function loadFixLib(){
+    if (fixLibLoaded) return fixLibLoaded;
+    fixLibLoaded = new Promise(function(res){
+      if (typeof window.ysFixWebmDuration === 'function'){ res(true); return; }
+      try {
+        var s = document.createElement('script');
+        s.src = 'https://cdn.jsdelivr.net/npm/fix-webm-duration/fix-webm-duration.js';
+        s.async = true;
+        s.onload = function(){ res(typeof window.ysFixWebmDuration === 'function'); };
+        s.onerror = function(){ res(false); };
+        document.head.appendChild(s);
+        setTimeout(function(){ res(typeof window.ysFixWebmDuration === 'function'); }, 4000);
+      } catch(e){ res(false); }
+    });
+    return fixLibLoaded;
+  }
+
+  function fixWebm(blob, sec){
+    if (!blob || !blob.size) return Promise.resolve({ blob: blob, sec: 0 });
+    if (!(sec > 0)) return Promise.resolve({ blob: blob, sec: 0 });
+    return loadFixLib().then(function(ok){
+      if (!ok) return { blob: blob, sec: 0 };
+      return Promise.resolve(window.ysFixWebmDuration(blob, Math.round(sec * 1000)))
+        .then(function(b){ return { blob: (b && b.size) ? b : blob, sec: 0, fixed: !!(b && b.size) }; })
+        .catch(function(){ return { blob: blob, sec: 0 }; });
+    });
+  }
+
   function normalizeMp4(blob, sec){
     if (!blob || !blob.size) return Promise.resolve({ blob: blob, sec: 0 });
+    if (blob.type.indexOf('webm') >= 0) return fixWebm(blob, sec);
     if (blob.type.indexOf('mp4') < 0) return Promise.resolve({ blob: blob, sec: 0 });
     if (!blob.arrayBuffer) return Promise.resolve({ blob: blob, sec: 0 });
     return blob.arrayBuffer().then(function(buf){
@@ -849,6 +884,189 @@
         }
       }
       return fixDuration(blob, sec).then(function(f){ return { blob: f, sec: 0 }; });
+    });
+  }
+
+  /* ===== WebCodecs 直出 H.264 + MP4 =====
+     手机 Chrome 与安卓 WebView 的 MediaRecorder 不支持录 mp4，只能吐 WebM/VP9；
+     而安卓相册对 WebM 一律记 0 时长、缩略图 00:00，起播还得软解，点好几下才动。
+     所以这里绕开 MediaRecorder：用 WebCodecs 的 VideoEncoder 编 H.264，再自己封 MP4，
+     布局照旧 ftyp → moov → mdat，moov 在文件头，手机一打开文件就能读到时长。 */
+
+  function b16(n){ return new Uint8Array([(n >>> 8) & 255, n & 255]); }
+  function tag4(s){ return new Uint8Array([s.charCodeAt(0), s.charCodeAt(1), s.charCodeAt(2), s.charCodeAt(3)]); }
+  function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+
+  /* 单位矩阵，tkhd / mvhd 都要 */
+  var MATRIX = new Uint8Array([
+    0, 1, 0, 0,  0, 0, 0, 0,  0, 0, 0, 0,
+    0, 0, 0, 0,  0, 1, 0, 0,  0, 0, 0, 0,
+    0, 0, 0, 0,  0, 0, 0, 0,  0x40, 0, 0, 0
+  ]);
+
+  /* 组一个常规 MP4：ftyp → moov → mdat。时间刻度直接用帧率，每帧 1 个单位 */
+  function buildH264Mp4(samples, w, h, avcC){
+    var n = samples.length, i;
+    var mts = FPS;
+    var avc1 = boxOf('avc1', [
+      new Uint8Array(6), b16(1),                        /* reserved + data_reference_index */
+      new Uint8Array(16),                               /* pre_defined / reserved */
+      b16(w), b16(h),
+      num32(0x00480000), num32(0x00480000), num32(0),   /* 72dpi + reserved */
+      b16(1),                                           /* frame_count */
+      new Uint8Array(32),                               /* compressorname：首字节 0 表示空 */
+      b16(0x0018),                                      /* depth */
+      b16(0xFFFF),                                      /* pre_defined = -1 */
+      boxOf('avcC', [new Uint8Array(avcC)])
+    ]);
+
+    var stsd = full('stsd', 0, [num32(1), avc1]);
+    var stts = full('stts', 0, [num32(1), num32(n), num32(1)]);
+    var szParts = [num32(0), num32(n)];
+    for (i = 0; i < n; i++) szParts.push(num32(samples[i].data.length));
+    var stsz = full('stsz', 0, szParts);
+    /* ctts：有 B 帧时每帧的显示时间与解码顺序不一致，缺这张表播放器会把画面顺序排乱。
+       没有 B 帧就整张表全是 0，干脆不写。 */
+    var ctoRun = [], ctoCnt = 0, ctoVal = 0, needCtts = false;
+    for (i = 0; i < n; i++){
+      var pts = (samples[i].pts === undefined ? i : samples[i].pts);
+      var cto = pts - i;
+      if (cto !== 0) needCtts = true;
+      if (ctoCnt && cto === ctoVal) ctoCnt++;
+      else { if (ctoCnt) ctoRun.push([ctoCnt, ctoVal]); ctoCnt = 1; ctoVal = cto; }
+    }
+    if (ctoCnt) ctoRun.push([ctoCnt, ctoVal]);
+    var cttsParts = [num32(ctoRun.length)];
+    if (needCtts){
+      for (i = 0; i < ctoRun.length; i++){ cttsParts.push(num32(ctoRun[i][0])); cttsParts.push(num32(ctoRun[i][1])); }
+    }
+    var ctts = needCtts ? full('ctts', 1, cttsParts) : null;
+    var stsc = full('stsc', 0, [num32(1), num32(1), num32(n), num32(1)]);
+    var stco = full('stco', 0, [num32(1), num32(0)]);   /* 偏移待回填 */
+    var keys = [];
+    for (i = 0; i < n; i++) if (samples[i].key) keys.push(i + 1);
+    var stss = keys.length ? full('stss', 0, [num32(keys.length)].concat(keys.map(num32))) : null;
+
+    var stbl = boxOf('stbl', [stsd, stts].concat(ctts ? [ctts] : []).concat([stsz, stsc, stco]).concat(stss ? [stss] : []));
+    var vmhd = full('vmhd', 1, [new Uint8Array(8)]);
+    var dref = full('dref', 0, [num32(1), full('url ', 1, [])]);
+    var dinf = boxOf('dinf', [dref]);
+    var minf = boxOf('minf', [vmhd, dinf, stbl]);
+    var mdhd = full('mdhd', 0, [num32(0), num32(0), num32(mts), num32(n), b16(0x55C4), b16(0)]);
+    var hdlr = full('hdlr', 0, [num32(0), tag4('vide'), new Uint8Array(12),
+      new Uint8Array([0x56, 0x69, 0x64, 0x65, 0x48, 0x61, 0x6e, 0x64, 0x6c, 0x65, 0x72, 0])]);
+    var mdia = boxOf('mdia', [mdhd, hdlr, minf]);
+    var tkhd = full('tkhd', 7, [
+      num32(0), num32(0), num32(1), num32(0), num32(n),
+      new Uint8Array(8), b16(0), b16(0), b16(0), b16(0),
+      MATRIX, num32(w << 16), num32(h << 16)
+    ]);
+    var trak = boxOf('trak', [tkhd, mdia]);
+    var mvhd = full('mvhd', 0, [
+      num32(0), num32(0), num32(mts), num32(n), num32(0x00010000),
+      b16(0x0100), new Uint8Array(10), MATRIX, new Uint8Array(24), num32(2)
+    ]);
+    var moov = boxOf('moov', [mvhd, trak]);
+    var ftypBytes = new Uint8Array([
+      0, 0, 0, 28, 0x66, 0x74, 0x79, 0x70,
+      0x69, 0x73, 0x6f, 0x6d, 0, 0, 2, 0,
+      0x69, 0x73, 0x6f, 0x6d, 0x69, 0x73, 0x6f, 0x32, 0x6d, 0x70, 0x34, 0x31
+    ]);
+
+    var total = 0;
+    for (i = 0; i < n; i++) total += samples[i].data.length;
+    var out = new Uint8Array(ftypBytes.length + moov.length + 8 + total);
+    out.set(ftypBytes, 0);
+    var moovAt = ftypBytes.length;
+    out.set(moov, moovAt);
+    var mdatAt = moovAt + moov.length;
+    out[mdatAt] = ((8 + total) >>> 24) & 255;
+    out[mdatAt + 1] = ((8 + total) >>> 16) & 255;
+    out[mdatAt + 2] = ((8 + total) >>> 8) & 255;
+    out[mdatAt + 3] = (8 + total) & 255;
+    out[mdatAt + 4] = 0x6d; out[mdatAt + 5] = 0x64; out[mdatAt + 6] = 0x61; out[mdatAt + 7] = 0x74;   /* 'mdat' */
+    var at = mdatAt + 8;
+    for (i = 0; i < n; i++){ out.set(samples[i].data, at); at += samples[i].data.length; }
+
+    /* 回填 stco：指向 mdat 内容起点 */
+    var stcoPos = findType(out, moovAt, mdatAt, 'stco');
+    if (stcoPos < 0) return null;
+    var p32 = mdatAt + 8;
+    out[stcoPos + 16] = (p32 >>> 24) & 255; out[stcoPos + 17] = (p32 >>> 16) & 255;
+    out[stcoPos + 18] = (p32 >>> 8) & 255; out[stcoPos + 19] = p32 & 255;
+
+    return { bytes: out, sec: n / mts };
+  }
+
+  /* 挑一个手机硬件编得动的 AVC 档：720p 档也要 Level 4.0，Level 3.1 的帧尺寸上限不够 */
+  var AVC_CODECS = ['avc1.4D4028', 'avc1.640028', 'avc1.420028', 'avc1.4D401F'];
+
+  function avcConfig(){
+    if (!window.VideoEncoder || !window.VideoFrame) return Promise.resolve(null);
+    var i = 0;
+    function next(){
+      if (i >= AVC_CODECS.length) return Promise.resolve(null);
+      var cfg = { codec: AVC_CODECS[i++], width: W, height: H, bitrate: VBR, framerate: FPS, avc: { format: 'avc' }, latencyMode: 'realtime' };
+      return VideoEncoder.isConfigSupported(cfg).then(function(r){
+        if (r && r.supported) return cfg;
+        return next();
+      }, function(){ return next(); });
+    }
+    return next();
+  }
+
+  /* 逐帧把画面喂给编码器：不为实时，按帧号推进显影，编完就是一整段，不用再等十几秒 */
+  function encodeH264(cfg){
+    return new Promise(function(resolve){
+      var chunks = [], desc = null, err = '';
+      var enc;
+      try {
+        enc = new VideoEncoder({
+          output: function(chunk, meta){
+            if (!desc && meta && meta.decoderConfig && meta.decoderConfig.description){
+              desc = meta.decoderConfig.description;
+            }
+            var buf = new Uint8Array(chunk.byteLength);
+            chunk.copyTo(buf);
+            chunks.push({ data: buf, key: chunk.type === 'key', pts: Math.round(chunk.timestamp * FPS / 1000000) });
+          },
+          error: function(e){ err = (e && e.message) || 'encoder'; }
+        });
+        enc.configure(cfg);
+      } catch(e){ resolve({ err: (e && e.message) || 'config' }); return; }
+
+      (async function(){
+        var cap = Math.round(((LEAD / 1000) + DEV + 8) * FPS);
+        var okAt = -1, i, p, frame;
+        for (i = 0; i < cap; i++){
+          if (err) break;
+          var el = i / FPS;
+          var dev = el - LEAD / 1000;
+          p = dev <= 0 ? 0 : (dev >= DEV ? 1 : progress(dev));
+          draw(p);
+          frame = new VideoFrame(canvas, {
+            timestamp: Math.round(i * 1000000 / FPS),
+            duration: Math.round(1000000 / FPS)
+          });
+          enc.encode(frame, { keyFrame: i % (FPS * 2) === 0 });
+          frame.close();
+          if (p >= 1){
+            if (okAt < 0 && devDone()) okAt = i;
+            if (okAt >= 0 && i - okAt >= HOLD_FRAMES) break;
+          }
+          if (enc.encodeQueueSize > 16) await sleep(4);
+        }
+        await enc.flush();
+        try { enc.close(); } catch(e){}
+        if (!chunks.length || !desc){ resolve({ err: err || 'nodata' }); return; }
+        var r = null;
+        try { r = buildH264Mp4(chunks, W, H, desc); } catch(e){ r = null; }
+        if (!r || !r.bytes){ resolve({ err: 'mux' }); return; }
+        var blob = null;
+        try { blob = new Blob([r.bytes], { type: 'video/mp4' }); } catch(e){ blob = null; }
+        if (!blob){ resolve({ err: 'blob' }); return; }
+        resolve({ blob: blob, sec: r.sec, mime: 'video/mp4' });
+      })();
     });
   }
 
@@ -974,10 +1192,11 @@
         }
         return normalizeMp4(r.blob, r.real || 0).then(function(nb){
           r.blob = nb.blob;
+          r.fixed = !!nb.fixed;      /* WebM 的时长补进去了没有 */
           return blobSeconds(r.blob).then(function(s){ return s || nb.sec || 0; });
         }).then(function(sec){
           r.sec = sec;
-          trail.push(tag + ':' + (Math.round((sec || 0) * 10) / 10) + 's');
+          trail.push(tag + (r.fixed ? '+dur' : '') + ':' + (Math.round((sec || 0) * 10) / 10) + 's');
           return r;
         });
       }, function(e){
@@ -1050,7 +1269,13 @@
     if (btn.disabled) return;
     btn.disabled = true;
     note.textContent = TXT.recording;
-    record().then(function(r){
+    avcConfig().then(function(cfg){
+      /* 没有 WebCodecs、或编不动 H.264，就退回老的录制路径，至少还能出一条 webm */
+      if (!cfg) return record();
+      return encodeH264(cfg).then(function(en){
+        return (en && en.blob && en.blob.size) ? en : record();
+      });
+    }).then(function(r){
       if (!r.blob || !r.blob.size){
         btn.disabled = false;
         var why = r.why === 'nomime' ? TXT.whyNoMime : (r.why === 'start' ? TXT.whyStart : TXT.whyNoData);
@@ -1067,7 +1292,8 @@
       btn.textContent = TXT.save;      /* 换身份：下一步等手指点保存 */
       btn.style.display = 'block';
       if (pickLabel) pickLabel.textContent = TXT.changePhoto;
-      note.textContent = TXT.ready;
+      /* 临时诊断（H18）：把走的哪条路、WebM 时长补上没有带出来，实测确认后删掉 */
+      note.textContent = TXT.ready + '·' + TAG + '·' + (r.trail || ext);
       draw(1);
     }, function(err){
       btn.disabled = false;
