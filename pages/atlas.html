@@ -74,107 +74,10 @@ body{margin:0;background:var(--bg);color:var(--ink);
   .cards::-webkit-scrollbar-track{background:transparent}
 }
 </style>
-<script type="application/ld+json" id="atlas-ld">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "CollectionPage",
-      "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/atlas.html#webpage",
-      "url": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/atlas.html",
-      "name": "Music Travelogue Atlas · Miuseshare",
-      "description": "The music on this map comes from the places marked on it.",
-      "inLanguage": "en",
-      "isPartOf": {
-        "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#website"
-      },
-      "about": {
-        "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
-      },
-      "mainEntity": {
-        "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/atlas.html#albums"
-      }
-    },
-    {
-      "@type": "ItemList",
-      "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/atlas.html#albums",
-      "name": "Music Travelogue albums",
-      "numberOfItems": 5,
-      "itemListOrder": "https://schema.org/ItemListOrderAscending",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "item": {
-            "@type": "MusicAlbum",
-            "name": "Oath of the Cold Stars",
-            "alternateName": "寒星誓",
-            "url": "https://album.link/OathoftheColdStars",
-            "sameAs": [
-              "https://musicbrainz.org/release-group/58f8f9f0-331f-4c86-98b2-cfecdd2c0636"
-            ]
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "item": {
-            "@type": "MusicAlbum",
-            "name": "Forest Awakening",
-            "alternateName": "森林苏醒",
-            "url": "https://album.link/ForestAwakening",
-            "sameAs": [
-              "https://musicbrainz.org/release-group/fb581100-f273-4bf9-8970-cfccb99fdc10"
-            ]
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "item": {
-            "@type": "MusicAlbum",
-            "name": "Love From The Deep Sea",
-            "alternateName": "深海之爱",
-            "url": "https://album.link/LoveFromTheDeepSea",
-            "sameAs": [
-              "https://musicbrainz.org/release-group/0cd3df5c-c64f-43b6-bb1f-11e98d8f9b58"
-            ]
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 4,
-          "item": {
-            "@type": "MusicAlbum",
-            "name": "Celtic Journey",
-            "alternateName": "凯尔特之旅",
-            "url": "https://album.link/MusicTravelogueCelticJourney",
-            "sameAs": [
-              "https://musicbrainz.org/release-group/bb9ba559-bdcf-4811-89ab-470fba681da1"
-            ]
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 5,
-          "item": {
-            "@type": "MusicAlbum",
-            "name": "Pegasus Soaring",
-            "alternateName": "天马行空",
-            "url": "https://album.link/MusicTraveloguePegasusSoaring",
-            "sameAs": [
-              "https://musicbrainz.org/release-group/568932ea-6db9-4c45-9871-7d3a4b525042"
-            ]
-          }
-        }
-      ]
-    }
-  ]
-}
-</script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "edcbce576d504bb8bd4a30b8d9b3335d"}'></script>
 </head>
 <body>
+<audio id="hp" preload="auto" src="atlas-drum.mp3"></audio>
 <div class="wrap">
 
 
@@ -215,9 +118,8 @@ body{margin:0;background:var(--bg);color:var(--ink);
         <text class="pin-num" y="3.1">5</text>
         <title>Pegasus Soaring — 天马行空</title>
       </g>
-      <g class="bf">
-        <animateMotion dur="30s" repeatCount="1" fill="freeze" rotate="auto" path="M370 18 C363.3 22.3 338.0 38.5 330 44 C322.0 49.5 324.8 49.2 322 51 C319.2 52.8 315.3 53.3 313 55 C310.7 56.7 308.7 59.0 308 61 C307.3 63.0 307.8 65.3 309 67 C310.2 68.7 312.8 70.5 315 71 C317.2 71.5 319.8 71.2 322 70 C324.2 68.8 326.2 66.2 328 64 C329.8 61.8 328.5 58.2 333 57 C337.5 55.8 348.2 55.0 355 57 C361.8 59.0 372.2 66.3 374 69 C375.8 71.7 369.2 72.2 366 73 C362.8 73.8 358.0 74.2 355 74 C352.0 73.8 350.5 72.2 348 72 C345.5 71.8 342.5 72.3 340 73 C337.5 73.7 334.5 74.5 333 76 C331.5 77.5 330.3 80.2 331 82 C331.7 83.8 334.5 86.2 337 87 C339.5 87.8 343.3 88.0 346 87 C348.7 86.0 351.3 83.0 353 81 C354.7 79.0 354.8 76.7 356 75 C357.2 73.3 358.5 71.8 360 71 C361.5 70.2 363.3 69.5 365 70 C366.7 70.5 369.0 72.0 370 74 C371.0 76.0 371.5 79.5 371 82 C370.5 84.5 368.8 87.0 367 89 C365.2 91.0 362.7 92.7 360 94 C357.3 95.3 353.7 96.5 351 97 C348.3 97.5 345.5 96.5 344 97 C342.5 97.5 342.7 98.7 342 100 C341.3 101.3 340.0 103.5 340 105 C340.0 106.5 340.7 108.5 342 109 C343.3 109.5 346.2 108.8 348 108 C349.8 107.2 348.0 105.2 353 104 C358.0 102.8 372.2 100.8 378 101 C383.8 101.2 383.5 104.7 388 105 C392.5 105.3 399.7 103.5 405 103 C410.3 102.5 417.5 102.2 420 102"/>
-                <svg class="bf-svg" x="-11" y="-12" width="22" height="22" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <g class="bf" transform="translate(370,18)">
+                        <svg class="bf-svg" x="-11" y="-12" width="22" height="22" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <defs><style>
             .at-lw{transform-origin:24px 19px;animation:at-lw .6s ease-in-out infinite alternate}
             .at-rw{transform-origin:24px 19px;animation:at-rw .6s ease-in-out infinite alternate}
@@ -242,6 +144,10 @@ body{margin:0;background:var(--bg);color:var(--ink);
 
       <path id="inkHeart" fill="#dd8f9b" fill-opacity="0.16" stroke="#cf7484" stroke-width="0.9"
             stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.55" pointer-events="none" d=""/>
+      <circle id="hbRing" cx="112" cy="205" r="36" fill="none" stroke="#cf7484" stroke-width="1.2" stroke-opacity="0" pointer-events="none"/>
+      <text id="hbTip" x="112" y="263" fill="#9c6672" font-size="18" font-weight="600" fill-opacity="0" text-anchor="middle" style="letter-spacing:.02em">点播鼓秀</text>
+      <text id="hbTipEn" x="112" y="285" fill="#ad7c88" font-size="16" font-weight="600" fill-opacity="0" text-anchor="middle" style="letter-spacing:.04em">Tap for drums</text>
+      <circle id="hb-hit" cx="112" cy="205" r="44" fill="rgba(0,0,0,0)" pointer-events="all" style="cursor:pointer"/>
     </svg>
   </div>
 
@@ -301,26 +207,26 @@ body{margin:0;background:var(--bg);color:var(--ink);
 (function(){
   var root=document.querySelector('.map-box svg');
   if(!root) return;
+  var g=document.querySelector('.bf'), fly=document.querySelector('.fly');
+  if(!g||!fly) return;
   var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function settle(){
-    var g=document.querySelector('.bf');
-    if(!g) return;
-    var am=g.querySelector('animateMotion');
-    if(am && am.parentNode) am.parentNode.removeChild(am);
     g.setAttribute('transform','translate(420,102)');
     var inner=g.querySelector('.bf-svg > g');
     if(inner) inner.setAttribute('transform','rotate(0 24 24)');
   }
   if(reduced){ settle(); return; }
-  if(typeof root.getCurrentTime==='function'){
-    (function wait(){
-      var t=root.getCurrentTime();
-      if(t>=30){ settle(); return; }
-      requestAnimationFrame(wait);
-    })();
-  } else {
-    setTimeout(settle,30000);
+  var L=fly.getTotalLength(), t0=null, DUR=30000;
+  function tick(now){
+    if(t0===null) t0=now;
+    var k=(now-t0)/DUR; if(k>1) k=1;
+    var p=fly.getPointAtLength(L*k);
+    var q=fly.getPointAtLength(Math.min(L,L*k+1.2));
+    var ang=Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI;
+    g.setAttribute('transform','translate('+p.x.toFixed(2)+','+p.y.toFixed(2)+') rotate('+ang.toFixed(1)+')');
+    if(k<1) requestAnimationFrame(tick); else settle();
   }
+  requestAnimationFrame(tick);
 })();
 </script>
 <script>
@@ -359,23 +265,59 @@ body{margin:0;background:var(--bg);color:var(--ink);
   }
   for(k=0;k<N;k++){ mean+=R[k]; if(R[k]>maxr) maxr=R[k]; }
   mean/=N;
-  var S=46/(2*maxr), CX=112, CY=205, RC=mean*0.60, DUR=30000, t0=null;
+  var S=46/(2*maxr), CX=112, CY=205, RC=mean*0.60, DUR=10000, t0=null;
   var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function Rof(x){var d=x/(2*Math.PI)*N, i2=Math.floor(d)%N, f=d-Math.floor(d);return R[i2]*(1-f)+R[(i2+1)%N]*f;}
-  function build(q){
+  // 按音频实测的击打时刻驱动：[秒, 峰值]
+  var HITS=[[0.003,0.18],[0.314,0.166],[0.482,0.338],[0.548,0.282],[0.635,0.205],[0.946,0.189],[1.251,0.165],[1.571,0.192],[1.889,0.348],[1.955,0.278],[2.032,0.173],[2.347,0.181],[2.508,0.189],[2.814,0.165],[3.134,0.102],[3.29,0.207],[3.595,0.173],[3.915,0.193],[4.22,0.166],[4.535,0.173],[4.852,0.188],[5.002,0.166],[5.328,0.336],[5.391,0.285],[5.472,0.185],[5.792,0.19],[6.103,0.196],[6.259,0.192],[6.723,0.168],[7.04,0.329],[7.109,0.284],[7.354,0.191],[7.66,0.174],[8.127,0.165],[8.602,0.191],[9.072,0.101],[9.228,0.102]];
+  var LOOP=11.076, MAXY=0.348;
+  function ampAt(t){
+    t=t%LOOP; if(t<0) t+=LOOP;
+    var v=0;
+    for(var i=0;i<HITS.length;i++){
+      var h=HITS[i];
+      if(h[0]<=t){ var e=(0.35+0.65*(h[1]/MAXY))*Math.exp(-(t-h[0])/0.11); if(e>v) v=e; }
+    }
+    return v;
+  }
+  function build(q,amp){
     var grow=Math.min(1,q/0.68), morph=q<0.68?0:Math.min(1,(q-0.68)/0.32);
-    var base=RC*(0.04+0.96*grow), out=[], kk, a, r;
+    var base=RC*(0.04+0.96*grow)*(1+0.15*amp), out=[], kk, a, r;
     for(kk=0;kk<N;kk++){a=2*Math.PI*kk/N;r=base*((1-morph)+morph*(Rof(a)/RC))*S;
       out.push((CX+Math.cos(a)*r).toFixed(2)+' '+(CY+Math.sin(a)*r).toFixed(2));}
     return 'M'+out.join(' L')+' Z';
   }
+  function paint(q,amp){
+    el.setAttribute('d',build(q,amp));
+    el.setAttribute('fill','rgb('+Math.round(221+(182-221)*amp)+','+Math.round(143+(70-143)*amp)+','+Math.round(155+(94-155)*amp)+')');
+    el.setAttribute('fill-opacity',(0.16+0.44*amp).toFixed(3));
+    el.setAttribute('stroke','rgb('+Math.round(207+(160-207)*amp)+','+Math.round(116+(40-116)*amp)+','+Math.round(132+(64-132)*amp)+')');
+    el.setAttribute('stroke-width',(0.9+0.9*amp).toFixed(2));
+    el.setAttribute('stroke-opacity',(0.55+0.42*amp).toFixed(3));
+  }
+  var aud=document.getElementById('hp'), hit=document.getElementById('hb-hit'), ring=document.getElementById('hbRing'), tip=document.getElementById('hbTip'), tipEn=document.getElementById('hbTipEn');
+  var playing=false, skipMorph=false, appearAt=null;
+  if(hit&&aud){
+    hit.addEventListener('click',function(){
+      if(playing){ playing=false; aud.pause(); }
+      else { playing=true; skipMorph=true; try{ aud.currentTime=0; }catch(e){} try{ var pr=aud.play(); if(pr&&pr.catch) pr.catch(function(){}); }catch(e){} }
+    });
+    aud.addEventListener('ended',function(){ playing=false; try{ aud.currentTime=0; }catch(e){} });
+  }
   function frame(now){
     if(t0===null) t0=now;
-    var q=(now-t0)/DUR; if(q>1) q=1;
-    el.setAttribute('d',build(q));
-    if(q<1) requestAnimationFrame(frame);
+    var ms=now-t0, q=ms/DUR; if(q>1) q=1; if(skipMorph) q=1;
+    var amp=(playing&&aud)?ampAt(aud.currentTime):0;
+    paint(q, amp);
+    var fade=0;
+    if(q>=1){ if(appearAt===null) appearAt=now; fade=Math.min(1,(now-appearAt)/700); }
+    if(ring){ ring.setAttribute('r',(36*(1+0.05*amp)).toFixed(2)); ring.setAttribute('stroke-opacity',(((playing?0.50:0.40)+0.32*amp)*fade).toFixed(3)); }
+    if(tip) tip.setAttribute('fill-opacity',((playing?0.30:0.86)*fade).toFixed(3));
+    if(tipEn) tipEn.setAttribute('fill-opacity',((playing?0.26:0.80)*fade).toFixed(3));
+    if(hit) hit.style.pointerEvents=fade>0?'all':'none';
+    requestAnimationFrame(frame);
   }
-  if(reduced){ el.setAttribute('d',build(1)); return; }
+  if(reduced){ paint(1,0); return; }
   requestAnimationFrame(frame);
 })();
 </script>
