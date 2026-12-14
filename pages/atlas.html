@@ -74,108 +74,10 @@ body{margin:0;background:var(--bg);color:var(--ink);
   .cards::-webkit-scrollbar-track{background:transparent}
 }
 </style>
-<script type="application/ld+json" id="atlas-ld">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "CollectionPage",
-      "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/atlas.html#webpage",
-      "url": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/atlas.html",
-      "name": "Music Travelogue Atlas · Miuseshare",
-      "description": "The music on this map comes from the places marked on it.",
-      "inLanguage": "en",
-      "isPartOf": {
-        "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#website"
-      },
-      "about": {
-        "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
-      },
-      "mainEntity": {
-        "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/atlas.html#albums"
-      }
-    },
-    {
-      "@type": "ItemList",
-      "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/atlas.html#albums",
-      "name": "Music Travelogue albums",
-      "numberOfItems": 5,
-      "itemListOrder": "https://schema.org/ItemListOrderAscending",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "item": {
-            "@type": "MusicAlbum",
-            "name": "Oath of the Cold Stars",
-            "alternateName": "寒星誓",
-            "url": "https://album.link/OathoftheColdStars",
-            "sameAs": [
-              "https://musicbrainz.org/release-group/58f8f9f0-331f-4c86-98b2-cfecdd2c0636"
-            ]
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "item": {
-            "@type": "MusicAlbum",
-            "name": "Forest Awakening",
-            "alternateName": "森林苏醒",
-            "url": "https://album.link/ForestAwakening",
-            "sameAs": [
-              "https://musicbrainz.org/release-group/fb581100-f273-4bf9-8970-cfccb99fdc10"
-            ]
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "item": {
-            "@type": "MusicAlbum",
-            "name": "Love From The Deep Sea",
-            "alternateName": "深海之爱",
-            "url": "https://album.link/LoveFromTheDeepSea",
-            "sameAs": [
-              "https://musicbrainz.org/release-group/0cd3df5c-c64f-43b6-bb1f-11e98d8f9b58"
-            ]
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 4,
-          "item": {
-            "@type": "MusicAlbum",
-            "name": "Celtic Journey",
-            "alternateName": "凯尔特之旅",
-            "url": "https://album.link/MusicTravelogueCelticJourney",
-            "sameAs": [
-              "https://musicbrainz.org/release-group/bb9ba559-bdcf-4811-89ab-470fba681da1"
-            ]
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 5,
-          "item": {
-            "@type": "MusicAlbum",
-            "name": "Pegasus Soaring",
-            "alternateName": "天马行空",
-            "url": "https://album.link/MusicTraveloguePegasusSoaring",
-            "sameAs": [
-              "https://musicbrainz.org/release-group/568932ea-6db9-4c45-9871-7d3a4b525042"
-            ]
-          }
-        }
-      ]
-    }
-  ]
-}
-</script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "edcbce576d504bb8bd4a30b8d9b3335d"}'></script>
 </head>
 <body>
-<audio id="hp" preload="auto" src="atlas-drum.mp3"></audio>
+<audio id="hp" preload="auto" src="../assets/audio/atlasdrum.mp3"></audio>
 <div class="wrap">
 
 
@@ -366,7 +268,6 @@ body{margin:0;background:var(--bg);color:var(--ink);
   var S=46/(2*maxr), CX=112, CY=205, RC=mean*0.60, DUR=10000, t0=null;
   var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function Rof(x){var d=x/(2*Math.PI)*N, i2=Math.floor(d)%N, f=d-Math.floor(d);return R[i2]*(1-f)+R[(i2+1)%N]*f;}
-  // 按音频实测的击打时刻驱动：[秒, 峰值]
   var HITS=[[0.003,0.18],[0.314,0.166],[0.482,0.338],[0.548,0.282],[0.635,0.205],[0.946,0.189],[1.251,0.165],[1.571,0.192],[1.889,0.348],[1.955,0.278],[2.032,0.173],[2.347,0.181],[2.508,0.189],[2.814,0.165],[3.134,0.102],[3.29,0.207],[3.595,0.173],[3.915,0.193],[4.22,0.166],[4.535,0.173],[4.852,0.188],[5.002,0.166],[5.328,0.336],[5.391,0.285],[5.472,0.185],[5.792,0.19],[6.103,0.196],[6.259,0.192],[6.723,0.168],[7.04,0.329],[7.109,0.284],[7.354,0.191],[7.66,0.174],[8.127,0.165],[8.602,0.191],[9.072,0.101],[9.228,0.102]];
   var LOOP=11.076, MAXY=0.348;
   function ampAt(t){
