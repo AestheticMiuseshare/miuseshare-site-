@@ -14,7 +14,7 @@
   /* 全站一个标记：在任意页面点过，其他页面心形也保持已点状态 */
   var LIKED_KEY = 'miuseshare:like';
 
-  var ICON_SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
+  var ICON_SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.2 10.6h13.6a1.2 1.2 0 0 1 1.2 1.2v7.8a1.2 1.2 0 0 1-1.2 1.2H5.2a1.2 1.2 0 0 1-1.2-1.2v-7.8a1.2 1.2 0 0 1 1.2-1.2z"/><path d="M12 10.6v9.9"/><path d="M12 10.4C10.2 9.4 7.8 8.6 8.4 6.8 9 5.1 11.2 6.2 12 10.4"/><path d="M12 10.4c1.8-1 4.2-1.8 3.6-3.6-.6-1.7-2.8-.6-3.6 3.6"/></svg>';
   var ICON_HEART = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.6-7-9.4A3.9 3.9 0 0 1 12 7.6 3.9 3.9 0 0 1 19 10.6C19 15.4 12 20 12 20z"/></svg>';
   var ICON_HEART_ON = '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.6-7-9.4A3.9 3.9 0 0 1 12 7.6 3.9 3.9 0 0 1 19 10.6C19 15.4 12 20 12 20z"/></svg>';
 
@@ -39,6 +39,9 @@
     + '.ms-act:active{transform:scale(.92)}'
     + '.ms-act:focus-visible{outline:2px solid #9ca3af;outline-offset:2px}'
     + '.ms-act.is-on{color:#d9484b;border-color:#f0c9ca;background:#fff8f8}'
+    + '.ms-act.ms-share{color:#f0a259}'
+    + '.ms-act.ms-share.is-hot{color:#e05f14;border-color:#f2b98a}'
+    + '.ms-act.ms-like{color:#e08d90}'
     + '.ms-act svg{width:22px;height:22px;display:block}'
     + '.ms-toast{position:fixed;left:50%;width:max-content;box-sizing:border-box;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(8px);'
     + 'background:rgba(28,28,30,.9);color:#fff;font-size:.82rem;line-height:1.4;padding:.5rem .9rem;'
@@ -100,6 +103,10 @@
   }
 
   function sharePage() {
+    if (btnShare) {
+      btnShare.classList.add('is-hot');
+      setTimeout(function () { btnShare.classList.remove('is-hot'); }, 1900);
+    }
     var url = location.href.split('#')[0];
     var data = { title: document.title, url: url };
     if (navigator.share) {
@@ -112,6 +119,7 @@
   /* ---------- 点赞计数（数字只在云端 KV 里，不在页面上显示） ---------- */
 
   var btnFav = null;
+  var btnShare = null;
   var busy = false;
 
   function hitLike() {
@@ -142,9 +150,9 @@
     var wrap = document.createElement('div');
     wrap.className = 'ms-actions';
 
-    var btnShare = document.createElement('button');
+    btnShare = document.createElement('button');
     btnShare.type = 'button';
-    btnShare.className = 'ms-act';
+    btnShare.className = 'ms-act ms-share';
     btnShare.setAttribute('aria-label', '分享本页 / Share this page');
     btnShare.setAttribute('title', '分享 / Share');
     btnShare.innerHTML = ICON_SHARE;
@@ -152,7 +160,7 @@
 
     btnFav = document.createElement('button');
     btnFav.type = 'button';
-    btnFav.className = 'ms-act';
+    btnFav.className = 'ms-act ms-like';
 
     btnFav.addEventListener('click', function () {
       if (busy) { return; }
