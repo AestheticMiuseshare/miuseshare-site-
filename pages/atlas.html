@@ -176,6 +176,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 </head>
 <body>
 <audio id="hp" preload="auto" src="../assets/audio/atlasdrum.mp3"></audio>
+<audio id="hm" preload="metadata" src="../assets/audio/Frayed%20Timing.mp3"></audio>
 <div class="wrap">
 
 
@@ -392,14 +393,37 @@ body{margin:0;background:var(--bg);color:var(--ink);
     el.setAttribute('stroke-width',(0.9+0.9*amp).toFixed(2));
     el.setAttribute('stroke-opacity',(0.55+0.42*amp).toFixed(3));
   }
-  var aud=document.getElementById('hp'), hit=document.getElementById('hb-hit'), ring=document.getElementById('hbRing'), tip=document.getElementById('hbTip'), tipEn=document.getElementById('hbTipEn');
-  var playing=false, skipMorph=false, appearAt=null;
+  var aud=document.getElementById('hp'), mus=document.getElementById('hm'), hit=document.getElementById('hb-hit'), ring=document.getElementById('hbRing'), tip=document.getElementById('hbTip'), tipEn=document.getElementById('hbTipEn');
+  var playing=false, singing=false, skipMorph=false, appearAt=null;
+  function unlockMusic(){
+    if(!mus) return;
+    try{
+      mus.currentTime=0;
+      var pm=mus.play();
+      if(pm&&pm.then) pm.then(function(){ try{ mus.pause(); mus.currentTime=0; }catch(e){} }).catch(function(){});
+    }catch(e){}
+  }
   if(hit&&aud){
     hit.addEventListener('click',function(){
       if(playing){ playing=false; aud.pause(); }
-      else { playing=true; skipMorph=true; try{ aud.currentTime=0; }catch(e){} try{ var pr=aud.play(); if(pr&&pr.catch) pr.catch(function(){}); }catch(e){} }
+      else if(singing){ singing=false; labelIdle(); try{ mus.pause(); mus.currentTime=0; }catch(e){} }
+      else {
+        playing=true; skipMorph=true; singing=false;
+        unlockMusic();
+        try{ aud.currentTime=0; }catch(e){}
+        try{ var pr=aud.play(); if(pr&&pr.catch) pr.catch(function(){}); }catch(e){}
+      }
     });
-    aud.addEventListener('ended',function(){ playing=false; try{ aud.currentTime=0; }catch(e){} });
+    function labelNow(){ if(tip) tip.textContent=''; if(tipEn){ tipEn.textContent='Unreleased BNG'; tipEn.setAttribute('y','271'); } }
+    function labelIdle(){ if(tip) tip.textContent='点播鼓秀'; if(tipEn){ tipEn.textContent='Tap for drums'; tipEn.setAttribute('y','285'); } }
+    aud.addEventListener('ended',function(){
+      playing=false; try{ aud.currentTime=0; }catch(e){}
+      if(!mus) return;
+      singing=true; labelNow();
+      try{ mus.currentTime=0; }catch(e){}
+      try{ var pm=mus.play(); if(pm&&pm.catch) pm.catch(function(){ singing=false; }); }catch(e){ singing=false; }
+    });
+    if(mus) mus.addEventListener('ended',function(){ singing=false; labelIdle(); try{ mus.currentTime=0; }catch(e){} });
   }
   function frame(now){
     if(t0===null) t0=now;
@@ -409,8 +433,8 @@ body{margin:0;background:var(--bg);color:var(--ink);
     var fade=0;
     if(q>=1){ if(appearAt===null) appearAt=now; fade=Math.min(1,(now-appearAt)/700); }
     if(ring){ ring.setAttribute('r',(36*(1+0.05*amp)).toFixed(2)); ring.setAttribute('stroke-opacity',(((playing?0.50:0.40)+0.32*amp)*fade).toFixed(3)); }
-    if(tip) tip.setAttribute('fill-opacity',((playing?0.30:0.86)*fade).toFixed(3));
-    if(tipEn) tipEn.setAttribute('fill-opacity',((playing?0.26:0.80)*fade).toFixed(3));
+    if(tip) tip.setAttribute('fill-opacity',((singing?0.55:(playing?0.30:0.86))*fade).toFixed(3));
+    if(tipEn) tipEn.setAttribute('fill-opacity',((singing?0.80:(playing?0.26:0.80))*fade).toFixed(3));
     if(hit) hit.style.pointerEvents=fade>0?'all':'none';
     requestAnimationFrame(frame);
   }
@@ -418,5 +442,6 @@ body{margin:0;background:var(--bg);color:var(--ink);
   requestAnimationFrame(frame);
 })();
 </script>
+<script src="../assets/share-collect.js" defer></script>
 </body>
 </html>
