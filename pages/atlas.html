@@ -61,6 +61,10 @@ body{margin:0;background:var(--bg);color:var(--ink);
 @media (prefers-reduced-motion: reduce){
   .at-lw,.at-rw,.at-ld,.at-rd{animation:none}
 }
+/* 分享/点赞按钮固定悬浮在本页底部 */
+.ms-actions,.ms-actions.is-inline{position:fixed!important;left:50%!important;margin:0!important;
+  transform:translateX(-50%)!important;bottom:calc(18px + env(safe-area-inset-bottom,0px))!important}
+@media (max-width:900px){body{padding-bottom:150px}}
 @media (max-width:720px){
   body{padding:20px 12px 40px}
   .head h1{font-size:1.34rem}
@@ -414,7 +418,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
         try{ var pr=aud.play(); if(pr&&pr.catch) pr.catch(function(){}); }catch(e){}
       }
     });
-    function labelNow(){ if(tip) tip.textContent=''; if(tipEn){ tipEn.textContent='Unreleased BNG'; tipEn.setAttribute('y','271'); } }
+    function labelNow(){ if(tip) tip.textContent=''; if(tipEn){ tipEn.textContent='BGM Unreleased'; tipEn.setAttribute('y','271'); } }
     function labelIdle(){ if(tip) tip.textContent='点播鼓秀'; if(tipEn){ tipEn.textContent='Tap for drums'; tipEn.setAttribute('y','285'); } }
     aud.addEventListener('ended',function(){
       playing=false; try{ aud.currentTime=0; }catch(e){}
@@ -442,6 +446,6 @@ body{margin:0;background:var(--bg);color:var(--ink);
   requestAnimationFrame(frame);
 })();
 </script>
-<script src="../assets/share-collect.js" defer></script>
+<script src="/miuseshare-site-/assets/share-collect.js" defer></script>
 </body>
 </html>
