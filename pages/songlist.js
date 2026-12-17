@@ -379,13 +379,30 @@ function jumpToHash(){
   if(!id) return;
   var el = document.getElementById(id);
   if(!el) return;
-  setTimeout(function(){ scrollToEl(el); }, 80);
+  var base = location.pathname + location.search;
+  history.replaceState(null, '', base);
+  setTimeout(function(){
+    scrollToEl(el);
+    history.replaceState(null, '', base + '#' + id);
+  }, 80);
+}
+function isAlbumTrack(el){
+  if(!el || !el.classList.contains('track-block')) return false;
+  if(el.getAttribute('data-album')) return true;
+  var p = el.previousElementSibling;
+  while(p){
+    if(p.classList.contains('group-title-album')) return true;
+    if(p.classList.contains('group-title-single') || p.classList.contains('group-title-series')) return false;
+    p = p.previousElementSibling;
+  }
+  return false;
 }
 function scrollToEl(el){
   if(!el) return;
   var rect = el.getBoundingClientRect();
-  var target = rect.top + window.scrollY;
-  window.scrollTo(0, target);
+  var offset = isAlbumTrack(el) ? 96 : 0;
+  var target = rect.top + window.scrollY - offset;
+  window.scrollTo(0, Math.max(0, target));
 }
 function scrollToTop(){
   window.scrollTo(0, 0);
