@@ -150,7 +150,7 @@ Single
 10. Stellar Trip | Artist:Miuseshare | world music, Ambient
 https://song.link/s/6GRMLZ18f0cMN57nSQTuQp
 &lt;img src=&quot;https://raw.githubusercontent.com/AestheticMiuseshare/miuseshare-site-/main/assets/images/cht/st.jpg&quot; alt=&quot;Miuseshare aesthetic music artwork, Music Travelogue series&quot;&gt;
-Honor nature&#x27;s rhythm, and life endures.
+Honor nature's rhythm, and life endures.
 顺应自然节律方能生生不息。
 #AestheticMiuseshare #AM #Miuseshare #AestheticDirection #LiteraryAesthetic #WorldMusic #PaintingAesthetic #MusicTravelogue #Humour
 #审美方向 #绘画审美 #文学审美 #音乐分享
@@ -989,5 +989,46 @@ City night, come alive.
 <!-- 新增：加载渲染脚本 -->
 <script src="songlist.js"></script>
 <script src="../assets/share-collect.js" defer></script>
+<!-- ===== 专辑色标开始 ===== -->
+<style>
+/* 曲目卡：白底，颜色只走左条 */
+.track-block[data-album]{background:#fff;border-color:#e6e4df;border-left:4px solid var(--c);box-shadow:0 1px 3px rgba(40,50,45,.05)}
+/* 专辑标题：色点 + 文字取深一档 */
+.group-title-album[data-album]{color:var(--t)}
+.group-title-album[data-album]::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:9px;vertical-align:1px;background:var(--c)}
+/* 桌面端：卡片变宽，色条与色点同步加粗，避免显细 */
+@media (pointer:fine) and (hover:hover) and (min-width:768px) and (min-height:600px) and (min-aspect-ratio:1/2){
+.track-block[data-album]{border-left-width:6px}
+.group-title-album[data-album]::before{width:13px;height:13px;margin-right:11px}
+}
+.group-title-album[data-album="Oath of the Cold Stars"],.track-block[data-album="Oath of the Cold Stars"]{--c:#485670;--t:#39445a}
+.group-title-album[data-album="Forest Awakening"],.track-block[data-album="Forest Awakening"]{--c:#446a4b;--t:#374f3c}
+.group-title-album[data-album="Love From The Deep Sea"],.track-block[data-album="Love From The Deep Sea"]{--c:#405e64;--t:#334b50}
+.group-title-album[data-album="Music Travelogue: Celtic Journey"],.track-block[data-album="Music Travelogue: Celtic Journey"]{--c:#a47846;--t:#7a5733}
+.group-title-album[data-album="Music Travelogue: Pegasus Soaring"],.track-block[data-album="Music Travelogue: Pegasus Soaring"]{--c:#634e74;--t:#4e3d5c}
+</style>
+<script>
+/* 专辑色标：把每首曲子归到它所属的专辑，交给上面的样式上色 */
+(function(){
+  var wrap=document.getElementById('wrap');
+  if(!wrap) return;
+  function mark(){
+    var cur=null, i, el, c;
+    for(i=0;i<wrap.children.length;i++){
+      el=wrap.children[i]; c=el.classList;
+      if(c.contains('group-title-album')) cur=el.getAttribute('data-album');
+      else if(c.contains('group-title-series')||c.contains('group-title-single')) cur=null;
+      if(c.contains('track-block')){
+        if(cur){ if(el.getAttribute('data-album')!==cur) el.setAttribute('data-album',cur); }
+        else if(el.hasAttribute('data-album')) el.removeAttribute('data-album');
+      }
+    }
+  }
+  mark();
+  new MutationObserver(mark).observe(wrap,{childList:true});
+})();
+</script>
+<!-- ===== 专辑色标结束 ===== -->
+
 </body>
 </html>
