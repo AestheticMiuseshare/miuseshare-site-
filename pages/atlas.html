@@ -1,3 +1,4 @@
+<!-- ATLAS v13 · 2026-12-17 · 基于线上版：内滚到底带动整页 + 两卡英文在上加粗 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -56,6 +57,10 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .nav-link svg{width:14px;height:14px;stroke:#2f6fd0;stroke-width:1.6;fill:none;
   stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
 .nav-link small{font-weight:500;color:var(--ink-3);font-size:.72rem}
+.nav-txt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15;text-align:left}
+.nav-txt small{font-size:.82rem;font-weight:700;color:var(--ink);font-style:normal}
+.nav-txt b{font-size:.64rem;font-weight:500;color:var(--ink-3)}
+@media (max-width:400px){.nav-txt small{font-size:.74rem}.nav-txt b{font-size:.58rem}.nav-link svg{width:12px;height:12px}}
 
 @media (prefers-reduced-motion: reduce){
   .at-lw,.at-rw,.at-ld,.at-rd{animation:none}
@@ -63,11 +68,11 @@ body{margin:0;background:var(--bg);color:var(--ink);
 /* 分享/点赞按钮固定悬浮在本页底部 */
 .ms-actions,.ms-actions.is-inline{position:fixed!important;left:50%!important;margin:0!important;
   transform:translateX(-50%)!important;bottom:calc(34px + env(safe-area-inset-bottom,0px))!important}
-@media (max-width:900px){body{padding-bottom:186px}}
+@media (max-width:900px){body{padding-bottom:82px !important}}
 @media (max-width:720px){
-  body{padding:20px 12px 40px}
+  body{padding:20px 12px 82px !important}
   .head h1{font-size:1.34rem}
-  .cards{grid-template-columns:1fr;max-height:40vh;overflow-y:auto;overscroll-behavior:contain;
+  .cards{grid-template-columns:1fr;max-height:40vh;overflow-y:auto;
     -webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#cfdbea transparent;
     padding:2px 6px 2px 2px;margin-right:-6px;
     -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 28px),transparent 100%);
@@ -283,10 +288,10 @@ body{margin:0;background:var(--bg);color:var(--ink);
   <div class="nav-links">
     <a class="nav-link" href="../index.html">
       <svg viewBox="0 0 24 24"><path d="M19 12H6M12 6l-6 6 6 6"/></svg>
-      返回主页 <small>Home</small>
+      <span class="nav-txt"><small>Home</small><b>返回主页</b></span>
     </a>
     <a class="nav-link" href="songlist.html">
-      歌曲目录 <small>Song Catalog</small>
+      <span class="nav-txt"><small>Song Catalog</small><b>歌曲目录</b></span>
       <svg viewBox="0 0 24 24"><path d="M5 12h13M12 6l6 6-6 6"/></svg>
     </a>
   </div>
@@ -442,6 +447,34 @@ body{margin:0;background:var(--bg);color:var(--ink);
   }
   if(reduced){ paint(1,0); return; }
   requestAnimationFrame(frame);
+})();
+</script>
+<script>
+/* 目录内滚滚到尽头后，把剩余位移交给整页：继续上拨则整页滚动，两张卡随之露出来 */
+(function(){
+  var c=document.querySelector('.cards'); if(!c) return;
+  function atEnd(){ return c.scrollTop+c.clientHeight>=c.scrollHeight-1; }
+  function atStart(){ return c.scrollTop<=0; }
+  function pageMax(){ return document.documentElement.scrollHeight-window.innerHeight; }
+  function handOver(dy){
+    if((dy>0&&atEnd())||(dy<0&&atStart())){
+      var room=pageMax(), y=window.scrollY;
+      if((dy>0&&y<room-1)||(dy<0&&y>1)) return true;
+    }
+    return false;
+  }
+  var lastY=0,on=false;
+  c.addEventListener('touchstart',function(e){ if(e.touches.length!==1) return; lastY=e.touches[0].clientY; on=true; },{passive:true});
+  c.addEventListener('touchend',function(){ on=false; },{passive:true});
+  c.addEventListener('touchcancel',function(){ on=false; },{passive:true});
+  c.addEventListener('touchmove',function(e){
+    if(!on||e.touches.length!==1) return;
+    var y=e.touches[0].clientY, dy=lastY-y; lastY=y;
+    if(handOver(dy)){ e.preventDefault(); window.scrollBy(0,dy); }
+  },{passive:false});
+  c.addEventListener('wheel',function(e){
+    if(handOver(e.deltaY)){ e.preventDefault(); window.scrollBy(0,e.deltaY); }
+  },{passive:false});
 })();
 </script>
 <script src="../assets/share-collect.js" defer></script>
