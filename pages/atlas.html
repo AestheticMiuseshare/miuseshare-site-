@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Music Travelogue Atlas · Miuseshare</title>
 <meta name="description" content="The music on this map comes from the places marked on it.">
-<link rel="icon" type="image/svg+xml" href="/miuseshare-site-/favicon.svg">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <style>
 :root{--ink:#22303f;--ink-2:#5b6b7d;--ink-3:#93a3b6;--line:#e6ebf2;
   --blue:#2f6fd0;--blue-soft:#e9eefb;--bg:#f7f9fc}
@@ -19,7 +19,6 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .head h1 em{display:block;font-style:normal;font-size:.92rem;color:var(--ink-3);
   font-weight:500;margin-top:4px;letter-spacing:.04em}
 .head p{margin:0;font-size:.82rem;color:var(--ink-2);line-height:1.7;max-width:640px}
-
 .map-box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 10px 6px}
 .map-box svg{display:block;width:100%;height:auto}
 .land{fill:#dbe4f1}
@@ -63,8 +62,8 @@ body{margin:0;background:var(--bg);color:var(--ink);
 }
 /* 分享/点赞按钮固定悬浮在本页底部 */
 .ms-actions,.ms-actions.is-inline{position:fixed!important;left:50%!important;margin:0!important;
-  transform:translateX(-50%)!important;bottom:calc(18px + env(safe-area-inset-bottom,0px))!important}
-@media (max-width:900px){body{padding-bottom:150px}}
+  transform:translateX(-50%)!important;bottom:calc(34px + env(safe-area-inset-bottom,0px))!important}
+@media (max-width:900px){body{padding-bottom:186px}}
 @media (max-width:720px){
   body{padding:20px 12px 40px}
   .head h1{font-size:1.34rem}
@@ -182,7 +181,6 @@ body{margin:0;background:var(--bg);color:var(--ink);
 <audio id="hp" preload="auto" src="../assets/audio/atlasdrum.mp3"></audio>
 <audio id="hm" preload="metadata" src="../assets/audio/Frayed%20Timing.mp3"></audio>
 <div class="wrap">
-
 
   <div class="head">
     <h1>Music Travelogue Atlas<em>音乐游记图</em></h1>
@@ -446,6 +444,6 @@ body{margin:0;background:var(--bg);color:var(--ink);
   requestAnimationFrame(frame);
 })();
 </script>
-<script src="/miuseshare-site-/assets/share-collect.js" defer></script>
+<script src="../assets/share-collect.js" defer></script>
 </body>
 </html>
