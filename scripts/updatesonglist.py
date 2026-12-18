@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# UPDATESONGLIST v2026-12-18 · PAGES 扩到 15 条（新增 catalog / songlist / as-cn / as-en）
 """
 updatesonglist.py
 数据源：pages/songscatalog.txt
@@ -32,6 +33,10 @@ PAGES_HEAD = "## 页面 / Pages"
 PAGES = [
     ("音乐游记图", "pages/atlas.html",
      "The music on this map comes from the places marked in it."),
+    ("收听与平台", "pages/catalog.html",
+     "Miuseshare艺术欣赏渠道与社交主页链接"),
+    ("歌曲目录", "pages/songlist.html",
+     "Miuseshare完整歌曲目录"),
     ("创作者简介", "pages/doc/about-cn.html",
      "Miuseshare 创作者简介：自学吉他、钢琴、萨克斯与摄影，跨文化世界音乐创作与教学。"),
     ("Creator Introduction", "pages/doc/about-en.html",
@@ -52,6 +57,10 @@ PAGES = [
      "审美传播探索：依托个人审美见解、审美架构、审美词汇映射，建立互联网环境下适配音乐作品的跨平台审美分发与传播逻辑。"),
     ("Aesthetic Dissemination Exploration", "pages/doc/asad-en.html",
      "Aesthetic Dissemination Exploration: relying on personal artistic perspective, aesthetic framework and aesthetic vocabulary mapping to build cross-platform aesthetic distribution and communication logic for musical works on the internet."),
+    ("审美体系（中文版）", "pages/as-cn.html",
+     "AestheticMiuseshare 审美体系中文版文章目录：审美架构定义、审美词汇影射、艺术审美见解、审美传播探索。"),
+    ("Aesthetic System", "pages/as-en.html",
+     "AestheticMiuseshare aesthetic system, English version: artistic perspective, the architecture definition, aesthetic mapping and aesthetic dissemination exploration."),
 ]
 
 LLMS_TITLE = "# Miuseshare"
