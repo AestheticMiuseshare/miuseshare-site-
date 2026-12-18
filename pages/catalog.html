@@ -102,6 +102,16 @@ body{padding-top:0 !important}
         max-width:100%;
     }
 }
+.qa{margin:26px auto 0;border:1px solid #e2e2e2;border-radius:12px;background:#fcfcfc;padding:0 16px}
+.qa summary{cursor:pointer;list-style:none;padding:14px 0 13px;font-size:1rem;font-weight:500;color:#333;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary em{font-style:normal;font-weight:400;font-size:.85rem;color:#888}
+.qa[open] summary{border-bottom:1px solid #ececec}
+.qa-item{padding:14px 0}
+.qa-item h3{margin:0 0 6px;font-size:.95rem;font-weight:600;color:#2f3646;display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.qa-item h3 em{font-style:normal;font-weight:400;font-size:.8rem;color:#8a909f}
+.qa-item p{margin:0;font-size:.92rem;line-height:1.75;color:#41474f}
+.qa-item p.en{margin-top:6px;font-size:.82rem;color:#7c828d}
 </style>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "edcbce576d504bb8bd4a30b8d9b3335d"}'></script><!-- End Cloudflare Web Analytics -->
 <link rel="alternate" type="application/rss+xml" title="Miuseshare 新曲订阅" href="../feed.xml">
@@ -202,6 +212,24 @@ body{padding-top:0 !important}
   </li>
 </ul>
 <div class="divider"></div>
+<details class="qa">
+  <summary>艺术作品传播案例 · 传播方式<em>Artwork distribution — a working case</em></summary>
+  <div class="qa-item">
+    <h3>页面内容<em>What is on this page</em></h3>
+    <p>音乐、文字、图片三种作品分别放进对应的平台展示，更新再由 RSS 送出；入口都列在下面。</p>
+    <p class="en">A working example of how work travels: music, writing and images each placed where they belong, updates carried out by RSS, and every entry listed on this page.</p>
+  </div>
+  <div class="qa-item">
+    <h3>为什么要分成这么多平台？<em>Why spread across so many platforms?</em></h3>
+    <p>三种形态各有合适的地方：音乐进六个音乐平台（Spotify、YouTube、Amazon Music、SoundCloud、华为音乐、Apple Music），文字进 Substack 与 Tumblr，图像进 Pinterest。同一个人不必只在一个地方出现。</p>
+    <p class="en">Each form has a place that suits it: music on six listening platforms (Spotify, YouTube, Amazon Music, SoundCloud, Huawei Music, Apple Music), writing on Substack and Tumblr, images on Pinterest. One maker need not appear in only one place.</p>
+  </div>
+  <div class="qa-item">
+    <h3>别的创作者能照着做什么？<em>What can another maker copy from this?</em></h3>
+    <p>按形态分别投放，各处用同一套名字与同一批链接，读者从一个入口就能找到全部；更新用 RSS 源订阅，读者不必逐个平台去追。</p>
+    <p class="en">Place each form where it fits, keep one name and one set of links across all of them so a reader can reach everything from a single entry, and let RSS carry the updates instead of asking readers to check every platform.</p>
+  </div>
+</details>
 <div class="back-home-card" onclick="location.href='../index.html'">
   <div>
     <div style="font-size:1.1rem;font-weight:500;">返回首页</div>
@@ -228,6 +256,39 @@ body{padding-top:0 !important}
     "https://substack.com/@miuseshare",
     "https://pin.it/5AInrhm2f",
     "https://www.tumblr.com/miuseshare"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/catalog.html#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "页面内容",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "音乐、文字、图片三种作品分别放进对应的平台展示，更新再由 RSS 送出；入口都列在下面。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "为什么要分成这么多平台？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "三种形态各有合适的地方：音乐进六个音乐平台（Spotify、YouTube、Amazon Music、SoundCloud、华为音乐、Apple Music），文字进 Substack 与 Tumblr，图像进 Pinterest。同一个人不必只在一个地方出现。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "别的创作者能照着做什么？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "按形态分别投放，各处用同一套名字与同一批链接，读者从一个入口就能找到全部；更新用 RSS 源订阅，读者不必逐个平台去追。"
+      }
+    }
   ]
 }
 </script>
