@@ -1,3 +1,4 @@
+<!-- SONGLIST v5 · 2026-12-18 · 英文在上版；页首 Song Catalog / 返回卡 Back / 页尾两问（目录一眼看全，点哪首跳哪首）；底部白条已去掉，分享点赞改回悬浮圆钮 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -34,34 +35,41 @@ and (min-aspect-ratio: 1/2)
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "edcbce576d504bb8bd4a30b8d9b3335d"}'></script><!-- End Cloudflare Web Analytics -->
 <link rel="icon" type="image/svg+xml" href="/miuseshare-site-/favicon.svg">
 <style>
-/* 仅本页：把底部浮动的分享/点赞圆钮改成贴底实底栏，滚动时不再压住曲目标签行 */
-@media (max-width: 900px) {
-  body .ms-actions:not(.is-inline) {
-    left: 0; right: 0; width: 100%; transform: none;
-    bottom: 0; justify-content: center; gap: 24px;
-    padding: 9px 0 calc(9px + env(safe-area-inset-bottom, 0px));
-    background: rgba(255,255,255,.96);
-    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-    border-top: 1px solid #e8e8e8;
-    box-sizing: border-box;
-  }
-}
+/* 分享/点赞按钮固定悬浮在本页底部，不再占整条白色底栏 */
+.ms-actions,.ms-actions.is-inline{position:fixed!important;left:50%!important;margin:0!important;
+  transform:translateX(-50%)!important;bottom:calc(34px + env(safe-area-inset-bottom,0px))!important;
+  width:auto!important;background:none!important;border:0!important;padding:0!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+@media (max-width:900px){body{padding-bottom:104px !important}}
 </style>
 </head>
 <body>
-<h1 class="site-title">歌曲目录</h1>
-<p class="site-subtitle">Song Catalog</p>
+<h1 class="site-title">Song Catalog</h1>
+<p class="site-subtitle">歌曲目录</p>
 <div class="divider"></div>
 <div id="wrap"></div>
 <p class="load-note" id="note"></p>
 <!-- 替换为内嵌卡片，不再使用card-list / class card -->
 <div style="max-width:700px;margin:0 auto 1.5rem auto;padding:0.7rem 1.2rem;border-radius:12px;border:1px solid #e2e2e2;background:#fcfcfc;display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:0.2s ease;" onclick="location.href='catalog.html'">
   <div>
-    <div style="font-size:1.1rem;font-weight:500;">返回收听页面</div>
-    <div style="font-size:0.9rem;color:#555;">Back</div>
+    <div style="font-size:1.1rem;font-weight:500;">Back</div>
+    <div style="font-size:0.9rem;color:#555;">返回收听页面</div>
   </div>
   <span style="font-size:1.2rem;">→</span>
 </div>
+<details class="qa">
+  <summary>作品展示与聚合<em>Works on one page</em></summary>
+  <div class="qa-item">
+    <h3>页面内容<em>Contents</em></h3>
+    <p class="en">Every piece is gathered on one page: each with an image that gives the music a visual form, a single line that states what the song is about, and a listen link that opens it. The page doubles as a catalog that can be scanned straight through, and as one way of presenting the work.</p>
+    <p>这一页把全部作品聚在一处：每首配一张图，为音乐提供一个视觉形态；配一句中心句，点出这首歌要说的意思；每条带收听链接，点开即可听。整页同时是一份可快速翻查的目录，也是作品展示的一种做法。</p>
+  </div>
+  <div class="qa-item">
+    <h3>快速定位<em>Finding one piece</em></h3>
+    <p class="en">The track index puts every piece in one list, so the whole body of work can be seen at a glance, and tapping an entry jumps straight to that song. That index is what makes a song quick to find, instead of paging through the site.</p>
+    <p>页面里的曲目目录把全部作品排在一起，一眼能看全；点目录里的哪一首，就跳到那一首。能快速定位，靠的就是这份目录，不必逐页翻。</p>
+  </div>
+</details>
 <!-- ===== 爬虫文本 · 改歌只改这一块 ===== -->
 <noscript><pre id="crawl-text">Single
 1. Shackles | Artist:Miuseshare | world music, rap
@@ -425,6 +433,31 @@ City night, come alive.
 夜幕降临城市躁动起来！
 #FusionMusic #NarrativeFolk #AtmosphericWorld #ArtMusic #融合音乐 #叙事民谣 #氛围世界乐 #艺术音乐</pre></noscript>
 <!-- ===== 爬虫文本结束 ===== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "页面内容",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "这一页把全部作品聚在一处：每首配一张图，为音乐提供一个视觉形态；配一句中心句，点出这首歌要说的意思；每条带收听链接，点开即可听。整页同时是一份可快速翻查的目录，也是作品展示的一种做法。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "快速定位",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "页面里的曲目目录把全部作品排在一起，一眼能看全；点目录里的哪一首，就跳到那一首。能快速定位，靠的就是这份目录，不必逐页翻。"
+      }
+    }
+  ]
+}
+</script>
 <!-- ===== 结构化数据 · 自动生成 ===== -->
 <script type="application/ld+json" id="track-ld">{
   "@context": "https://schema.org",
@@ -1006,6 +1039,16 @@ City night, come alive.
 .group-title-album[data-album="Love From The Deep Sea"],.track-block[data-album="Love From The Deep Sea"]{--c:#405e64;--t:#334b50}
 .group-title-album[data-album="Music Travelogue: Celtic Journey"],.track-block[data-album="Music Travelogue: Celtic Journey"]{--c:#a47846;--t:#7a5733}
 .group-title-album[data-album="Music Travelogue: Pegasus Soaring"],.track-block[data-album="Music Travelogue: Pegasus Soaring"]{--c:#634e74;--t:#4e3d5c}
+.qa{max-width:700px;margin:26px auto 104px;border:1px solid #e2e2e2;border-radius:12px;background:#fcfcfc;padding:0 16px}
+.qa summary{cursor:pointer;list-style:none;padding:14px 0;font-size:.86rem;font-weight:500;color:#8a909f;display:flex;flex-direction:column-reverse;align-items:flex-start;gap:2px}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary em{font-style:normal;font-weight:700;font-size:1rem;color:#2f3646}
+.qa[open] summary{border-bottom:1px solid #ececec}
+.qa-item{padding:14px 0}
+.qa-item h3{margin:0 0 8px;font-size:.85rem;font-weight:500;color:#8a909f;display:flex;flex-direction:column-reverse;align-items:flex-start;gap:2px}
+.qa-item h3 em{font-style:normal;font-weight:700;font-size:.98rem;color:#2f3646}
+.qa-item p{margin:0;font-size:.92rem;line-height:1.75;color:#41474f}
+.qa-item p.en{margin:0 0 8px;font-size:.86rem;line-height:1.7;color:#767d8a}
 </style>
 <script>
 /* 专辑色标：把每首曲子归到它所属的专辑，交给上面的样式上色 */
