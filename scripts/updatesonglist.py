@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# UPDATESONGLIST v2026-12-18 · PAGES 扩到 15 条（新增 catalog / songlist / as-cn / as-en）
+# UPDATESONGLIST · 2026-12-18 22:04 · PAGES 15 条；SAME_AS 统一 12 条（补 substack），由脚本自动回写 index.html 与 catalog.html
 """
 updatesonglist.py
 数据源：pages/songscatalog.txt
@@ -24,6 +24,8 @@ HTML = ROOT / "pages" / "songlist.html"
 LLMS = ROOT / "llms.txt"
 FEED_FILE = ROOT / "feed.xml"
 ATLAS = ROOT / "pages" / "atlas.html"
+INDEX = ROOT / "index.html"
+CATALOG = ROOT / "pages" / "catalog.html"
 
 START = "<!-- ===== 爬虫文本 · 改歌只改这一块 ===== -->"
 END = "<!-- ===== 爬虫文本结束 ===== -->"
@@ -77,12 +79,13 @@ SAME_AS = [
     "https://music.apple.com/cn/artist/miuseshare/1896474705",
     "https://music.amazon.com/artists/B0GX6T9FCY/miuseshare",
     "https://youtube.com/channel/UC7-dcWv8guFznVXXn-ao3xw",
+    "https://www.discogs.com/artist/18539858-Miuseshare",
     "https://on.soundcloud.com/i8S7mP7Zw6oxQs3vo6",
+    "https://substack.com/@miuseshare",
+    "https://pin.it/5AInrhm2f",
     "https://www.tumblr.com/miuseshare",
     "https://www.facebook.com/share/1K5rAQRpeL/",
-    "https://pin.it/5AInrhm2f",
     "https://url.cloud.huawei.com/CFQSfIHxLi",
-    "https://www.discogs.com/artist/18539858-Miuseshare",
 ]
 
 MB_GROUPS = {
@@ -687,6 +690,32 @@ def verify(tracks: list[dict]) -> None:
         print("自检全部通过")
 
 
+def sync_static_same_as() -> None:
+    """把 SAME_AS 回写进 index.html 与 catalog.html，保证三处永远一致。"""
+    pat = re.compile(r'("sameAs"\s*:\s*\[)([^\]]*)(\])', re.S)
+    for path in (INDEX, CATALOG):
+        if not path.exists():
+            print(f"{path.name} 不存在，跳过 sameAs 同步")
+            continue
+        src = path.read_text(encoding="utf-8")
+        m = pat.search(src)
+        if not m:
+            print(f"{path.name} 找不到 sameAs，跳过")
+            continue
+        line_start = src.rfind("\n", 0, m.start()) + 1
+        base_indent = len(src[line_start:m.start()]) - len(src[line_start:m.start()].lstrip())
+        ind = " " * (base_indent + 2)
+        body = ",\n".join(ind + '"' + u + '"' for u in SAME_AS)
+        new_block = m.group(1) + "\n" + body + "\n" + " " * base_indent + m.group(3)
+        out = src[:m.start()] + new_block + src[m.end():]
+        if out != src:
+            write_atomic(path, out)
+            print(f"{path.name} sameAs 已同步为 {len(SAME_AS)} 条")
+        else:
+            print(f"{path.name} sameAs 已一致")
+
+
+
 def main():
     body = read_body()
     tracks = parse_tracks(body)
@@ -695,6 +724,7 @@ def main():
     sync_jsonld(tracks)
     sync_llms(tracks)
     sync_atlas()
+    sync_static_same_as()
     generate_rss(tracks)
     verify(tracks)
     print("全部同步完成")
