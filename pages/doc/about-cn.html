@@ -1,4 +1,4 @@
-<!-- VERSION 2026-12-12-H17 · 中文页 · WebCodecs 直出 H.264 + MP4 · 定格 3.5 秒 -->
+<!-- VERSION 2026-12-19-H2216 · favicon 改相对路径 ../../favicon.svg；底部卡片满宽；大屏门槛 min-height 520 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -62,7 +62,7 @@ body p {
 }
 /* 自适应手机卡片 */
 .card{
-    width: calc(100% - 48px);
+    width:100%;
     max-width:640px;
     margin: 0 auto;
     padding:7px 18px;
@@ -245,7 +245,7 @@ body p {
     min-height:1.8em;
 }
 .dev-tool-note{font-size:.76rem;line-height:1.6;color:#8f8f8f;margin:.6rem 0 0 !important;}
-@media (pointer: fine) and (hover: hover) and (min-width:768px) and (min-height:600px) and (min-aspect-ratio: 1/2){
+@media (pointer: fine) and (hover: hover) and (min-width:768px) and (min-height:520px) and (min-aspect-ratio: 1/2){
     body{
         display:flex;
         align-items:center;
@@ -305,7 +305,7 @@ body p {
   ]
 }
 </script>
-<link rel="icon" type="image/svg+xml" href="/miuseshare-site-/favicon.svg">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
