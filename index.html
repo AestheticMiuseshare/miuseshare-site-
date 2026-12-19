@@ -1,4 +1,4 @@
-<!-- 电脑星空版 · 2026-12-19 10:16 · 分享卡片标题与简介均英文在前（Artist Homepage 艺术家主页 / Music, image and text as one art practice. 音乐、图片、文字三位一体的艺术创作。） -->
+<!-- 电脑星空版 · 2026-12-19 20:52 · 页面底部新增邮件订阅卡（Kit 表单 10356338，已接通） -->
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -802,6 +802,37 @@ body{
   preload();
 })();
 </script>
+<style>
+#subcard{margin:0 0 22px;border:1px solid #E9DDCB;border-radius:11px;background:#F6F0E9;padding:16px 16px 14px}
+#subcard .t{font-size:1.02rem;font-weight:700;color:#111;letter-spacing:-.01em;line-height:1.25}
+#subcard .tz{font-size:.86rem;color:#7a7a7a;margin-top:3px}
+#subcard .d{font-size:.82rem;line-height:1.62;margin:9px 0 12px}
+#subcard .d p{color:#555}
+#subcard .d .zh{color:#7a7a7a}
+#subcard form{display:flex;gap:8px}
+#subcard input{flex:1 1 auto;width:0;min-width:0;height:42px;padding:0 12px;font-size:.9rem;color:#111;
+ border:1px solid #E4DACA;border-radius:8px;background:#fff;outline:none;-webkit-appearance:none}
+#subcard input:focus{border-color:#2563eb}
+#subcard input::placeholder{color:#b9b9b9}
+#subcard button{flex:0 0 auto;height:42px;padding:0 14px;font-size:.86rem;font-weight:600;color:#fff;
+ background:#2563eb;border:0;border-radius:8px;cursor:pointer;white-space:nowrap}
+#subcard .n{font-size:.7rem;color:#aaa;margin-top:9px;line-height:1.5}
+</style>
+<section id="subcard">
+  <div class="t">Unreleased songs &amp; music travelogues</div>
+  <div class="tz">未发行新曲与音乐游记</div>
+  <div class="d">
+    <p>New songs and travelogues come to your inbox with a listening link.</p>
+    <p class="zh">新曲和游记更新时，试听链接直接发到你邮箱。</p>
+    <p style="margin-top:6px">Your feedback can decide whether the song gets released.</p>
+    <p class="zh">你们的反馈，会影响甚至决定这首新曲是否发行。</p>
+  </div>
+  <form action="https://app.kit.com/forms/10356338/subscriptions" method="post" target="_blank">
+    <input type="email" name="email_address" placeholder="you@example.com" aria-label="Email" required>
+    <button type="submit">Subscribe 订阅</button>
+  </form>
+  <div class="n">No ads, never shared. 不发广告，不转给任何人。</div>
+</section>
 <script src="assets/share-collect.js" defer></script>
 </body>
 </html>
