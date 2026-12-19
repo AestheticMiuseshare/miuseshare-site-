@@ -1,4 +1,4 @@
-<!-- CATALOG · 2026-12-18 22:09 · MusicGroup 的 sameAs 补齐到 12 条（新增 Facebook、Discogs），与主页一致 -->
+<!-- 版本 2026-12-19 20:52 · CATALOG · 订阅区新增邮件订阅卡；案例段新增「邮件订阅补了什么」 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -113,6 +113,21 @@ body{padding-top:0 !important}
 .qa-item h3 em{font-style:normal;font-weight:400;font-size:.8rem;color:#8a909f}
 .qa-item p{margin:0;font-size:.92rem;line-height:1.75;color:#41474f}
 .qa-item p.en{margin-top:6px;font-size:.82rem;color:#7c828d}
+/* 邮件订阅卡：与首页、曲目页同款 */
+#subcard{margin:0.75rem 0 0;border:1px solid #E9DDCB;border-radius:11px;background:#F6F0E9;padding:16px 16px 14px}
+#subcard .t{font-size:1.02rem;font-weight:700;color:#111;letter-spacing:-.01em;line-height:1.25}
+#subcard .tz{font-size:.86rem;color:#7a7a7a;margin-top:3px}
+#subcard .d{font-size:.82rem;line-height:1.62;margin:9px 0 12px}
+#subcard .d p{color:#555}
+#subcard .d .zh{color:#7a7a7a}
+#subcard form{display:flex;gap:8px}
+#subcard input{flex:1 1 auto;width:0;min-width:0;height:42px;padding:0 12px;font-size:.9rem;color:#111;
+ border:1px solid #E4DACA;border-radius:8px;background:#fff;outline:none;-webkit-appearance:none}
+#subcard input:focus{border-color:#2563eb}
+#subcard input::placeholder{color:#b9b9b9}
+#subcard button{flex:0 0 auto;height:42px;padding:0 14px;font-size:.86rem;font-weight:600;color:#fff;
+ background:#2563eb;border:0;border-radius:8px;cursor:pointer;white-space:nowrap}
+#subcard .n{font-size:.7rem;color:#aaa;margin-top:9px;line-height:1.5}
 </style>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "edcbce576d504bb8bd4a30b8d9b3335d"}'></script><!-- End Cloudflare Web Analytics -->
 <link rel="alternate" type="application/rss+xml" title="Miuseshare 新曲订阅" href="../feed.xml">
@@ -212,13 +227,28 @@ body{padding-top:0 !important}
     </button>
   </li>
 </ul>
+<section id="subcard">
+  <div class="t">Unreleased songs &amp; music travelogues</div>
+  <div class="tz">未发行新曲与音乐游记</div>
+  <div class="d">
+    <p>Don't use a feed reader? Leave your email and new songs and travelogues come straight to your inbox.</p>
+    <p class="zh">不习惯用阅读器？留个邮箱，新曲和游记更新直接发到你信箱。</p>
+    <p style="margin-top:6px">Your feedback can decide whether the song gets released.</p>
+    <p class="zh">你们的反馈，会影响甚至决定这首新曲是否发行。</p>
+  </div>
+  <form action="https://app.kit.com/forms/10356338/subscriptions" method="post" target="_blank">
+    <input type="email" name="email_address" placeholder="you@example.com" aria-label="Email" required>
+    <button type="submit">Subscribe 订阅</button>
+  </form>
+  <div class="n">No ads, never shared. 不发广告，不转给任何人。</div>
+</section>
 <div class="divider"></div>
 <details class="qa">
   <summary>艺术作品传播案例 · 传播方式<em>Artwork distribution — a working case</em></summary>
   <div class="qa-item">
     <h3>页面内容<em>Contents</em></h3>
-    <p>音乐、文字、图片三种作品分别放进对应的平台展示，更新再由 RSS 送出；入口都列在下面。</p>
-    <p class="en">Music, writing and images each go to the platform that suits them, updates go out by RSS, and every entry is listed below.</p>
+    <p>音乐、文字、图片三种作品分别放进对应的平台展示，更新再由 RSS 与邮件两条通道送出；入口都列在下面。</p>
+    <p class="en">Music, writing and images each go to the platform that suits them, updates go out by RSS or by email, and every entry is listed below.</p>
   </div>
   <div class="qa-item">
     <h3>为什么要分成这么多平台？<em>Why spread across so many platforms?</em></h3>
@@ -227,8 +257,13 @@ body{padding-top:0 !important}
   </div>
   <div class="qa-item">
     <h3>别的创作者能照着做什么？<em>What can another maker copy from this?</em></h3>
-    <p>按形态分别投放，各处用同一套名字与同一批链接，读者从一个入口就能找到全部；更新用 RSS 源订阅，读者不必逐个平台去追。</p>
-    <p class="en">Place each form where it fits, keep one name and one set of links across all of them so a reader can reach everything from a single entry, and let RSS carry the updates instead of asking readers to check every platform.</p>
+    <p>按形态分别投放，各处用同一套名字与同一批链接，读者从一个入口就能找到全部；更新走 RSS 与邮件两条通道，读者不必逐个平台去追。</p>
+    <p class="en">Place each form where it fits, keep one name and one set of links across all of them so a reader can reach everything from a single entry, and let RSS and email carry the updates instead of asking readers to check every platform.</p>
+  </div>
+  <div class="qa-item">
+    <h3>邮件订阅补了什么？<em>What does the email list add?</em></h3>
+    <p>RSS 要读者自己先装一个阅读器，多数普通访客不会为此多装一个应用；留个邮箱几乎没有门槛。订阅者还会先收到未发行新曲的试听链接，他们的反馈决定这首曲子是否发行。</p>
+    <p class="en">RSS asks a reader to install a feed app first, which most casual visitors never do; leaving an email costs them nothing. Subscribers also receive unreleased songs first, and their feedback decides whether the song ships.</p>
   </div>
 </details>
 <div class="back-home-card" onclick="location.href='../index.html'">
@@ -273,7 +308,7 @@ body{padding-top:0 !important}
       "name": "页面内容",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "音乐、文字、图片三种作品分别放进对应的平台展示，更新再由 RSS 送出；入口都列在下面。"
+        "text": "音乐、文字、图片三种作品分别放进对应的平台展示，更新再由 RSS 与邮件两条通道送出；入口都列在下面。"
       }
     },
     {
@@ -289,7 +324,7 @@ body{padding-top:0 !important}
       "name": "别的创作者能照着做什么？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "按形态分别投放，各处用同一套名字与同一批链接，读者从一个入口就能找到全部；更新用 RSS 源订阅，读者不必逐个平台去追。"
+        "text": "按形态分别投放，各处用同一套名字与同一批链接，读者从一个入口就能找到全部；更新走 RSS 与邮件两条通道，读者不必逐个平台去追。"
       }
     }
   ]
