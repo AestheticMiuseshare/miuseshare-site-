@@ -1,4 +1,4 @@
-<!-- 电脑星空版 · 2026-12-19 21:35 · 订阅卡底色改冷灰 #F4F6F9；Kit 表单 10356338 -->
+<!-- 电脑星空版 · 2026-12-19 22:05 · 大屏门槛 min-height 降为 520（原 600），其余四条件不变；订阅卡冷灰 #F4F6F9 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -125,7 +125,7 @@ body{
     color:#3366dd;
 }
 /* 全部5个条件同时满足，才开启整套大屏效果 */
-@media (pointer: fine) and (hover: hover) and (min-width:768px) and (min-height:600px) and (min-aspect-ratio: 1/2){
+@media (pointer: fine) and (hover: hover) and (min-width:768px) and (min-height:520px) and (min-aspect-ratio: 1/2){
     body{
         display:flex;
         align-items:center;
@@ -246,7 +246,7 @@ body{
     background:#f4f7fb;
     border-radius:6px;
 }
-@media (pointer: fine) and (hover: hover) and (min-width:768px) and (min-height:600px) and (min-aspect-ratio: 1/2){
+@media (pointer: fine) and (hover: hover) and (min-width:768px) and (min-height:520px) and (min-aspect-ratio: 1/2){
     .voice-btn{font-size:12px;padding:0 14px}
     .spectrum-card{padding:10px 20px 14px}
     #spectrumCanvas{height:110px}
