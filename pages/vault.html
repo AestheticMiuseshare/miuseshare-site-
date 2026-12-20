@@ -1,4 +1,4 @@
-<!-- 版本 2026-12-20 16:50 · VAULT · 订阅者专属领听页 · 不进 sitemap / 不挂导航 / noindex -->
+<!-- 版本 2026-12-20 · 播放器歌词版 · VAULT 订阅者试听页 · 不进 sitemap / 不挂导航 / noindex -->
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -21,7 +21,6 @@ body{
 /* 返回卡 */
 .back-card{
   display:flex;justify-content:space-between;align-items:center;
-  margin-top:auto;
   padding:13px 16px;border:1px solid #E1E6EE;border-radius:12px;background:#fff;
   text-decoration:none;color:#2b3441;
 }
@@ -67,13 +66,51 @@ input[type=password]:focus{outline:none;border-color:#2563eb}
 .it .tt{font-size:1rem;font-weight:700;line-height:1.35}
 .it .meta{font-size:.76rem;color:#a3adbb;margin-top:4px;letter-spacing:.02em}
 .it .note{font-size:.82rem;color:#7d8899;line-height:1.6;margin-top:8px}
-.it .pl{
-  margin-top:12px;width:100%;border:1px solid #D7DFEC;background:#F4F6F9;color:#2563eb;
-  border-radius:10px;padding:10px;font-size:.88rem;font-family:inherit;cursor:pointer;
-}
-.it .pl:active{background:#E9EEF6}
-.it audio{width:100%;margin-top:11px;display:none}
-.it audio.show{display:block}
+.it{padding:13px 15px;transition:border-color .2s,background .2s,box-shadow .2s}
+.it.act{border-color:#2563eb;background:#FAFCFF;box-shadow:0 2px 10px rgba(37,99,235,.07)}
+.row{display:flex;align-items:center;gap:12px}
+.mid{min-width:0;flex:1 1 auto}
+.mid .tt{font-size:.98rem;font-weight:700;line-height:1.3}
+.mid .meta{font-size:.74rem;color:#a3adbb;margin-top:3px;letter-spacing:.02em}
+.pb{flex:0 0 38px;width:38px;height:38px;border-radius:50%;border:1px solid #DCE7F7;background:#EFF5FF;color:#2563eb;
+  cursor:pointer;position:relative;display:flex;align-items:center;justify-content:center;padding:0;
+  transition:background .18s,color .18s,transform .12s}
+.pb:active{transform:scale(.94)}
+.pb.on{background:#2563eb;border-color:#2563eb;color:#fff}
+.pb .tri{width:0;height:0;border-left:10px solid currentColor;border-top:6.5px solid transparent;
+  border-bottom:6.5px solid transparent;margin-left:3px;display:block}
+.pb .pau{display:none;gap:3.5px}
+.pb .pau i{display:block;width:3.5px;height:13px;background:currentColor;border-radius:1px}
+.pb.on .tri{display:none}
+.pb.on .pau{display:flex}
+.pb.load .tri,.pb.load .pau{visibility:hidden}
+.pb.load::after{content:'';position:absolute;inset:-1px;border-radius:50%;
+  border:2px solid rgba(37,99,235,.22);border-top-color:#2563eb;animation:sp .72s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.bar{display:none;margin-top:12px}
+.it.act .bar{display:block}
+.tk{position:relative;height:3px;background:#E7EDF6;border-radius:99px}
+.fl{height:3px;background:#2563eb;border-radius:99px;width:0}
+.rg{position:absolute;left:-2px;top:-9px;width:calc(100% + 4px);height:21px;margin:0;
+  background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer}
+.rg::-webkit-slider-runnable-track{height:3px;background:transparent;border:none}
+.rg::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;border-radius:50%;
+  background:#2563eb;border:none;box-shadow:0 1px 3px rgba(31,39,51,.22)}
+.rg::-moz-range-track{height:3px;background:transparent}
+.rg::-moz-range-thumb{width:11px;height:11px;border:none;border-radius:50%;background:#2563eb}
+.tm{display:flex;justify-content:space-between;margin-top:6px;font-size:.71rem;color:#a3adbb;
+  font-variant-numeric:tabular-nums;letter-spacing:.03em}
+.it .er{display:none;margin-top:9px;font-size:.76rem;color:#c0392b}
+.it .er.on{display:block}
+.lb{flex:0 0 auto;border:1px solid #DCE7F7;background:#F4F8FF;color:#2563eb;border-radius:99px;
+  font-family:inherit;font-size:.7rem;line-height:1;padding:7px 10px;cursor:pointer;white-space:nowrap;
+  transition:background .18s,color .18s,border-color .18s,transform .12s}
+.lb:active{transform:scale(.96)}
+.lb.open{background:#2563eb;border-color:#2563eb;color:#fff}
+.ly{max-height:0;overflow:hidden;transition:max-height .3s ease,margin-top .3s ease}
+.it.openly .ly{max-height:460px;margin-top:11px}
+.lyi{background:#F7F9FC;border:1px solid #E9EEF4;border-radius:10px;padding:12px 13px;
+  font-size:.79rem;line-height:1.95;color:#5c6a7a;white-space:pre-wrap;word-break:break-word}
 .tip .cn{font-size:.76rem;color:#b3bcc8;margin-top:4px}
 .tip{
   font-size:.78rem;color:#7d8899;line-height:1.7;margin-top:16px;
@@ -81,6 +118,64 @@ input[type=password]:focus{outline:none;border-color:#2563eb}
 }
 .badge{display:inline-block;font-size:.72rem;background:#EEF2F8;color:#6f7a8a;padding:2px 8px;border-radius:99px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* 欢迎：蝴蝶 + 欢迎词 */
+.hello{margin-top:20px;display:flex;align-items:center;gap:14px;padding:15px 17px;
+  border-radius:16px;border:1px solid #E1E6EE;background:#fff;box-shadow:0 1px 2px rgba(31,39,51,.04)}
+.hello svg{flex:0 0 46px;width:46px;height:46px;display:block}
+.hello .hb{min-width:0}
+.hello .hb .en{font-size:.82rem;color:#5c6a7a;line-height:1.55}
+.hello .hb .cn{font-size:.78rem;color:#a3adbb;line-height:1.55;margin-top:3px}
+.bf-float{animation:bf-float 1.6s ease-in-out infinite alternate}
+.bf-lw{transform-origin:24px 19px;animation:bf-lw .55s ease-in-out infinite alternate}
+.bf-rw{transform-origin:24px 19px;animation:bf-rw .55s ease-in-out infinite alternate}
+.bf-ld{transform-origin:24px 26px;animation:bf-ld .62s ease-in-out infinite alternate}
+.bf-rd{transform-origin:24px 26px;animation:bf-rd .62s ease-in-out infinite alternate}
+@keyframes bf-lw{from{transform:rotate(0)}to{transform:rotate(-15deg)}}
+@keyframes bf-rw{from{transform:rotate(0)}to{transform:rotate(15deg)}}
+@keyframes bf-ld{from{transform:rotate(0)}to{transform:rotate(-11deg)}}
+@keyframes bf-rd{from{transform:rotate(0)}to{transform:rotate(11deg)}}
+@keyframes bf-float{from{transform:translateY(-1.8px)}to{transform:translateY(1.8px)}}
+.spacer{flex:1 1 auto;min-height:18px}
+
+/* 鼠标设备：悬停反馈 */
+@media (hover:hover){
+  .back-card:hover{border-color:#CBD6E6}
+  .btn:hover{background:#1d4ed8}
+  .pb:hover{background:#E4EFFF}
+  .pb.on:hover{background:#1d4ed8}
+  .lb:hover{background:#E4EFFF}
+  .lb.open:hover{background:#1d4ed8}
+}
+
+/* 电脑端：宽屏网格（与卡片同缘同宽） */
+@media (min-width:880px){
+  body{padding-top:40px;padding-bottom:56px}
+  .wrap{max-width:900px;display:grid;grid-template-columns:1fr 1fr;column-gap:24px;row-gap:14px;align-items:start}
+  .hd{grid-column:1/-1;text-align:left;margin-bottom:2px}
+  .hrow{justify-content:flex-start;gap:14px}
+  .hd h1.t-en{font-size:2.5rem}
+  .hd .t-cn{font-size:1.35rem;margin-top:11px}
+  .hd p.en{font-size:.95rem;max-width:640px}
+  .hd p.cn{font-size:.88rem;max-width:640px}
+  .lock{grid-column:1/2;max-width:none;margin:0;padding:22px 24px}
+  .lock .t{font-size:1.05rem}
+  .lock input[type=password]{padding:14px 15px}
+  .lock .btn{padding:14px}
+  .lock .msg{min-height:14px;margin-top:8px}
+  .hello{grid-column:2/3;margin:0;padding:16px 20px;align-self:stretch}
+  .hello svg{flex:0 0 54px;width:54px;height:54px}
+  .hello .hb .en{font-size:.88rem}
+  .hello .hb .cn{font-size:.83rem}
+  #vaultBody{grid-column:1/-1;margin-top:10px}
+  .list{display:grid;grid-template-columns:1fr 1fr;column-gap:24px;row-gap:14px;align-items:stretch}
+  .it{margin-bottom:0;padding:16px 18px}
+  .mid .tt{font-size:1rem}
+  body.unlocked .hello{display:none}
+  .spacer{grid-column:1/-1;min-height:0}
+  .back-card{grid-column:1/-1;padding:15px 18px}
+  .back-card .n{font-size:.95rem}
+}
 </style>
 </head>
 <body>
@@ -106,16 +201,31 @@ input[type=password]:focus{outline:none;border-color:#2563eb}
     <div class="msg" id="msg"></div>
   </div>
 
+  <!-- 欢迎：蝴蝶靠左，欢迎词在卡内 -->
+  <div class="hello">
+    <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="停在门口挥翅的蝴蝶">
+      <g class="bf-float">
+        <path class="bf-lw" d="M24 17 C16 8 8 4 4 12 C2 20 8 27 14 26 C19 25 22 22 24 19 Z" fill="#2299ff" stroke="#084488" stroke-width="0.8"/>
+        <path class="bf-rw" d="M24 17 C32 8 40 4 44 12 C46 20 40 27 34 26 C29 25 26 22 24 19 Z" fill="#2299ff" stroke="#084488" stroke-width="0.8"/>
+        <path class="bf-ld" d="M24 26 C17 34 11 37 9 33 C8 29 15 25 20 24 C22 24 23 25 24 26 Z" fill="#1177dd" stroke="#084488" stroke-width="0.8"/>
+        <path class="bf-rd" d="M24 26 C31 34 37 37 39 33 C40 29 33 25 28 24 C26 24 25 25 24 26 Z" fill="#1177dd" stroke="#084488" stroke-width="0.8"/>
+        <path d="M24 13 L24 34" stroke="#083366" stroke-width="1.2" stroke-linecap="round"/>
+        <path d="M24 13 C20 8 17 7 15 9" stroke="#083366" stroke-width="0.7" fill="none" stroke-linecap="round"/>
+        <path d="M24 13 C28 8 31 7 33 9" stroke="#083366" stroke-width="0.7" fill="none" stroke-linecap="round"/>
+      </g>
+    </svg>
+    <div class="hb">
+      <div class="en">Welcome to your listening room — I hope the music here is what you want to hear.</div>
+      <div class="cn">欢迎来到为你留的音乐空间，希望这里的音乐你会喜欢。</div>
+    </div>
+  </div>
   <!-- 解锁后 -->
   <div id="vaultBody" style="display:none">
     <div class="list" id="list"></div>
-    <div class="tip">
-      <div>Please do not share these previews. Once a track is released it moves to the
-      <a href="songlist.html" style="color:#2563eb;text-decoration:none">track list</a>.</div>
-      <div class="cn">试听请勿外传。曲目正式发行后会从这一页移走，转到歌曲目录。</div>
-    </div>
   </div>
 
+  <!-- 返回卡 -->
+  <div class="spacer"></div>
   <a class="back-card bottom" href="../index.html">
     <div>
       <div class="n">Back to Home</div>
@@ -180,6 +290,33 @@ async function loadData(){
   DATA = await r.json();
 }
 
+const AUDIO = new Audio();
+AUDIO.preload = 'auto';
+const CACHE = new Map();
+let CUR = null;
+let CURTK = null;
+
+const fmt = v => {
+  v = Math.max(0, Math.floor(v || 0));
+  const m = Math.floor(v / 60), s2 = v % 60;
+  return m + ':' + String(s2).padStart(2, '0');
+};
+
+AUDIO.addEventListener('timeupdate', () => {
+  if(!CURTK) return;
+  const d = AUDIO.duration || 0;
+  const p = d ? AUDIO.currentTime / d : 0;
+  CURTK.fl.style.width = (p * 100) + '%';
+  CURTK.rg.value = String(Math.round(p * 1000));
+  CURTK.cur.textContent = fmt(AUDIO.currentTime);
+});
+AUDIO.addEventListener('loadedmetadata', () => {
+  if(CURTK && isFinite(AUDIO.duration)) CURTK.tot.textContent = fmt(AUDIO.duration);
+});
+AUDIO.addEventListener('play', () => { if(CURTK) CURTK.btn.classList.add('on'); });
+AUDIO.addEventListener('pause', () => { if(CURTK) CURTK.btn.classList.remove('on'); });
+AUDIO.addEventListener('ended', () => { if(CURTK) CURTK.btn.classList.remove('on'); });
+
 function renderTracks(){
   const list = $('#list');
   list.innerHTML = '';
@@ -192,41 +329,80 @@ function renderTracks(){
     const el = document.createElement('div');
     el.className = 'it';
     el.innerHTML = `
-      <div class="top">
-        <div>
+      <div class="row">
+        <button class="pb" type="button" aria-label="Play">
+          <span class="tri"></span><span class="pau"><i></i><i></i></span>
+        </button>
+        <div class="mid">
           <div class="tt">${t.title || '未命名'}</div>
           <div class="meta">${[t.album, t.duration, t.period].filter(Boolean).join(' · ')}</div>
         </div>
-        <span class="badge">未发行</span>
+        <button class="lb" type="button" style="display:none">Lyrics · 歌词</button>
       </div>
-      ${t.note ? `<div class="note">${t.note}</div>` : ''}
-      <button class="pl" type="button">▶ Load preview · 加载试听</button>
-      <audio controls preload="none"></audio>
+      <div class="bar">
+        <div class="tk"><div class="fl"></div><input class="rg" type="range" min="0" max="1000" value="0" aria-label="进度"></div>
+        <div class="tm"><span class="cur">0:00</span><span class="tot">${t.duration || '--:--'}</span></div>
+      </div>
+      <div class="ly"><div class="lyi"></div></div>
+      <div class="er"></div>
     `;
-    const btn = el.querySelector('.pl');
-    const au = el.querySelector('audio');
+    const btn = el.querySelector('.pb');
+    const fl  = el.querySelector('.fl');
+    const rg  = el.querySelector('.rg');
+    const cur = el.querySelector('.cur');
+    const tot = el.querySelector('.tot');
+    const er  = el.querySelector('.er');
+    const tk  = {btn, fl, rg, cur, tot};
+
+    const lb = el.querySelector('.lb');
+    const lyi = el.querySelector('.lyi');
+    if(t.lyrics && String(t.lyrics).trim()){
+      lb.style.display = '';
+      lyi.textContent = String(t.lyrics).trim();
+      lb.addEventListener('click', () => {
+        const o = el.classList.toggle('openly');
+        lb.classList.toggle('open', o);
+      });
+    }
+
+    rg.addEventListener('input', () => {
+      if(CUR !== el || !AUDIO.duration) return;
+      AUDIO.currentTime = (Number(rg.value) / 1000) * AUDIO.duration;
+      fl.style.width = (Number(rg.value) / 1000 * 100) + '%';
+      cur.textContent = fmt(AUDIO.currentTime);
+    });
+
     btn.addEventListener('click', async () => {
-      if(au.dataset.ready === '1'){
-        au.paused ? au.play() : au.pause();
+      er.classList.remove('on');
+      if(CUR === el){
+        if(AUDIO.paused){ AUDIO.play().catch(()=>{}); } else { AUDIO.pause(); }
         return;
       }
-      btn.disabled = true; btn.textContent = 'Decrypting… · 解密中';
+      if(CUR){ AUDIO.pause(); AUDIO.removeAttribute('src'); AUDIO.load(); CUR.classList.remove('act'); }
+      CUR = el; CURTK = tk;
+      el.classList.add('act');
+      btn.classList.add('load');
       try{
-        const res = await fetch(FILE_BASE + t.file, {cache:'no-store'});
-        if(!res.ok) throw new Error('404');
-        const buf = await res.arrayBuffer();
-        const plain = await decryptBin(PW, buf);
-        const blob = new Blob([plain], {type:'audio/mpeg'});
-        au.src = URL.createObjectURL(blob);
-        au.classList.add('show');
-        au.dataset.ready = '1';
-        btn.textContent = '▶ Play / Pause · 播放 / 暂停';
-        btn.disabled = false;
-        au.play().catch(()=>{});
+        let url = CACHE.get(t.file);
+        if(!url){
+          const res = await fetch(FILE_BASE + t.file, {cache:'no-store'});
+          if(!res.ok) throw new Error('404');
+          const buf = await res.arrayBuffer();
+          const plain = await decryptBin(PW, buf);
+          url = URL.createObjectURL(new Blob([plain], {type:'audio/mpeg'}));
+          CACHE.set(t.file, url);
+        }
+        AUDIO.src = url;
+        AUDIO.load();
+        await AUDIO.play().catch(()=>{});
+        if(isFinite(AUDIO.duration) && AUDIO.duration) tot.textContent = fmt(AUDIO.duration);
       }catch(e){
-        btn.disabled = false;
-        btn.textContent = '▶ Retry · 重试';
-        btn.insertAdjacentHTML('afterend', '<div class="msg err">Wrong password or corrupted file · 密码不对或文件损坏</div>');
+        CUR = null; CURTK = null;
+        el.classList.remove('act');
+        er.textContent = 'Could not open this track · 这一首打不开（密码不对或文件损坏）';
+        er.classList.add('on');
+      }finally{
+        btn.classList.remove('load');
       }
     });
     list.appendChild(el);
@@ -234,6 +410,7 @@ function renderTracks(){
 }
 
 function unlockUI(){
+  document.body.classList.add('unlocked');
   $('#lockBox').style.display = 'none';
   $('#vaultBody').style.display = 'block';
   renderTracks();
