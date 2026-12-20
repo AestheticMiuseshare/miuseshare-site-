@@ -1,0 +1,217 @@
+<!-- 版本 2026-12-20 16:50 · VAULT-CRYPT · 内部加密工具，不上导航、不进 sitemap -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>密文生成 · Miuseshare</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  background:#F4F6F9;color:#2b3441;
+  padding:20px 16px 60px;max-width:640px;margin:0 auto;
+  -webkit-text-size-adjust:100%;
+}
+h1{font-size:1.2rem;letter-spacing:-.01em;margin-bottom:6px}
+.sub{font-size:.85rem;color:#7d8899;margin-bottom:18px;line-height:1.6}
+.card{background:#fff;border:1px solid #E1E6EE;border-radius:14px;padding:16px;margin-bottom:14px}
+label{display:block;font-size:.82rem;color:#6f7a8a;margin-bottom:6px}
+input[type=password],input[type=text]{
+  width:100%;padding:11px 13px;border:1px solid #D7DFEC;border-radius:10px;
+  font-size:1rem;font-family:inherit;color:#2b3441;background:#fff;
+}
+input[type=file]{width:100%;font-size:.85rem;color:#6f7a8a;padding:6px 0}
+button{
+  border:1px solid #2563eb;background:#2563eb;color:#fff;border-radius:10px;
+  padding:11px 16px;font-size:.92rem;font-family:inherit;cursor:pointer;width:100%;
+}
+button:active{background:#1d4ed8}
+button.ghost{background:#fff;color:#2563eb}
+button:disabled{opacity:.45;cursor:default}
+.row{border:1px solid #E1E6EE;border-radius:12px;padding:13px;margin-bottom:10px;background:#F9FAFC}
+.orig{font-size:.8rem;color:#7d8899;word-break:break-all;margin-bottom:8px}
+.two{display:flex;gap:8px;margin-bottom:8px}
+.two input{flex:1}
+.badge{display:inline-block;font-size:.74rem;background:#EEF2F8;color:#6f7a8a;padding:2px 8px;border-radius:99px;margin-left:6px}
+pre{
+  background:#EEF2F8;border:1px solid #E1E6EE;border-radius:10px;padding:10px;
+  font-size:.78rem;white-space:pre-wrap;word-break:break-all;color:#4a5568;max-height:200px;overflow:auto;
+}
+.note{font-size:.78rem;color:#a3adbb;line-height:1.65;margin-top:6px}
+.sub .cn{display:block;margin-top:6px;font-size:.8rem;color:#a3adbb}
+.err{color:#d1453b;font-size:.82rem;margin-top:8px}
+</style>
+</head>
+<body>
+
+<h1>Vault Encryptor</h1>
+<div class="sub">Turns an mp3 into an encrypted <code>.bin</code> that only the password can open. Upload the result to <code>assets/vault/</code>, then register the file name in <code>pages/vault-tracks.json</code>.<br>Nothing is uploaded from this page — all work happens on your own device.<br><span class="cn">把 mp3 变成只有密码能打开的 .bin 密文。生成后上传到 assets/vault/，再把文件名登记进 pages/vault-tracks.json。本页不保存任何音频。</span></div>
+
+<div class="card">
+  <label>① Access password · 访问密码（写进邮件时用同一个）</label>
+  <input type="password" id="pw" placeholder="例如 MIUSE2026" autocomplete="off">
+  <div class="note">8+ characters, letters + digits. The password only encrypts locally and is never uploaded.<br>建议 8 位以上，字母＋数字；只用来自行加密，不会上传。</div>
+</div>
+
+<div class="card">
+  <label>② Choose mp3 · 选择 mp3（可一次选多个）</label>
+  <input type="file" id="fs" accept="audio/*,.mp3" multiple>
+</div>
+
+<div id="list"></div>
+
+<div class="card" id="checkCard" style="display:none">
+  <label>③ Verification string · 校验串（写进 vault-tracks.json 的 check）</label>
+  <pre id="checkOut"></pre>
+  <button class="ghost" id="copyCheck" style="margin-top:10px">Copy · 复制校验串</button>
+</div>
+
+<div class="err" id="err"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const enc = new TextEncoder();
+const MAGIC = new Uint8Array([77,85,83,86,49]); // MUSV1
+const ITER = 120000;
+
+function bufToB64(buf){
+  let s = '';
+  const b = new Uint8Array(buf);
+  for(let i=0;i<b.length;i++) s += String.fromCharCode(b[i]);
+  return btoa(s);
+}
+function b64ToBuf(str){
+  const s = atob(str);
+  const b = new Uint8Array(s.length);
+  for(let i=0;i<s.length;i++) b[i] = s.charCodeAt(i);
+  return b.buffer;
+}
+async function deriveKey(pw, salt){
+  const base = await crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey(
+    {name:'PBKDF2', salt, iterations:ITER, hash:'SHA-256'},
+    base, {name:'AES-GCM', length:256}, false, ['encrypt','decrypt']);
+}
+async function encryptBytes(pw, data){
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const key = await deriveKey(pw, salt);
+  const ct = new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM', iv}, key, data));
+  const out = new Uint8Array(5 + 16 + 12 + ct.length);
+  out.set(MAGIC,0); out.set(salt,5); out.set(iv,21); out.set(ct,33);
+  return out;
+}
+
+const today = () => {
+  const d = new Date();
+  const p = n => String(n).padStart(2,'0');
+  return String(d.getFullYear()).slice(2) + p(d.getMonth()+1) + p(d.getDate());
+};
+const rand6 = () => {
+  const cs = 'abcdefghijkmnpqrstuvwxyz23456789';
+  let s = '';
+  const r = crypto.getRandomValues(new Uint8Array(6));
+  for(let i=0;i<6;i++) s += cs[r[i] % cs.length];
+  return s;
+};
+const slug = name => {
+  const base = name.replace(/\.[^.]+$/,'');
+  const w = base.split(/[^A-Za-z]+/).filter(Boolean)[0] || 'track';
+  return w.toLowerCase().slice(0,14);
+};
+
+$('#pw').addEventListener('input', () => {
+  sessionStorage.setItem('vaultpw', $('#pw').value);
+});
+$('#pw').value = sessionStorage.getItem('vaultpw') || '';
+
+let files = [];
+$('#fs').addEventListener('change', e => {
+  files = Array.from(e.target.files);
+  render();
+});
+
+function render(){
+  const list = $('#list');
+  list.innerHTML = '';
+  $('#checkCard').style.display = files.length ? 'block' : 'none';
+  files.forEach((f, i) => {
+    const sug = slug(f.name);
+    const r = rand6();
+    const row = document.createElement('div');
+    row.className = 'row';
+    row.innerHTML = `
+      <div class="orig">Source · 原文件：${f.name} · ${(f.size/1048576).toFixed(1)} MB</div>
+      <div class="two">
+        <input type="text" class="slugv" value="${sug}" placeholder="曲目简写">
+        <button class="ghost gen" data-i="${i}" style="width:150px;flex:none">Encrypt · 加密</button>
+      </div>
+      <div class="namep" style="font-size:.78rem;color:#6f7a8a">→ ${today()}_${sug}_${r}.bin</div>
+    `;
+    row.dataset.rand = r;
+    list.appendChild(row);
+  });
+  document.querySelectorAll('.slugv').forEach(inp => {
+    inp.addEventListener('input', () => {
+      const row = inp.closest('.row');
+      const i = Array.from(list.children).indexOf(row);
+      row.querySelector('.namep').textContent =
+        `→ ${today()}_${inp.value.replace(/[^a-z0-9_]/gi,'').toLowerCase()}_${row.dataset.rand}.bin`;
+    });
+  });
+  document.querySelectorAll('.gen').forEach(btn => {
+    btn.addEventListener('click', () => gen(btn));
+  });
+  buildCheck();
+}
+
+async function buildCheck(){
+  const pw = $('#pw').value.trim();
+  if(pw.length < 8){ $('#checkOut').textContent = '先填密码（至少 8 位）'; return; }
+  const bytes = await encryptBytes(pw, enc.encode('MIUSE-VAULT-OK'));
+  $('#checkOut').textContent = 'v1:' + bufToB64(bytes.buffer);
+}
+
+async function gen(btn){
+  const pw = $('#pw').value.trim();
+  $('#err').textContent = '';
+  if(pw.length < 8){ alert('先填密码（至少 8 位）'); return; }
+  const list = $('#list');
+  const row = btn.closest('.row');
+  const i = Array.from(list.children).indexOf(row);
+  const f = files[i];
+  btn.disabled = true; btn.textContent = 'Working… · 处理中';
+  try{
+    const buf = await f.arrayBuffer();
+    const out = await encryptBytes(pw, buf);
+    const name = row.querySelector('.namep').textContent.replace('→ ','').trim();
+    const blob = new Blob([out], {type:'application/octet-stream'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    btn.textContent = 'Done · 已下载 ' + name.split('_').slice(1).join('_');
+    row.style.borderColor = '#2563eb';
+  }catch(e){
+    $('#err').textContent = '出错：' + e.message;
+    btn.disabled = false; btn.textContent = 'Encrypt · 加密';
+  }
+}
+
+document.querySelectorAll('.slugv').forEach(inp => inp.addEventListener('blur', buildCheck));
+$('#pw').addEventListener('blur', buildCheck);
+$('#copyCheck').addEventListener('click', async () => {
+  const t = $('#checkOut').textContent;
+  try{ await navigator.clipboard.writeText(t); $('#copyCheck').textContent = 'Copied · 已复制'; }
+  catch{ $('#copyCheck').textContent = 'Copy failed — long-press to select · 复制失败，请长按选择'; }
+});
+
+// 密码改了要重新生成校验串
+$('#pw').addEventListener('change', buildCheck);
+setTimeout(buildCheck, 300);
+</script>
+</body>
+</html>
