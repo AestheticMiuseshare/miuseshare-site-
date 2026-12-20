@@ -51,8 +51,8 @@ pre{
 
 <div class="card">
   <label>① Access password · 访问密码（写进邮件时用同一个）</label>
-  <input type="password" id="pw" placeholder="例如 MIUSE2026" autocomplete="off">
-  <div class="note">8+ characters, letters + digits. The password only encrypts locally and is never uploaded.<br>建议 8 位以上，字母＋数字；只用来自行加密，不会上传。</div>
+  <input type="text" id="pw" placeholder="例如 Miuseshare2027" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+  <div class="note">Shown in plain text on purpose — you set it here, and you need to read it while typing.<br>这里故意直接显示明文：密码是你自己定的，边输边核对；只用来自行加密，不会上传。</div>
 </div>
 
 <div class="card">
@@ -118,8 +118,8 @@ const rand6 = () => {
 };
 const slug = name => {
   const base = name.replace(/\.[^.]+$/,'');
-  const w = base.split(/[^A-Za-z]+/).filter(Boolean)[0] || 'track';
-  return w.toLowerCase().slice(0,14);
+  const v = base.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+  return v || 'track';
 };
 
 $('#pw').addEventListener('input', () => {
@@ -148,7 +148,7 @@ function render(){
         <input type="text" class="slugv" value="${sug}" placeholder="曲目简写">
         <button class="ghost gen" data-i="${i}" style="width:150px;flex:none">Encrypt · 加密</button>
       </div>
-      <div class="namep" style="font-size:.78rem;color:#6f7a8a">→ ${today()}_${sug}_${r}.bin</div>
+      <div class="namep" style="font-size:.78rem;color:#6f7a8a">→ ${sug}.bin</div>
     `;
     row.dataset.rand = r;
     list.appendChild(row);
@@ -157,8 +157,8 @@ function render(){
     inp.addEventListener('input', () => {
       const row = inp.closest('.row');
       const i = Array.from(list.children).indexOf(row);
-      row.querySelector('.namep').textContent =
-        `→ ${today()}_${inp.value.replace(/[^a-z0-9_]/gi,'').toLowerCase()}_${row.dataset.rand}.bin`;
+      const v = inp.value.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'') || 'track';
+      row.querySelector('.namep').textContent = `→ ${v}.bin`;
     });
   });
   document.querySelectorAll('.gen').forEach(btn => {
@@ -193,7 +193,7 @@ async function gen(btn){
     a.href = url; a.download = name;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 5000);
-    btn.textContent = 'Done · 已下载 ' + name.split('_').slice(1).join('_');
+    btn.textContent = 'Done · 已下载 ' + name;
     row.style.borderColor = '#2563eb';
   }catch(e){
     $('#err').textContent = '出错：' + e.message;
