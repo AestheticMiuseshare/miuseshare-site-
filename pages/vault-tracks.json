@@ -1,5 +1,10 @@
 {
-  "updated": "2026-12-20",
-  "check": "",
-  "tracks": []
+  "check": "v1:TVVTVjFQ7qiLN9jXDj8MG0bjndNWJsflji4KUo9XNjXqbt9N5UBa8j6RtquJ9+NGQH9PemOnSIV4UhprtmkS",
+  "tracks": [
+    {
+      "title": "Frayed Timing",
+      "file": "frayed-timing.bin",
+      "lyrics": "Time slips right through my hands\nI can’t keep up my plans\nEvery beat goes out of line\nAll my rules start to unwind\nDarkness takes what I can’t find\nI cannot slow down now\nSignals fade, break and bow\nDon’t know where next beat falls\nPressure builds inside my walls\nWaiting for the moment’s call\nPulse is drifting, world closes in\nQuiet moments trap my mind\nRun then stop, I feel unbound\nFollow my heart, no path to find\nPulse is drifting, day turns to night\nSilence holds my stress inside\nBreak the chains of my old life\nSignals blur in the grey\nLines keep shifting away\nOld calm beat has died away\nLoud noise fills up every day\nI keep watch and I stay awake\nRhythm does not play by rules\nCalm pause is not to lose\nHold my strength for one more move\nMy pulse keeps drifting on"
+    }
+  ]
 }
