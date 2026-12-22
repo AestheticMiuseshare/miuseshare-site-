@@ -1,6 +1,6 @@
 # Miuseshare
 
-<!-- LLMS v2026-12-18 · 页面清单 15 条（新增 catalog/songlist/as-cn/as-en）+ 世界音乐定义段 · 曲目 42 条 -->
+<!-- LLMS v2026-12-22 · 页面清单 16 条（新增 pages/shop.html 纯音乐直售）+ 世界音乐定义段 · 曲目 42 条 -->
 
 > 以音乐游记方式叙述世界各地的音乐与人文，融合图像与文字的独立艺术创作。
 
@@ -58,6 +58,7 @@ A: 至少两个地区的音乐元素融合成一首作品；这些元素包括�
 - [音乐游记图](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/atlas.html): The music on this map comes from the places marked on it.
 - [收听与平台](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/catalog.html): Miuseshare艺术欣赏渠道与社交主页链接
 - [歌曲目录](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html): Miuseshare完整歌曲目录
+- [纯音乐直售](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/shop.html): Miuseshare 纯音乐单曲直售：一首一份音频，每首 20 秒前奏免费试听，32-bit float / 48 kHz 或 88.2 kHz WAV；付款后凭下载链接取文件。
 - [创作者简介](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/about-cn.html): Miuseshare 创作者简介：自学吉他、钢琴、萨克斯与摄影，跨文化世界音乐创作与教学；页内附一个免费的显影视频工具，把单张照片做成十几秒短片。
 - [Creator Introduction](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/about-en.html): Miuseshare creator introduction: self-taught guitarist, pianist, saxophonist and photographer, cross-cultural world music composer and educator; the page includes a free developing-film tool that turns a single photo into a short film.
 - [个人艺术见解](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/perspective-cn.html): Miuseshare 个人艺术见解：音乐重层次协调与地域韵律，歌词承载思想与在地精神，影像诠释构图质感与情绪色彩，构建统一的三维审美体系。
