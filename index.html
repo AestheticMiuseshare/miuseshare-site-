@@ -5,15 +5,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="Music, image and text as one art practice. 音乐、图片、文字三位一体的艺术创作。">
+<meta name="description" content="Music, image and text as one art practice. 音乐、图片、文字三位一体的艺术创作；另有纯音乐单曲直售，20 秒试听，32-bit float / 48 kHz 或 88.2 kHz WAV 下载。">
 <link rel="canonical" href="https://aestheticmiuseshare.github.io/miuseshare-site-/">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AestheticMiuseshare">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="en_US">
-<meta property="og:title" content="Artist Homepage 艺术家主页">
-<meta property="og:description" content="Music, image and text as one art practice. 音乐、图片、文字三位一体的艺术创作。">
+<meta property="og:title" content="AestheticMiuseshare · 独立艺术 · 音乐游记 Music Travelogue">
+<meta property="og:description" content="Music, image and text as one art practice. 音乐、图片、文字三位一体的艺术创作；另有纯音乐单曲直售，20 秒试听，32-bit float / 48 kHz 或 88.2 kHz WAV 下载。">
 <meta property="og:url" content="https://aestheticmiuseshare.github.io/miuseshare-site-/">
 <meta property="og:image" content="https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/oglinkportal.jpg">
 <meta property="og:image:width" content="1200">
@@ -22,12 +22,12 @@
 <meta property="og:image:alt" content="AestheticMiuseshare Miuseshare site preview">
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Artist Homepage 艺术家主页">
-<meta name="twitter:description" content="Music, image and text as one art practice. 音乐、图片、文字三位一体的艺术创作。">
+<meta name="twitter:title" content="AestheticMiuseshare · 独立艺术 · 音乐游记 Music Travelogue">
+<meta name="twitter:description" content="Music, image and text as one art practice. 音乐、图片、文字三位一体的艺术创作；另有纯音乐单曲直售，20 秒试听，32-bit float / 48 kHz 或 88.2 kHz WAV 下载。">
 <meta name="twitter:image" content="https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/oglinkportal.jpg">
 <meta name="twitter:image:alt" content="AestheticMiuseshare Miuseshare site preview">
 
-<title>Artist Homepage 艺术家主页</title>
+<title>AestheticMiuseshare · 独立艺术 · 音乐游记 Music Travelogue</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -49,7 +49,7 @@ body{
     display:none;
 }
 .site-title{
-    font-size:clamp(32px,8vw,48px);
+    font-size:clamp(29px,7.2vw,43px);
     font-weight:900;
     letter-spacing:-0.03em;
     line-height:0.92;
@@ -57,7 +57,7 @@ body{
 }
 .site-subtitle{
     font-size:1.1rem;
-    color:#666;
+    color:#666666;
     margin-bottom:12px;
 }
 .divider{
@@ -69,7 +69,7 @@ body{
     margin-bottom:8px;
 }
 .group-title{
-    font-size:clamp(20px,4.8vw,26px);
+    font-size:clamp(18px,4.3vw,23px);
     white-space:nowrap;
     font-weight:900;
     margin:18px 0 10px;
@@ -106,7 +106,7 @@ body{
 }
 .card-sub{
     font-size:0.92rem;
-    color:#949494;
+    color:#666666;
     margin-top:1px;
     display:block;
 }
@@ -123,6 +123,21 @@ body{
 .card-arrow{
     font-size:1rem;
     color:#3366dd;
+}
+/* 入口卡：小图标单独一列，只占一行高、垂直居中；中文与英文从同一条竖线起排 */
+.card.lead{
+    gap:8px;
+    padding-left:13px;
+}
+.card-ic{
+    flex:0 0 22px;
+    width:22px;
+    height:22px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:17px;
+    line-height:1;
 }
 /* 全部5个条件同时满足，才开启整套大屏效果 */
 @media (pointer: fine) and (hover: hover) and (min-width:768px) and (min-height:520px) and (min-aspect-ratio: 1/2){
@@ -150,13 +165,14 @@ body{
         z-index:1;
     }
     .site-title{
-        font-size:clamp(40px,4vw,56px);
+        font-size:clamp(32px,3.9vw,56px);
     }
     .group{
         margin-bottom:24px;
     }
     .group-title{
-        margin:28px 0 16px;
+        font-size:clamp(22px,2.5vw,35px);
+        margin:24px 0 14px;
     }
     .card-list{
         display:grid;
@@ -165,6 +181,9 @@ body{
     }
     .card{
         padding:16px 22px;
+    }
+    .card.lead{
+        padding-left:17px;
     }
 }
 .intro-row{
@@ -177,7 +196,7 @@ body{
 .site-intro{
     font-size:clamp(13px,3.7vw,15.2px);
     line-height:1.35;
-    color:#555;
+    color:#555555;
     margin:8px 0 0;
 }
 /* ===== 蝴蝶语音排：按钮 · 蓝点 · 蝴蝶 · 蓝点 · 按钮 ===== */
@@ -381,27 +400,40 @@ body{
   <div class="group">
     <h2 class="group-title">目录与平台｜Catalog & Platforms</h2>
     <div class="card-list">
-      <a class="card" href="pages/songlist.html">
+      <a class="card lead" href="pages/shop.html">
+        <span class="card-ic" aria-hidden="true">🎹</span>
         <div class="card-text">
-          <span class="card-main">📜 歌曲目录</span>
+          <span class="card-main">纯音乐直售</span>
+          <span class="card-sub">Instrumental Purchase</span>
+        </div>
+        <div class="card-arrow-wrap">
+            <span class="card-arrow">→</span>
+        </div>
+      </a>
+      <a class="card lead" href="pages/songlist.html">
+        <span class="card-ic" aria-hidden="true">📜</span>
+        <div class="card-text">
+          <span class="card-main">歌曲目录</span>
           <span class="card-sub">Song Catalog</span>
         </div>
         <div class="card-arrow-wrap">
             <span class="card-arrow">→</span>
         </div>
       </a>
-      <a class="card" href="pages/atlas.html">
+      <a class="card lead" href="pages/atlas.html">
+        <span class="card-ic" aria-hidden="true">🗺</span>
         <div class="card-text">
-          <span class="card-main">🗺 音乐游记图</span>
+          <span class="card-main">音乐游记图</span>
           <span class="card-sub">Music Travelogue Atlas</span>
         </div>
         <div class="card-arrow-wrap">
             <span class="card-arrow">→</span>
         </div>
       </a>
-      <a class="card" href="pages/catalog.html">
+      <a class="card lead" href="pages/catalog.html">
+        <span class="card-ic" aria-hidden="true">🪶</span>
         <div class="card-text">
-          <span class="card-main">🪶 艺术网站</span>
+          <span class="card-main">艺术网站</span>
           <span class="card-sub">Art Platforms</span>
         </div>
         <div class="card-arrow-wrap">
@@ -786,10 +818,8 @@ body{
         r.selectNodeContents(el);
         var w = r.getBoundingClientRect().width;
         if(!w) break;
-        var k = (box - 0.5) / w;
-        if(k > 1.03 || k < 0.97){ fs = fs * k; }
-        else if(w > box - 0.5){ fs = fs * 0.995; }
-        else break;
+        if(w <= box - 0.5) break;
+        fs = fs * ((box - 0.5) / w);
         el.style.fontSize = fs + 'px';
       }
     });
@@ -833,6 +863,7 @@ body{
   </form>
   <div class="n">No ads, never shared. 不发广告，不转给任何人。</div>
 </section>
+</div>
 <script src="assets/share-collect.js" defer></script>
 </body>
 </html>
