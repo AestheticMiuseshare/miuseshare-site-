@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# UPDATESONGLIST · 2026-12-18 22:04 · PAGES 15 条；SAME_AS 统一 12 条（补 substack），由脚本自动回写 index.html 与 catalog.html
+# UPDATESONGLIST · 2026-12-22 19:30 · PAGES 16 条（含 pages/shop.html）；SAME_AS 统一 12 条（补 substack），由脚本自动回写 index.html 与 catalog.html
 """
 updatesonglist.py
 数据源：pages/songscatalog.txt
@@ -39,6 +39,8 @@ PAGES = [
      "Miuseshare艺术欣赏渠道与社交主页链接"),
     ("歌曲目录", "pages/songlist.html",
      "Miuseshare完整歌曲目录"),
+    ("纯音乐直售", "pages/shop.html",
+     "Miuseshare 纯音乐单曲直售：一首一份音频，每首 20 秒前奏免费试听，32-bit float / 48 kHz 或 88.2 kHz WAV；付款后凭下载链接取文件。"),
     ("创作者简介", "pages/doc/about-cn.html",
      "Miuseshare 创作者简介：自学吉他、钢琴、萨克斯与摄影，跨文化世界音乐创作与教学。"),
     ("Creator Introduction", "pages/doc/about-en.html",
@@ -634,7 +636,7 @@ def verify(tracks: list[dict]) -> None:
         ("JSON-LD 曲目数", page.count('"MusicRecording"') == len(tracks)),
         ("RSS item 数", feed.count("<item>") == len(tracks)),
         ("RSS guid 数与唯一性", feed.count("<guid ") == len(tracks) and
-         len(re.findall(r"<guid[^>]*>(.*?)</guid>", feed)) == len(set(re.findall(r"<guid[^>]*>(.*?)</guid>", feed)))),
+         len(re.findall(r"<guid[^>]*>(.*?)</guid>", feed)) == len(set(re.findall(r"<guid[^>]*>(.*?)</guid>", feed))),
         ("RSS pubDate 数", feed.count("<pubDate>") == len(tracks)),
         ("llms 站点标题", llms.startswith("# ")),
         ("llms 摘要", llms.count("\n> ") >= 1),
