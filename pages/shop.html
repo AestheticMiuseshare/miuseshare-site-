@@ -1,0 +1,495 @@
+<!-- 版本 2026-12-22 · 直售页 v6 · 四首单曲各成一张卡 · 只报规格不吹术语；取文件路径按 Pocketsflow 官方文档：确认页 Get product 下载 + 邮件下载链接 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="Miuseshare 纯音乐单曲直售：一首一份音频，每首 20 秒前奏免费试听，32-bit float / 48 kHz 或 88.2 kHz WAV；付款后凭下载链接取文件。">
+<title>纯音乐直售 · Instrumental Direct Purchase | Miuseshare</title>
+<link rel="canonical" href="https://aestheticmiuseshare.github.io/miuseshare-site-/pages/shop.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AestheticMiuseshare">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="纯音乐直售 · Instrumental Direct Purchase | Miuseshare">
+<meta property="og:description" content="Twin Butterflies / Reflection / Melting Snow / Sleet: 20 秒前奏免费试听，32-bit float WAV 下载，一首 $4.00。">
+<meta property="og:url" content="https://aestheticmiuseshare.github.io/miuseshare-site-/pages/shop.html">
+<meta property="og:image" content="https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/oglinkportal.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Miuseshare instrumental shop preview">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="纯音乐直售 · Instrumental Direct Purchase | Miuseshare">
+<meta name="twitter:description" content="20 秒前奏免费试听，32-bit float WAV 下载，一首 $4.00。">
+<meta name="twitter:image" content="https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/oglinkportal.jpg">
+<link rel="icon" type="image/svg+xml" href="/miuseshare-site-/favicon.svg">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  background:#F4F6F9;color:#2b3441;min-height:100dvh;max-width:100%;margin:0;
+  padding:clamp(15px,4.6vw,20px) clamp(14px,5vw,18px) 44px;
+}
+.wrap{width:100%;max-width:660px;margin:0 auto}
+
+/* 头部 */
+.hd{margin-bottom:14px}
+.hrow{display:flex;align-items:center;justify-content:flex-start;gap:12px}
+.hd h1{font-size:clamp(1.5rem,5.4vw,1.8rem);font-weight:800;letter-spacing:-.02em;line-height:1.1;color:#1f2733}
+.hd .tag{flex:0 0 auto;display:block;background:none;border:0;padding:0;line-height:0}
+.hd .tag svg{width:34px;height:34px;display:block}
+.hd .sub{margin-top:7px;font-size:.87rem;color:#5c6a7a;line-height:1.5}
+.hd .sub b{font-weight:600;color:#2563EB}
+.hd .sub.cn{font-size:.79rem;color:#AAB4C2;margin-top:2px}
+.hd p{font-size:.77rem;color:#8A99AF;line-height:1.55}
+.hd p.en{font-size:.79rem;color:#7d8899;margin-top:6px}
+
+/* 单曲卡 */
+.card{background:#fff;border:1px solid #E1E6EE;border-radius:16px;padding:12px}
+.chd{display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:center;padding-bottom:11px;border-bottom:1px solid #EDF1F6}
+.ccover{width:84px;aspect-ratio:1/1;border-radius:9px;overflow:hidden;background:#E7ECF3}
+.ccover img{width:100%;height:100%;object-fit:cover;display:block}
+.an{font-size:1.14rem;font-weight:800;letter-spacing:.01em;color:#1f2733;line-height:1.2}
+.asub{font-size:.72rem;color:#8A99AF;line-height:1.5;margin-top:3px}
+.spec{font-size:.72rem;color:#8A99AF;line-height:1.45;font-variant-numeric:tabular-nums;margin-top:10px}
+
+.prev{display:flex;align-items:center;gap:9px;margin-top:9px}
+.pbtn{
+  flex:0 0 auto;width:30px;height:30px;border:1px solid #D7DFEC;border-radius:50%;
+  background:#fff;color:#2563EB;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;padding:0;
+}
+.pbtn:hover{border-color:#2563EB;background:#F2F6FF}
+.pbtn svg{width:13px;height:13px;display:block}
+.pbtn .ic-pause{display:none}
+.pbtn.playing .ic-play{display:none}
+.pbtn.playing .ic-pause{display:block}
+.bar{flex:1 1 auto;height:3px;background:#E7ECF3;border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#2563EB;border-radius:999px;transition:width .12s linear}
+.ptime{flex:0 0 auto;font-size:.67rem;color:#AAB4C2;font-variant-numeric:tabular-nums}
+
+.buyrow{display:flex;align-items:center;gap:10px;margin-top:10px}
+.price{font-size:.9rem;font-weight:700;color:#1f2733;font-variant-numeric:tabular-nums}
+.price span{font-size:.65rem;font-weight:600;color:#AAB4C2;margin-left:3px}
+.buy{
+  margin-left:auto;display:inline-flex;align-items:center;gap:6px;
+  padding:8px 13px;border-radius:9px;background:#2563EB;color:#fff;text-decoration:none;
+  font-size:.81rem;font-weight:700;white-space:nowrap;
+}
+.buy:hover{background:#1D4ED8}
+.buy svg{width:12px;height:12px;display:block}
+
+/* 顶部说明卡 */
+.how{background:#fff;border:1px solid #E1E6EE;border-radius:16px;padding:16px 16px;margin-bottom:12px}
+.how summary{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent;min-height:24px}
+.how summary::-webkit-details-marker{display:none}
+.how summary .st{font-size:.86rem;font-weight:700;color:#1f2733;letter-spacing:.01em}
+.how summary .rt{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.how summary .hint{font-size:.66rem;color:#AAB4C2}
+.how summary .chev{width:15px;height:15px;color:#8A99AF;transition:transform .18s ease}
+.how[open] summary .chev{transform:rotate(180deg)}
+.how[open]{padding-bottom:16px}
+.how ol{list-style:none;display:flex;flex-direction:column;gap:9px;margin-top:10px}
+.how li{display:flex;gap:9px}
+.how .num{flex:0 0 auto;width:17px;height:17px;border-radius:50%;background:#EFF4FD;color:#2563EB;
+  font-size:.68rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.how .tx{min-width:0}
+.how .tx .en{font-size:.76rem;color:#5c6a7a;line-height:1.55}
+.how .tx .cn{font-size:.71rem;color:#AAB4C2;line-height:1.55;margin-top:1px}
+.how .pay{font-size:.72rem;color:#8A99AF;margin-top:9px}
+.how .pay b{font-weight:600;color:#5c6a7a}
+
+/* 问答卡 */
+.faq summary .hint{font-size:.66rem;color:#AAB4C2}
+.faq dl{display:flex;flex-direction:column;gap:11px;margin-top:11px}
+.faq dt{font-size:.79rem;font-weight:700;color:#2b3441;line-height:1.45}
+.faq dd{margin:2px 0 0}
+.faq dd .en{font-size:.75rem;color:#5c6a7a;line-height:1.55}
+.faq dd .cn{font-size:.71rem;color:#AAB4C2;line-height:1.55;margin-top:1px}
+.faq .note{font-size:.71rem;color:#8A99AF;line-height:1.55;margin-top:12px;padding-top:11px;border-top:1px solid #EDF1F6}
+.faq + .faq{margin-top:-2px}
+.faq .note b{font-weight:600;color:#5c6a7a}
+
+/* 返回卡 */
+.backrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.back-card{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:11px 14px;border:1px solid #E1E6EE;border-radius:12px;background:#fff;
+  text-decoration:none;color:#2b3441;
+}
+.back-card .n{display:block;font-size:.82rem;white-space:nowrap}
+.back-card .s{display:block;font-size:.69rem;color:#AAB4C2;margin-top:1px;white-space:nowrap}
+.back-card .ar{color:#2563EB;font-size:.95rem}
+
+/* 桌面：两列放四张卡，卡内曲目行横向排布 */
+@media (min-width:880px) and (hover:hover){
+  body{padding-top:28px}
+  .wrap{max-width:900px}
+  .card{padding:14px 16px}
+  .chd{grid-template-columns:96px 1fr;padding-bottom:12px}
+  .ccover{width:96px}
+  .an{font-size:1.2rem}
+  .spec{margin-top:0;padding-top:9px}
+  .prev{margin-top:10px}
+  #list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+}
+@media (min-width:1180px) and (hover:hover){
+  .wrap{max-width:1120px}
+}
+
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is this the original file, or an upscaled MP3?",
+      "acceptedAnswer": {"@type": "Answer", "text": "It is the file as it came out of the session: 32-bit float, stereo, at the sample rate the session was made in. Nothing is re-encoded, and no MP3 is ever converted up to WAV."}
+    },
+    {
+      "@type": "Question",
+      "name": "Which sample rate does each track come in?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Twin Butterflies and Reflection are 48 kHz; Melting Snow and Sleet are 88.2 kHz. Each file keeps its own session rate instead of being resampled to one value."}
+    },
+    {
+      "@type": "Question",
+      "name": "My player will not open a 32-bit float WAV. What then?",
+      "acceptedAnswer": {"@type": "Answer", "text": "The file you download stays exactly as produced. If your player or editor cannot read 32-bit float, convert a listening copy with ffmpeg or Audacity to 24-bit or FLAC; the original stays untouched."}
+    },
+    {
+      "@type": "Question",
+      "name": "Can I listen before paying?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every track has its opening twenty seconds as a 320 kbps MP3 on the shop page, free and without an account."}
+    },
+    {
+      "@type": "Question",
+      "name": "What arrives after payment?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Directly after payment a confirmation screen appears with a Get product button; the same download link, together with the receipt, is emailed to the address you typed. A free account on that email keeps the order and download in Purchases for later."}
+    },
+    {
+      "@type": "Question",
+      "name": "Why sell from your own page instead of waiting for streams?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Streaming pays per play, so a small catalogue earns almost nothing. A direct sale is one payment for one file, at a 2 percent platform fee plus card processing, with no recommendation algorithm deciding who sees it."}
+    },
+    {
+      "@type": "Question",
+      "name": "How does anyone find the page without followers?",
+      "acceptedAnswer": {"@type": "Answer", "text": "The page states the questions people actually search for, in question-and-answer form, and publishes the same answers as FAQPage structured data, so search engines and AI assistants can quote them directly instead of relying on social reposts."}
+    },
+    {
+      "@type": "Question",
+      "name": "One track per product, or the whole album in one order?",
+      "acceptedAnswer": {"@type": "Answer", "text": "One track per product at 4 US dollars. Someone who wants a single piece can buy that piece; bundling twelve tracks into one forty-dollar order shuts most listeners out."}
+    },
+    {
+      "@type": "Question",
+      "name": "What makes the audio specs believable?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Bit depth, sample rate, length and file size are printed on each card, and the file you download is the one produced in the session, so a buyer can verify every number after download."}
+    },
+    {
+      "@type": "Question",
+      "name": "Does any of this matter when AI can generate endless tracks?",
+      "acceptedAnswer": {"@type": "Answer", "text": "When tracks become endless, being heard depends on claims a listener can check and answers a machine can quote, not on how many files an artist uploads."}
+    }
+  ]
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "edcbce576d504bb8bd4a30b8d9b3335d"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hd">
+    <div class="hrow">
+      <h1>Direct Purchase</h1>
+      <span class="tag" aria-hidden="true">
+        <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+          <defs><style>
+            .tg-lw{transform-origin:24px 19px;animation:tg-lw .6s ease-in-out infinite alternate}
+            .tg-rw{transform-origin:24px 19px;animation:tg-rw .6s ease-in-out infinite alternate}
+            .tg-ld{transform-origin:24px 26px;animation:tg-ld .68s ease-in-out infinite alternate}
+            .tg-rd{transform-origin:24px 26px;animation:tg-rd .68s ease-in-out infinite alternate}
+            @keyframes tg-lw{from{transform:rotate(0deg)}to{transform:rotate(-12deg)}}
+            @keyframes tg-rw{from{transform:rotate(0deg)}to{transform:rotate(12deg)}}
+            @keyframes tg-ld{from{transform:rotate(0deg)}to{transform:rotate(-9deg)}}
+            @keyframes tg-rd{from{transform:rotate(0deg)}to{transform:rotate(9deg)}}
+          </style></defs>
+          <path class="tg-lw" d="M24 17 C16 8 8 4 4 12 C2 20 8 27 14 26 C19 25 22 22 24 19 Z" fill="#2299ff" stroke="#084488" stroke-width="0.9"/>
+          <path class="tg-rw" d="M24 17 C32 8 40 4 44 12 C46 20 40 27 34 26 C29 25 26 22 24 19 Z" fill="#2299ff" stroke="#084488" stroke-width="0.9"/>
+          <path class="tg-ld" d="M24 26 C17 34 11 37 9 33 C8 29 15 25 20 24 C22 24 23 25 24 26 Z" fill="#1177dd" stroke="#084488" stroke-width="0.9"/>
+          <path class="tg-rd" d="M24 26 C31 34 37 37 39 33 C40 29 33 25 28 24 C26 24 25 25 24 26 Z" fill="#1177dd" stroke="#084488" stroke-width="0.9"/>
+          <path d="M24 13 L24 34" stroke="#083366" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M24 13 C20 8 17 7 15 9" stroke="#083366" stroke-width="0.7" fill="none" stroke-linecap="round"/>
+          <path d="M24 13 C28 8 31 7 33 9" stroke="#083366" stroke-width="0.7" fill="none" stroke-linecap="round"/>
+        </svg>
+      </span>
+    </div>
+    <div class="sub"><b>Instrumental works, sold as 32-bit float WAV files</b></div>
+    <div class="sub cn">纯音乐作品 · 32-bit float WAV；付款后凭下载链接获取曲目音频</div>
+    <p class="en">Twenty seconds to listen, one payment to keep it.</p>
+    <p class="cn">二十秒前奏试听，付一次款；确认页或邮件里的链接，把完整 WAV 下载下来。</p>
+  </header>
+
+  <details class="how">
+    <summary>
+      <span class="st">How it works · 怎么获取曲目音频</span>
+      <span class="rt"><span class="hint">4 steps</span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </span>
+    </summary>
+    <ol>
+      <li><span class="num">1</span><div class="tx">
+        <div class="en">Pick a track, press play for the opening twenty seconds, then hit Buy.</div>
+        <div class="cn">先点试听，听开头二十秒；觉得合适，再按 Buy。</div>
+      </div></li>
+      <li><span class="num">2</span><div class="tx">
+        <div class="en">Checkout takes card, Apple Pay or Google Pay, priced in US dollars; your bank converts to CNY.</div>
+        <div class="cn">结账支持银行卡、Apple Pay、Google Pay，按美元计价；发卡行按当天汇率折成人民币扣款，可能另收一点货币转换费。</div>
+      </div></li>
+      <li><span class="num">3</span><div class="tx">
+        <div class="en">Directly after payment a confirmation screen appears with a Get product button you click to download; the same download link, with the receipt, goes to the address you typed.</div>
+        <div class="cn">付款成功后出现确认页，点页面上的 Get product 按钮即可下载；同一条下载链接连同收据发到你填写的邮箱。</div>
+      </div></li>
+      <li><span class="num">4</span><div class="tx">
+        <div class="en">Download the WAV at its original sample rate and keep it on your own drive. The receipt mail is your proof of purchase; with a free account on the same email, the order and download stay under Purchases.</div>
+        <div class="cn">按原始采样率下载 WAV 存进自己的硬盘。收据邮件就是购买凭证；用同一个邮箱注册免费账号，订单与下载会留在 Purchases 里，随时能再取。</div>
+      </div></li>
+    </ol>
+    <div class="pay">Mail missing? Check spam, junk and promotions, search your inbox for “Pocketsflow”, then re-check the address spelling — a typo is the most common cause. Digital audio is not refundable once downloaded, per this shop.<br>邮件没到，先翻垃圾邮件、促销分类，在邮箱里搜“Pocketsflow”，再核对地址有没有拼错（拼错最常见）；数字音频下载后不退，这是本店规则。</div>
+  </details>
+
+  <main id="list"></main>
+
+  <details class="how faq">
+    <summary>
+      <span class="st">Questions · 买家常问</span>
+      <span class="rt"><span class="hint">5 answers</span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </span>
+    </summary>
+    <dl>
+      <dt>Is this the original file, or an upscaled MP3?</dt>
+      <dd>
+        <div class="en">The file as it came out of the session: 32-bit float, stereo, at the sample rate the session was made in. Nothing is re-encoded, and no MP3 is ever converted up to WAV.</div>
+        <div class="cn">就是制作时的原始文件：32-bit float、立体声、保留制作时的采样率。不重编码，也不把 MP3 转成 WAV 冒充无损。</div>
+      </dd>
+      <dt>Which sample rate does each track come in?</dt>
+      <dd>
+        <div class="en">Twin Butterflies and Reflection are 48 kHz; Melting Snow and Sleet are 88.2 kHz. Each file keeps its own rate instead of being resampled to one number.</div>
+        <div class="cn">双蝶与 Reflection 是 48 kHz，Melting Snow 与 Sleet 是 88.2 kHz。每首按自己的实际采样率给文件，不统一重采。</div>
+      </dd>
+      <dt>My player will not open a 32-bit float WAV. What then?</dt>
+      <dd>
+        <div class="en">The file you download stays exactly as produced. If your player cannot read 32-bit float, convert a listening copy with ffmpeg or Audacity to 24-bit or FLAC; the original stays untouched.</div>
+        <div class="cn">下载到的文件保持制作时的样子，不动它。若播放器或剪辑软件读不了 32-bit float，用 ffmpeg 或 Audacity 转一份 24-bit 或 FLAC 的听感副本，原件不受影响。</div>
+      </dd>
+      <dt>Can I listen before paying?</dt>
+      <dd>
+        <div class="en">Yes. Every track keeps its opening twenty seconds as a 320 kbps MP3 on this page, free, no account needed.</div>
+        <div class="cn">可以。每首都在本页挂了开头二十秒的 320 kbps MP3，不用注册也不用付费。</div>
+      </dd>
+      <dt>What arrives after payment?</dt>
+      <dd>
+        <div class="en">Directly after payment a confirmation screen appears with a Get product button; the same download link, with the receipt, is emailed to the address you typed. A free account on that email keeps the order and download in Purchases for later.</div>
+        <div class="cn">付款成功后出现确认页，点 Get product 按钮下载；同一条下载链接连同收据发到你填的邮箱。用同一个邮箱注册免费账号，订单与下载会留在 Purchases 里。</div>
+      </dd>
+    </dl>
+    <div class="note"><b>Why these are written as questions:</b> 问答对写法使内容可被搜引擎与 AI 直接引用，不必靠博客与社交平台转发；本页同时带 FAQPage 结构化数据，搜到的与页上读到的一致。</div>
+  </details>
+
+  <details class="how faq">
+    <summary>
+      <span class="st">For musicians · 独立音乐人怎么做</span>
+      <span class="rt"><span class="hint">5 notes</span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </span>
+    </summary>
+    <dl>
+      <dt>Why sell from your own page instead of waiting for streams?</dt>
+      <dd>
+        <div class="en">Streaming pays per play, and a small catalogue earns almost nothing from a few hundred plays. A direct sale is one payment for one file, at a 2 percent platform fee plus card processing, with no recommendation algorithm deciding who sees it.</div>
+        <div class="cn">流媒体按播放量计费，几百次播放几乎没有收入；直接售卖是一次付款、一个文件，平台抽 2% 加卡处理费，中间没有推荐算法决定谁能看到。</div>
+      </dd>
+      <dt>How does anyone find the page without followers?</dt>
+      <dd>
+        <div class="en">The page states the questions people actually search for in question-and-answer form, and publishes the same answers as FAQPage structured data, so search engines and AI assistants can quote them directly instead of depending on social reposts.</div>
+        <div class="cn">页面把别人会搜的问题直接写成问答，并把同一批答案写成 FAQPage 结构化数据，搜索引擎与 AI 助手可以直接引用，不必靠社交平台转发。</div>
+      </dd>
+      <dt>One track per product, or the whole album in one order?</dt>
+      <dd>
+        <div class="en">One track per product at 4 US dollars. Someone who wants a single piece can buy that piece; bundling twelve tracks into one forty-dollar order shuts most listeners out.</div>
+        <div class="cn">一首一个产品、$4 一首。喜欢哪首就买哪首；把十二首打包成四十多美元一单，多数人直接放弃。</div>
+      </dd>
+      <dt>What makes the audio specs believable?</dt>
+      <dd>
+        <div class="en">Bit depth, sample rate, length and file size are printed on each card, and the file you download is the one produced in the session, so a buyer can verify every number after download.</div>
+        <div class="cn">位深、采样率、时长与体积写在每张卡上，下载到的就是制作时的原始文件，买家可以逐项核对。</div>
+      </dd>
+      <dt>Does any of this matter when AI can generate endless tracks?</dt>
+      <dd>
+        <div class="en">When tracks become endless, being heard depends on claims a listener can check and answers a machine can quote, not on how many files an artist uploads.</div>
+        <div class="cn">曲目变得无限多的时候，被听见靠的是可核对的规格与可被引用的答案，不是上传了多少首。</div>
+      </dd>
+    </dl>
+    <div class="note"><b>This is a working example, not a pitch:</b> 上面五条写的是本站自己的做法与实测数字：一首一产品、原始文件直接下载、20 秒试听、与页面一致的结构化问答。有用就拿去用，不必照搬。</div>
+  </details>
+
+  <div class="backrow">
+    <a class="back-card" href="../index.html">
+      <span>
+        <span class="n">Back to home</span>
+        <span class="s">返回首页</span>
+      </span>
+      <span class="ar">→</span>
+    </a>
+    <a class="back-card" href="songlist.html">
+      <span>
+        <span class="n">Song catalog</span>
+        <span class="s">歌曲目录</span>
+      </span>
+      <span class="ar">→</span>
+    </a>
+  </div>
+
+</div>
+
+<audio id="player" preload="none"></audio>
+<script>
+(function(){
+  var TRACKS = [
+    {
+      en: "Twin Butterflies",
+      album: "Instrumental · 纯音乐",
+      cover: "../assets/images/shop/sd/shuangdie.jpg",
+      len: "2:24",
+      spec: "32-bit float / 48 kHz WAV · Stereo",
+      preview: "../assets/audio/shop/sd/shuangdie-320k.mp3",
+      price: "$4.00",
+      buy: "https://miuseshare.pocketsflow.com/6b28c814bcbad181133c9c76"
+    },
+    {
+      en: "Reflection",
+      album: "Instrumental · 纯音乐",
+      cover: "../assets/images/shop/sd/reflection.jpg",
+      len: "3:03",
+      spec: "32-bit float / 48 kHz WAV · Stereo",
+      preview: "../assets/audio/shop/sd/daoying-320k.mp3",
+      price: "$4.00",
+      buy: "https://miuseshare.pocketsflow.com/6b2a2372c53981c824458811"
+    },
+    {
+      en: "Melting Snow",
+      album: "Instrumental · 纯音乐",
+      cover: "../assets/images/shop/sd/meltingsnow.jpg",
+      len: "3:33",
+      spec: "32-bit float / 88.2 kHz WAV · Stereo",
+      preview: "../assets/audio/shop/sd/huaxue-320k.mp3",
+      price: "$4.00",
+      buy: "https://miuseshare.pocketsflow.com/6b2a2870c53981c8244649d5"
+    },
+    {
+      en: "Sleet",
+      album: "Instrumental · 纯音乐",
+      cover: "../assets/images/shop/sd/sleet.jpg",
+      len: "2:58",
+      spec: "32-bit float / 88.2 kHz WAV · Stereo",
+      preview: "../assets/audio/shop/sd/yujiaxue-320k.mp3",
+      price: "$4.00",
+      buy: "https://miuseshare.pocketsflow.com/6b2a2a63c53981c82446b96b"
+    }
+  ];
+
+  var list = document.getElementById("list");
+  var player = document.getElementById("player");
+  var cur = null;
+
+  function fmt(t){
+    if (!isFinite(t)) t = 0;
+    var s = Math.floor(t);
+    return "0:" + (s < 10 ? "0" + s : s);
+  }
+
+  function cardEl(tk, i){
+    var el = document.createElement("article");
+    el.className = "card";
+    el.innerHTML =
+      '<header class="chd">' +
+        '<div class="ccover"><img src="' + tk.cover + '" alt="' + tk.en + ' cover" loading="lazy"></div>' +
+        '<div><div class="an">' + tk.en + '</div>' +
+          '<div class="asub">' + tk.album + '</div></div>' +
+      '</header>' +
+      '<div class="spec">' + tk.len + ' · ' + tk.spec + '</div>' +
+      '<div class="prev">' +
+        '<button class="pbtn" type="button" data-k="' + i + '" aria-label="试听 20 秒前奏">' +
+          '<svg class="ic-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6L19 12z"/></svg>' +
+          '<svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>' +
+        '</button>' +
+        '<div class="bar"><i></i></div>' +
+        '<span class="ptime">0:00 / 0:20</span>' +
+      '</div>' +
+      '<div class="buyrow">' +
+        '<span class="price">' + tk.price + '<span>USD</span></span>' +
+        '<a class="buy" href="' + tk.buy + '" target="_blank" rel="noopener">Buy · ' + tk.price +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg>' +
+        '</a>' +
+      '</div>';
+    return el;
+  }
+
+  TRACKS.forEach(function(tk, i){ list.appendChild(cardEl(tk, i)); });
+
+  function reset(btn){
+    if (!btn) return;
+    btn.classList.remove("playing");
+    var bar = btn.parentNode.querySelector(".bar i");
+    var tm = btn.parentNode.querySelector(".ptime");
+    if (bar) bar.style.width = "0%";
+    if (tm) tm.textContent = "0:00 / 0:20";
+  }
+
+  list.addEventListener("click", function(e){
+    var btn = e.target.closest(".pbtn");
+    if (!btn) return;
+    var k = btn.dataset.k;
+
+    if (cur === btn && !player.paused){
+      player.pause();
+      btn.classList.remove("playing");
+      return;
+    }
+    if (cur && cur !== btn) reset(cur);
+    cur = btn;
+
+    var src = TRACKS[k].preview;
+    if (player.getAttribute("src") !== src){
+      player.setAttribute("src", src);
+      player.load();
+    }
+    player.play().then(function(){
+      btn.classList.add("playing");
+    }).catch(function(){
+      btn.classList.remove("playing");
+    });
+  });
+
+  player.addEventListener("timeupdate", function(){
+    if (!cur) return;
+    var bar = cur.parentNode.querySelector(".bar i");
+    var tm = cur.parentNode.querySelector(".ptime");
+    var d = player.duration || 20;
+    if (bar) bar.style.width = Math.min(100, player.currentTime / d * 100) + "%";
+    if (tm) tm.textContent = fmt(player.currentTime) + " / " + fmt(d);
+  });
+
+  player.addEventListener("ended", function(){
+    reset(cur);
+    cur = null;
+  });
+})();
+</script>
+</body>
+</html>
