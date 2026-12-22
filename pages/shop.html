@@ -40,11 +40,11 @@ body{
 .hd h1{font-size:clamp(1.5rem,5.4vw,1.8rem);font-weight:800;letter-spacing:-.02em;line-height:1.1;color:#1f2733}
 .hd .tag{flex:0 0 auto;display:block;background:none;border:0;padding:0;line-height:0}
 .hd .tag svg{width:34px;height:34px;display:block}
-.hd .sub{margin-top:7px;font-size:.87rem;color:#5c6a7a;line-height:1.5}
+.hd .sub{margin-top:7px;font-size:.87rem;color:#3E4A5C;line-height:1.5}
 .hd .sub b{font-weight:600;color:#2563EB}
-.hd .sub.cn{font-size:.79rem;color:#AAB4C2;margin-top:2px}
-.hd p{font-size:.77rem;color:#8A99AF;line-height:1.55}
-.hd p.en{font-size:.79rem;color:#7d8899;margin-top:6px}
+.hd .sub.cn{font-size:.79rem;color:#56657A;margin-top:2px}
+.hd p{font-size:.77rem;color:#56657A;line-height:1.55}
+.hd p.en{font-size:.79rem;color:#56657A;margin-top:6px}
 
 /* 单曲卡 */
 .card{background:#fff;border:1px solid #E1E6EE;border-radius:16px;padding:12px}
@@ -52,8 +52,8 @@ body{
 .ccover{width:84px;aspect-ratio:1/1;border-radius:9px;overflow:hidden;background:#E7ECF3}
 .ccover img{width:100%;height:100%;object-fit:cover;display:block}
 .an{font-size:1.14rem;font-weight:800;letter-spacing:.01em;color:#1f2733;line-height:1.2}
-.asub{font-size:.72rem;color:#8A99AF;line-height:1.5;margin-top:3px}
-.spec{font-size:.72rem;color:#8A99AF;line-height:1.45;font-variant-numeric:tabular-nums;margin-top:10px}
+.asub{font-size:.72rem;color:#56657A;line-height:1.5;margin-top:3px}
+.spec{font-size:.72rem;color:#56657A;line-height:1.45;font-variant-numeric:tabular-nums;margin-top:10px}
 
 .prev{display:flex;align-items:center;gap:9px;margin-top:9px}
 .pbtn{
@@ -68,11 +68,11 @@ body{
 .pbtn.playing .ic-pause{display:block}
 .bar{flex:1 1 auto;height:3px;background:#E7ECF3;border-radius:999px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:#2563EB;border-radius:999px;transition:width .12s linear}
-.ptime{flex:0 0 auto;font-size:.67rem;color:#AAB4C2;font-variant-numeric:tabular-nums}
+.ptime{flex:0 0 auto;font-size:.67rem;color:#6E7C8E;font-variant-numeric:tabular-nums}
 
 .buyrow{display:flex;align-items:center;gap:10px;margin-top:10px}
 .price{font-size:.9rem;font-weight:700;color:#1f2733;font-variant-numeric:tabular-nums}
-.price span{font-size:.65rem;font-weight:600;color:#AAB4C2;margin-left:3px}
+.price span{font-size:.65rem;font-weight:600;color:#6E7C8E;margin-left:3px}
 .buy{
   margin-left:auto;display:inline-flex;align-items:center;gap:6px;
   padding:8px 13px;border-radius:9px;background:#2563EB;color:#fff;text-decoration:none;
@@ -87,8 +87,8 @@ body{
 .how summary::-webkit-details-marker{display:none}
 .how summary .st{font-size:.86rem;font-weight:700;color:#1f2733;letter-spacing:.01em}
 .how summary .rt{display:flex;align-items:center;gap:6px;flex:0 0 auto}
-.how summary .hint{font-size:.66rem;color:#AAB4C2}
-.how summary .chev{width:15px;height:15px;color:#8A99AF;transition:transform .18s ease}
+.how summary .hint{font-size:.66rem;color:#6E7C8E}
+.how summary .chev{width:15px;height:15px;color:#6E7C8E;transition:transform .18s ease}
 .how[open] summary .chev{transform:rotate(180deg)}
 .how[open]{padding-bottom:16px}
 .how ol{list-style:none;display:flex;flex-direction:column;gap:9px;margin-top:10px}
@@ -96,21 +96,21 @@ body{
 .how .num{flex:0 0 auto;width:17px;height:17px;border-radius:50%;background:#EFF4FD;color:#2563EB;
   font-size:.68rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
 .how .tx{min-width:0}
-.how .tx .en{font-size:.76rem;color:#5c6a7a;line-height:1.55}
-.how .tx .cn{font-size:.71rem;color:#AAB4C2;line-height:1.55;margin-top:1px}
-.how .pay{font-size:.72rem;color:#8A99AF;margin-top:9px}
-.how .pay b{font-weight:600;color:#5c6a7a}
+.how .tx .en{font-size:.76rem;color:#3E4A5C;line-height:1.55}
+.how .tx .cn{font-size:.71rem;color:#56657A;line-height:1.55;margin-top:1px}
+.how .pay{font-size:.72rem;color:#56657A;margin-top:9px}
+.how .pay b{font-weight:600;color:#3E4A5C}
 
 /* 问答卡 */
-.faq summary .hint{font-size:.66rem;color:#AAB4C2}
+.faq summary .hint{font-size:.66rem;color:#6E7C8E}
 .faq dl{display:flex;flex-direction:column;gap:11px;margin-top:11px}
 .faq dt{font-size:.79rem;font-weight:700;color:#2b3441;line-height:1.45}
 .faq dd{margin:2px 0 0}
-.faq dd .en{font-size:.75rem;color:#5c6a7a;line-height:1.55}
-.faq dd .cn{font-size:.71rem;color:#AAB4C2;line-height:1.55;margin-top:1px}
-.faq .note{font-size:.71rem;color:#8A99AF;line-height:1.55;margin-top:12px;padding-top:11px;border-top:1px solid #EDF1F6}
+.faq dd .en{font-size:.75rem;color:#3E4A5C;line-height:1.55}
+.faq dd .cn{font-size:.71rem;color:#56657A;line-height:1.55;margin-top:1px}
+.faq .note{font-size:.71rem;color:#56657A;line-height:1.55;margin-top:12px;padding-top:11px;border-top:1px solid #EDF1F6}
 .faq + .faq{margin-top:-2px}
-.faq .note b{font-weight:600;color:#5c6a7a}
+.faq .note b{font-weight:600;color:#3E4A5C}
 
 /* 返回卡 */
 .backrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
@@ -120,7 +120,7 @@ body{
   text-decoration:none;color:#2b3441;
 }
 .back-card .n{display:block;font-size:.82rem;white-space:nowrap}
-.back-card .s{display:block;font-size:.69rem;color:#AAB4C2;margin-top:1px;white-space:nowrap}
+.back-card .s{display:block;font-size:.69rem;color:#6E7C8E;margin-top:1px;white-space:nowrap}
 .back-card .ar{color:#2563EB;font-size:.95rem}
 
 /* 桌面：两列放四张卡，卡内曲目行横向排布 */
