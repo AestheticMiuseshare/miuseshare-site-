@@ -636,7 +636,7 @@ def verify(tracks: list[dict]) -> None:
         ("JSON-LD 曲目数", page.count('"MusicRecording"') == len(tracks)),
         ("RSS item 数", feed.count("<item>") == len(tracks)),
         ("RSS guid 数与唯一性", feed.count("<guid ") == len(tracks) and
-         len(re.findall(r"<guid[^>]*>(.*?)</guid>", feed)) == len(set(re.findall(r"<guid[^>]*>(.*?)</guid>", feed))),
+         len(re.findall(r"<guid[^>]*>(.*?)</guid>", feed)) == len(set(re.findall(r"<guid[^>]*>(.*?)</guid>", feed)))),
         ("RSS pubDate 数", feed.count("<pubDate>") == len(tracks)),
         ("llms 站点标题", llms.startswith("# ")),
         ("llms 摘要", llms.count("\n> ") >= 1),
