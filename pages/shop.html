@@ -1,4 +1,4 @@
-<!-- 版本 2026-12-24 14:56 · 直售页 v7.3 · TRACKS 增至 12 首（加 Dawn / Dew / Ease / Pea Flower）；分享卡片描述 Eight→Twelve；其余同 v7.2 -->
+<!-- 版本 2026-12-25 14:14 · 直售页 v7.7 · 目录四入口改为歌曲目录、音乐游记图、平台目录、返回主页；入口中文字色调深至 #666666（同主页副标题）、字号 0.7rem；其余同 v7.6 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -38,8 +38,6 @@ body{
 .hd{margin-bottom:14px}
 .hrow{display:flex;align-items:center;justify-content:flex-start;gap:12px}
 .hd h1{font-size:clamp(1.5rem,5.4vw,1.8rem);font-weight:800;letter-spacing:-.02em;line-height:1.1;color:#1f2733}
-.hd .tag{flex:0 0 auto;display:block;background:none;border:0;padding:0;line-height:0}
-.hd .tag svg{width:34px;height:34px;display:block}
 .hd .sub{margin-top:7px;font-size:.87rem;color:#3E4A5C;line-height:1.5}
 .hd .sub b{font-weight:600;color:#2563EB}
 .hd .sub.cn{font-size:.79rem;color:#56657A;margin-top:2px}
@@ -139,6 +137,66 @@ body{
   .wrap{max-width:1120px}
 }
 
+/* ===== 目录抽屉（蝴蝶开关） ===== */
+.fbt{
+  position:fixed;right:calc(10px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));
+  z-index:30;width:44px;height:44px;display:grid;place-items:center;padding:0;cursor:pointer;
+  background:rgba(255,255,255,.94);border:1px solid #D0DAE8;border-radius:50%;
+  box-shadow:0 3px 12px rgba(31,39,51,.16);-webkit-tap-highlight-color:transparent;
+  transition:box-shadow .2s ease,background .2s ease;
+}
+.fbt:active{background:#EEF3FA}
+.fbt svg{width:24px;height:24px;display:block}
+.tof{
+  position:fixed;right:calc(10px + env(safe-area-inset-right));bottom:calc(70px + env(safe-area-inset-bottom));
+  z-index:30;width:44px;height:44px;display:grid;place-items:center;padding:0;cursor:pointer;
+  background:rgba(255,255,255,.94);border:1px solid #D0DAE8;border-radius:50%;
+  box-shadow:0 3px 12px rgba(31,39,51,.16);color:#3E4A5C;
+  opacity:1;pointer-events:auto;transform:none;
+  transition:opacity .22s ease,transform .22s ease;
+}
+.tof svg{width:20px;height:20px;display:block}
+/* 电脑端：两枚圆钮横排，贴在右侧垂直正中 */
+@media (pointer:fine) and (hover:hover) and (min-width:768px) and (min-height:600px) and (min-aspect-ratio:1/2){
+  .fbt{top:50%;bottom:auto;right:calc(62px + env(safe-area-inset-right));transform:translateY(-50%)}
+  .tof{top:50%;bottom:auto;right:calc(10px + env(safe-area-inset-right));transform:translateY(-50%)}
+}
+@media (prefers-reduced-motion: reduce){.fbt,.tof{transition:none}}
+.dwb{position:fixed;inset:0;z-index:35;background:rgba(23,32,44,.34);opacity:0;pointer-events:none;transition:opacity .24s ease}
+.dwb.on{opacity:1;pointer-events:auto}
+.dw{
+  position:fixed;top:0;right:0;bottom:0;width:min(84vw,320px);z-index:40;
+  background:#fff;border-left:1px solid #E1E6EE;box-shadow:-12px 0 34px rgba(31,39,51,.14);
+  transform:translateX(100%);transition:transform .28s cubic-bezier(.22,.8,.26,1);
+  display:flex;flex-direction:column;overflow:hidden;will-change:transform;
+  padding:calc(14px + env(safe-area-inset-top)) 0 calc(12px + env(safe-area-inset-bottom));
+}
+.dw.open{transform:translateX(0)}
+.dwh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 16px 12px;border-bottom:1px solid #EDF1F6}
+.dwh .t{font-size:.95rem;font-weight:800;color:#1f2733;line-height:1.2}
+.dwh .t em{display:block;font-style:normal;font-size:.68rem;font-weight:500;color:#8b96a6;margin-top:3px;letter-spacing:.02em}
+.dwc{flex:0 0 auto;width:32px;height:32px;padding:0;border:1px solid #DFE5EE;background:#fff;border-radius:50%;color:#3E4A5C;font-size:17px;line-height:1;cursor:pointer}
+.dwnav{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:11px 14px 11px;border-bottom:1px solid #EDF1F6}
+.dwnav a{display:block;text-decoration:none;border:1px solid #E1E6EE;background:#F7F9FC;border-radius:9px;padding:7px 8px;line-height:1.15;text-align:center}
+.dwnav a b{display:block;font-size:.76rem;font-weight:700;color:#25303f;letter-spacing:.01em}
+.dwnav a span{display:block;font-size:.7rem;color:#666666;margin-top:3px}
+.dwnav a:active{background:#EDF3FB}
+.dwnav a:active{background:#EEF3FA}
+.dws{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:4px 0 10px}
+.gcard{display:flex;align-items:center;gap:10px;margin:12px 14px 6px;padding:9px 11px;background:#F4F7FC;border:1px solid #E3EAF6;border-radius:11px}
+.gcard img{width:34px;height:34px;border-radius:8px;object-fit:cover;flex:0 0 auto;display:block;background:#E7ECF3}
+.gcard .gn{font-size:.85rem;font-weight:800;color:#1f2733;line-height:1.2}
+.gcard .gc{font-size:.67rem;color:#7b8798;margin-top:2px;letter-spacing:.02em}
+.itd{display:flex;align-items:center;gap:10px;padding:8px 14px 8px 18px;cursor:pointer}
+.itd:active,.itd.cur{background:#F2F6FC}
+.itd .cp{flex:0 0 auto;width:26px;height:26px;border-radius:6px;object-fit:cover;background:#E7ECF3;display:block}
+.itd .n{flex:1;min-width:0;font-size:.85rem;font-weight:600;color:#25303f;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.itd .l{flex:0 0 auto;font-size:.72rem;color:#8b96a6;font-variant-numeric:tabular-nums}
+.card{transition:box-shadow .3s ease;scroll-margin-top:14px}
+.card.hl{box-shadow:0 0 0 2px rgba(37,99,235,.5)}
+body.dwopen{overflow:hidden}
+@media (prefers-reduced-motion: reduce){.dw,.dwb{transition:none}.card{transition:none}}
+
 </style>
 <script type="application/ld+json">
 {
@@ -201,32 +259,12 @@ body{
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "edcbce576d504bb8bd4a30b8d9b3335d"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body>
+
 <div class="wrap">
 
   <header class="hd">
     <div class="hrow">
       <h1>Direct Purchase</h1>
-      <span class="tag" aria-hidden="true">
-        <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-          <defs><style>
-            .tg-lw{transform-origin:24px 19px;animation:tg-lw .6s ease-in-out infinite alternate}
-            .tg-rw{transform-origin:24px 19px;animation:tg-rw .6s ease-in-out infinite alternate}
-            .tg-ld{transform-origin:24px 26px;animation:tg-ld .68s ease-in-out infinite alternate}
-            .tg-rd{transform-origin:24px 26px;animation:tg-rd .68s ease-in-out infinite alternate}
-            @keyframes tg-lw{from{transform:rotate(0deg)}to{transform:rotate(-12deg)}}
-            @keyframes tg-rw{from{transform:rotate(0deg)}to{transform:rotate(12deg)}}
-            @keyframes tg-ld{from{transform:rotate(0deg)}to{transform:rotate(-9deg)}}
-            @keyframes tg-rd{from{transform:rotate(0deg)}to{transform:rotate(9deg)}}
-          </style></defs>
-          <path class="tg-lw" d="M24 17 C16 8 8 4 4 12 C2 20 8 27 14 26 C19 25 22 22 24 19 Z" fill="#2299ff" stroke="#084488" stroke-width="0.9"/>
-          <path class="tg-rw" d="M24 17 C32 8 40 4 44 12 C46 20 40 27 34 26 C29 25 26 22 24 19 Z" fill="#2299ff" stroke="#084488" stroke-width="0.9"/>
-          <path class="tg-ld" d="M24 26 C17 34 11 37 9 33 C8 29 15 25 20 24 C22 24 23 25 24 26 Z" fill="#1177dd" stroke="#084488" stroke-width="0.9"/>
-          <path class="tg-rd" d="M24 26 C31 34 37 37 39 33 C40 29 33 25 28 24 C26 24 25 25 24 26 Z" fill="#1177dd" stroke="#084488" stroke-width="0.9"/>
-          <path d="M24 13 L24 34" stroke="#083366" stroke-width="1.2" stroke-linecap="round"/>
-          <path d="M24 13 C20 8 17 7 15 9" stroke="#083366" stroke-width="0.7" fill="none" stroke-linecap="round"/>
-          <path d="M24 13 C28 8 31 7 33 9" stroke="#083366" stroke-width="0.7" fill="none" stroke-linecap="round"/>
-        </svg>
-      </span>
     </div>
     <div class="sub"><b>Instrumental works, sold as 32-bit float WAV files</b></div>
     <div class="sub cn">纯音乐作品 · 32-bit float WAV；付款后凭下载链接获取曲目音频</div>
@@ -357,6 +395,47 @@ body{
 
 </div>
 
+
+<button class="fbt" id="fbtf" type="button" aria-label="打开目录 · Open catalog" aria-expanded="false" aria-controls="dw">
+  <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs><style>
+      .fb-lw{transform-origin:24px 19px;animation:fb-lw .58s ease-in-out infinite alternate}
+      .fb-rw{transform-origin:24px 19px;animation:fb-rw .58s ease-in-out infinite alternate}
+      .fb-ld{transform-origin:24px 26px;animation:fb-ld .64s ease-in-out infinite alternate}
+      .fb-rd{transform-origin:24px 26px;animation:fb-rd .64s ease-in-out infinite alternate}
+      @keyframes fb-lw{from{transform:rotate(0deg)}to{transform:rotate(-14deg)}}
+      @keyframes fb-rw{from{transform:rotate(0deg)}to{transform:rotate(14deg)}}
+      @keyframes fb-ld{from{transform:rotate(0deg)}to{transform:rotate(-10deg)}}
+      @keyframes fb-rd{from{transform:rotate(0deg)}to{transform:rotate(10deg)}}
+      @media (prefers-reduced-motion: reduce){.fb-lw,.fb-rw,.fb-ld,.fb-rd{animation:none}}
+    </style></defs>
+    <path class="fb-lw" d="M24 17 C16 8 8 4 4 12 C2 20 8 27 14 26 C19 25 22 22 24 19 Z" fill="#2299ff" stroke="#084488" stroke-width="0.9"/>
+    <path class="fb-rw" d="M24 17 C32 8 40 4 44 12 C46 20 40 27 34 26 C29 25 26 22 24 19 Z" fill="#2299ff" stroke="#084488" stroke-width="0.9"/>
+    <path class="fb-ld" d="M24 26 C17 34 11 37 9 33 C8 29 15 25 20 24 C22 24 23 25 24 26 Z" fill="#1177dd" stroke="#084488" stroke-width="0.9"/>
+    <path class="fb-rd" d="M24 26 C31 34 37 37 39 33 C40 29 33 25 28 24 C26 24 25 25 24 26 Z" fill="#1177dd" stroke="#084488" stroke-width="0.9"/>
+    <path d="M24 13 L24 34" stroke="#083366" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M24 13 C20 8 17 7 15 9" stroke="#083366" stroke-width="0.7" fill="none" stroke-linecap="round"/>
+    <path d="M24 13 C28 8 31 7 33 9" stroke="#083366" stroke-width="0.7" fill="none" stroke-linecap="round"/>
+  </svg>
+</button>
+<button class="tof" id="tof" type="button" aria-label="回到顶部 · Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+</button>
+<div class="dwb" id="dwb" hidden aria-hidden="true"></div>
+<aside class="dw" id="dw" aria-hidden="true" aria-label="曲目目录">
+  <div class="dwh">
+    <div class="t">Catalog · 目录<em>Tracks &amp; pages · 曲目与入口</em></div>
+    <button class="dwc" id="dwc" type="button" aria-label="关闭目录">×</button>
+  </div>
+  <nav class="dwnav" aria-label="页面入口">
+    <a href="songlist.html"><b>Song catalog</b><span>歌曲目录</span></a>
+    <a href="atlas.html"><b>Travel Atlas</b><span>音乐游记图</span></a>
+    <a href="catalog.html"><b>Platforms</b><span>平台目录</span></a>
+    <a href="../index.html"><b>Back to home</b><span>返回主页</span></a>
+  </nav>
+  <div class="dws" id="dws"></div>
+</aside>
+
 <audio id="player" preload="none"></audio>
 <script>
 (function(){
@@ -364,6 +443,7 @@ body{
     {
       en: "Twin Butterflies",
       album: "Instrumental · 纯音乐",
+      alb: "Twin Butterflies · 双蝶",
       cover: "../assets/images/shop/sd/shuangdie.jpg",
       len: "2:24",
       spec: "32-bit float / 48 kHz WAV · Stereo",
@@ -374,6 +454,7 @@ body{
     {
       en: "Reflection",
       album: "Instrumental · 纯音乐",
+      alb: "Twin Butterflies · 双蝶",
       cover: "../assets/images/shop/sd/reflection.jpg",
       len: "3:03",
       spec: "32-bit float / 48 kHz WAV · Stereo",
@@ -384,6 +465,7 @@ body{
     {
       en: "Melting Snow",
       album: "Instrumental · 纯音乐",
+      alb: "Twin Butterflies · 双蝶",
       cover: "../assets/images/shop/sd/meltingsnow.jpg",
       len: "3:33",
       spec: "32-bit float / 88.2 kHz WAV · Stereo",
@@ -394,6 +476,7 @@ body{
     {
       en: "Sleet",
       album: "Instrumental · 纯音乐",
+      alb: "Twin Butterflies · 双蝶",
       cover: "../assets/images/shop/sd/sleet.jpg",
       len: "2:58",
       spec: "32-bit float / 88.2 kHz WAV · Stereo",
@@ -404,6 +487,7 @@ body{
     {
       en: "Frost",
       album: "Instrumental · 纯音乐",
+      alb: "Twin Butterflies · 双蝶",
       cover: "../assets/images/shop/sd/frost.jpg",
       len: "2:25",
       spec: "32-bit float / 88.2 kHz WAV · Stereo",
@@ -414,6 +498,7 @@ body{
     {
       en: "Seesaw",
       album: "Instrumental · 纯音乐",
+      alb: "Twin Butterflies · 双蝶",
       cover: "../assets/images/shop/sd/seesaw.jpg",
       len: "3:00",
       spec: "32-bit float / 88.2 kHz WAV · Stereo",
@@ -424,6 +509,7 @@ body{
     {
       en: "Autumn Sun",
       album: "Instrumental · 纯音乐",
+      alb: "Twin Butterflies · 双蝶",
       cover: "../assets/images/shop/sd/autumnsun.jpg",
       len: "3:23",
       spec: "32-bit float / 88.2 kHz WAV · Stereo",
@@ -434,6 +520,7 @@ body{
     {
       en: "After the Rain",
       album: "Instrumental · 纯音乐",
+      alb: "Twin Butterflies · 双蝶",
       cover: "../assets/images/shop/sd/yuhouyangguang.jpg",
       len: "2:33",
       spec: "32-bit float / 88.2 kHz WAV · Stereo",
@@ -444,6 +531,7 @@ body{
     {
       en: "Dawn",
       album: "Instrumental · 纯音乐",
+      alb: "Twin Butterflies · 双蝶",
       cover: "../assets/images/shop/sd/dawn.jpg",
       len: "2:03",
       spec: "32-bit float / 88.2 kHz WAV · Stereo",
@@ -454,6 +542,7 @@ body{
     {
       en: "Dew",
       album: "Instrumental · 纯音乐",
+      alb: "Twin Butterflies · 双蝶",
       cover: "../assets/images/shop/sd/dew.jpg",
       len: "3:13",
       spec: "32-bit float / 88.2 kHz WAV · Stereo",
@@ -464,6 +553,7 @@ body{
     {
       en: "Ease",
       album: "Instrumental · 纯音乐",
+      alb: "Twin Butterflies · 双蝶",
       cover: "../assets/images/shop/sd/ease.jpg",
       len: "2:53",
       spec: "32-bit float / 88.2 kHz WAV · Stereo",
@@ -474,6 +564,7 @@ body{
     {
       en: "Pea Flower",
       album: "Instrumental · 纯音乐",
+      alb: "Twin Butterflies · 双蝶",
       cover: "../assets/images/shop/sd/peaflower.jpg",
       len: "3:14",
       spec: "32-bit float / 88.2 kHz WAV · Stereo",
@@ -568,6 +659,81 @@ body{
   player.addEventListener("ended", function(){
     reset(cur);
     cur = null;
+  });
+  /* ===== 目录抽屉 ===== */
+  var fbtf = document.getElementById("fbtf"),
+      tof  = document.getElementById("tof"),
+      dw   = document.getElementById("dw"),
+      dwb = document.getElementById("dwb"),
+      dwc = document.getElementById("dwc"),
+      dws = document.getElementById("dws");
+
+  var groups = {}, gorder = [];
+  for (var g = 0; g < TRACKS.length; g++){
+    var gk = TRACKS[g].alb || TRACKS[g].album || "Instrumental · 纯音乐";
+    if (!groups[gk]){ groups[gk] = []; gorder.push(gk); }
+    groups[gk].push(g);
+  }
+  gorder.forEach(function(k){
+    var gh = document.createElement("div");
+    gh.className = "gcard";
+    gh.innerHTML = '<img src="' + TRACKS[groups[k][0]].cover + '" alt="" loading="lazy">' +
+      '<div><div class="gn">' + k + '</div>' +
+      '<div class="gc">' + groups[k].length + ' tracks · ' + groups[k].length + ' 首</div></div>';
+    dws.appendChild(gh);
+    groups[k].forEach(function(i){
+      var it = document.createElement("div");
+      it.className = "itd";
+      it.setAttribute("data-i", String(i));
+      it.innerHTML = '<img class="cp" src="' + TRACKS[i].cover + '" alt="" loading="lazy">' +
+        '<span class="n">' + TRACKS[i].en + '</span>' +
+        '<span class="l">' + TRACKS[i].len + '</span>';
+      dws.appendChild(it);
+    });
+  });
+
+  function openDw(){
+    dwb.hidden = false;
+    requestAnimationFrame(function(){ dwb.classList.add("on"); });
+    dw.classList.add("open");
+    dw.setAttribute("aria-hidden", "false");
+    fbtf.setAttribute("aria-expanded", "true");
+    document.body.classList.add("dwopen");
+  }
+  function closeDw(){
+    dw.classList.remove("open");
+    dwb.classList.remove("on");
+    dw.setAttribute("aria-hidden", "true");
+    fbtf.setAttribute("aria-expanded", "false");
+    document.body.classList.remove("dwopen");
+    setTimeout(function(){ if (!dwb.classList.contains("on")) dwb.hidden = true; }, 260);
+  }
+  function toggleDw(){ if (dw.classList.contains("open")) closeDw(); else openDw(); }
+  fbtf.addEventListener("click", toggleDw);
+
+  tof.addEventListener("click", function(){
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  dwc.addEventListener("click", closeDw);
+  dwb.addEventListener("click", closeDw);
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && dw.classList.contains("open")) closeDw();
+  });
+
+  dws.addEventListener("click", function(e){
+    var it = e.target.closest(".itd");
+    if (!it) return;
+    var i = Number(it.getAttribute("data-i"));
+    var card = list.children[i];
+    closeDw();
+    Array.prototype.forEach.call(dws.querySelectorAll(".itd.cur"), function(el){ el.classList.remove("cur"); });
+    it.classList.add("cur");
+    if (!card) return;
+    card.scrollIntoView({ behavior: "smooth", block: "start" });
+    card.classList.add("hl");
+    setTimeout(function(){ card.classList.remove("hl"); }, 1600);
+    var btn = card.querySelector(".pbtn");
+    if (btn && !(cur === btn && !player.paused)) btn.click();
   });
 })();
 </script>
