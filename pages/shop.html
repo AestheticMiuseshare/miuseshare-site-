@@ -1,4 +1,4 @@
-<!-- 版本 2026-12-25 14:14 · 直售页 v7.7 · 目录四入口改为歌曲目录、音乐游记图、平台目录、返回主页；入口中文字色调深至 #666666（同主页副标题）、字号 0.7rem；其余同 v7.6 -->
+<!-- 版本 2026-12-26 12:48 · 直售页 v7.8 · 新增平台案例框（Pocketsflow：数字艺术品全球卖、全球收款、带推荐码注册卡片、要点式 AEO 结构，并入 FAQ 共 15 问），常开显示白底框，位于 How it works 之前；标题蓝字加粗可换行不溢出；页头中英介绍各并为一行、深灰 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -39,7 +39,7 @@ body{
 .hrow{display:flex;align-items:center;justify-content:flex-start;gap:12px}
 .hd h1{font-size:clamp(1.5rem,5.4vw,1.8rem);font-weight:800;letter-spacing:-.02em;line-height:1.1;color:#1f2733}
 .hd .sub{margin-top:7px;font-size:.87rem;color:#3E4A5C;line-height:1.5}
-.hd .sub b{font-weight:600;color:#2563EB}
+.hd .sub b{font-weight:600;color:#3E4A5C}
 .hd .sub.cn{font-size:.79rem;color:#56657A;margin-top:2px}
 .hd p{font-size:.77rem;color:#56657A;line-height:1.55}
 .hd p.en{font-size:.79rem;color:#56657A;margin-top:6px}
@@ -81,6 +81,32 @@ body{
 
 /* 顶部说明卡 */
 .how{background:#fff;border:1px solid #E1E6EE;border-radius:16px;padding:16px 16px;margin-bottom:12px}
+/* 案例块（给数字艺术创作者的平台介绍） */
+.case{background:#fff;border:1px solid #E1E6EE;border-radius:16px;padding:14px 16px 13px;margin-bottom:12px}
+.case .ct b{display:block;font-size:.9rem;font-weight:700;color:#2563EB;letter-spacing:-.01em;line-height:1.35;overflow-wrap:anywhere}
+.case .ct b .cnb{color:#2563EB}
+.case .ct em{display:block;font-style:normal;font-size:.71rem;color:#4f4f4f;margin-top:2px}
+.case p{margin:7px 0 0;line-height:1.56}
+.case p.en{font-size:.79rem;font-weight:600;color:#25303f;letter-spacing:-.005em}
+.case p.cn{font-size:.77rem;font-weight:500;color:#4f4f4f;margin-top:3px}
+.case ol{list-style:none;margin:9px 0 0;padding:0;display:grid;gap:5px}
+.case li{display:flex;gap:7px;align-items:flex-start}
+.case li span.n{flex:0 0 auto;width:17px;height:17px;border-radius:50%;background:#EAF2FF;color:#2563EB;font-size:.68rem;font-weight:700;display:grid;place-items:center;margin-top:2px}
+.case li div{font-size:.77rem;font-weight:600;color:#25303f;line-height:1.5}
+.case li div i{font-style:normal;display:block;font-size:.75rem;font-weight:500;color:#4f4f4f}
+.case .cta{position:relative;display:flex;align-items:center;justify-content:center;margin-top:11px;background:#2563EB;color:#fff;text-decoration:none;border-radius:11px;padding:11px 13px;box-shadow:0 2px 8px rgba(37,99,235,.22)}
+.case .cta b{text-align:center;padding:0 26px;line-height:1.3}
+.case .cta b span{display:block}
+.case .cta b span:first-child{font-size:.83rem;font-weight:700}
+.case .cta b span:last-child{font-size:.79rem;font-weight:600;margin-top:2px}
+.case .cta svg{position:absolute;right:13px;top:50%;transform:translateY(-50%);width:14px;height:14px}
+.case .ctanote{margin-top:8px;font-size:.71rem;color:#4f4f4f;line-height:1.5}
+.case .ctanote b{color:#25303f;font-weight:700}
+.case .foot{margin-top:10px;padding-top:9px;border-top:1px solid #EDF1F6;font-size:.73rem;color:#666;line-height:1.5}
+.case .fq{display:grid;gap:5px;margin-top:10px}
+.case .fq div{display:flex;gap:8px;align-items:baseline}
+.case .fq b{flex:0 0 96px;font-size:.76rem;font-weight:700;color:#25303f}
+.case .fq span{font-size:.76rem;font-weight:500;color:#4f4f4f;line-height:1.5}
 .how summary{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent;min-height:24px}
 .how summary::-webkit-details-marker{display:none}
 .how summary .st{font-size:.86rem;font-weight:700;color:#1f2733;letter-spacing:.01em}
@@ -200,60 +226,130 @@ body.dwopen{overflow:hidden}
 </style>
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Is this the original file, or an upscaled MP3?",
-      "acceptedAnswer": {"@type": "Answer", "text": "It is the file as it came out of the session: 32-bit float, stereo, at the sample rate the session was made in. Nothing is re-encoded, and no MP3 is ever converted up to WAV."}
-    },
-    {
-      "@type": "Question",
-      "name": "Which sample rate does each track come in?",
-      "acceptedAnswer": {"@type": "Answer", "text": "Twin Butterflies and Reflection are 48 kHz; the other six are 88.2 kHz. Each file keeps its own session rate instead of being resampled to one value."}
-    },
-    {
-      "@type": "Question",
-      "name": "My player will not open a 32-bit float WAV. What then?",
-      "acceptedAnswer": {"@type": "Answer", "text": "The file you download stays exactly as produced. If your player or editor cannot read 32-bit float, convert a listening copy with ffmpeg or Audacity to 24-bit or FLAC; the original stays untouched."}
-    },
-    {
-      "@type": "Question",
-      "name": "Can I listen before paying?",
-      "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every track has its opening twenty seconds as a 320 kbps MP3 on the shop page, free and without an account."}
-    },
-    {
-      "@type": "Question",
-      "name": "What arrives after payment?",
-      "acceptedAnswer": {"@type": "Answer", "text": "Directly after payment a confirmation screen appears with a Get product button; the same download link, together with the receipt, is emailed to the address you typed. A free account on that email keeps the order and download in Purchases for later."}
-    },
-    {
-      "@type": "Question",
-      "name": "Why sell from your own page instead of waiting for streams?",
-      "acceptedAnswer": {"@type": "Answer", "text": "Streaming pays per play, so a small catalogue earns almost nothing. A direct sale is one payment for one file, at a 2 percent platform fee plus card processing, with no recommendation algorithm deciding who sees it."}
-    },
-    {
-      "@type": "Question",
-      "name": "How does anyone find the page without followers?",
-      "acceptedAnswer": {"@type": "Answer", "text": "The page states the questions people actually search for, in question-and-answer form, and publishes the same answers as FAQPage structured data, so search engines and AI assistants can quote them directly instead of relying on social reposts."}
-    },
-    {
-      "@type": "Question",
-      "name": "One track per product, or the whole album in one order?",
-      "acceptedAnswer": {"@type": "Answer", "text": "One track per product at 4 US dollars. Someone who wants a single piece can buy that piece; bundling twelve tracks into one forty-dollar order shuts most listeners out."}
-    },
-    {
-      "@type": "Question",
-      "name": "What makes the audio specs believable?",
-      "acceptedAnswer": {"@type": "Answer", "text": "Bit depth, sample rate, length and file size are printed on each card, and the file you download is the one produced in the session, so a buyer can verify every number after download."}
-    },
-    {
-      "@type": "Question",
-      "name": "Does any of this matter when AI can generate endless tracks?",
-      "acceptedAnswer": {"@type": "Answer", "text": "When tracks become endless, being heard depends on claims a listener can check and answers a machine can quote, not on how many files an artist uploads."}
-    }
-  ]
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is this the original file, or an upscaled MP3?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It is the file as it came out of the session: 32-bit float, stereo, at the sample rate the session was made in. Nothing is re-encoded, and no MP3 is ever converted up to WAV."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which sample rate does each track come in?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Twin Butterflies and Reflection are 48 kHz; the other six are 88.2 kHz. Each file keeps its own session rate instead of being resampled to one value."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "My player will not open a 32-bit float WAV. What then?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The file you download stays exactly as produced. If your player or editor cannot read 32-bit float, convert a listening copy with ffmpeg or Audacity to 24-bit or FLAC; the original stays untouched."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I listen before paying?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Every track has its opening twenty seconds as a 320 kbps MP3 on the shop page, free and without an account."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What arrives after payment?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Directly after payment a confirmation screen appears with a Get product button; the same download link, together with the receipt, is emailed to the address you typed. A free account on that email keeps the order and download in Purchases for later."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why sell from your own page instead of waiting for streams?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Streaming pays per play, so a small catalogue earns almost nothing. A direct sale is one payment for one file, at a 2 percent platform fee plus card processing, with no recommendation algorithm deciding who sees it."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How does anyone find the page without followers?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The page states the questions people actually search for, in question-and-answer form, and publishes the same answers as FAQPage structured data, so search engines and AI assistants can quote them directly instead of relying on social reposts."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "One track per product, or the whole album in one order?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "One track per product at 4 US dollars. Someone who wants a single piece can buy that piece; bundling twelve tracks into one forty-dollar order shuts most listeners out."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What makes the audio specs believable?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bit depth, sample rate, length and file size are printed on each card, and the file you download is the one produced in the session, so a buyer can verify every number after download."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does any of this matter when AI can generate endless tracks?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "When tracks become endless, being heard depends on claims a listener can check and answers a machine can quote, not on how many files an artist uploads."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What can I sell on Pocketsflow?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Digital art, sold as files or as photos of the piece, from your own creator profile without building a store."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What does Pocketsflow cost?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "2% per sale plus card processing, no monthly fee, free to start."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Where can sellers get paid?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sellers in 160+ countries get paid out."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do buyers pay?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "By card, Apple Pay, Google Pay or a local payment method."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Who handles sales tax and VAT?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pocketsflow handles sales tax and VAT in 130+ countries."
+   }
+  }
+ ]
 }
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "edcbce576d504bb8bd4a30b8d9b3335d"}'></script><!-- End Cloudflare Web Analytics -->
@@ -266,11 +362,34 @@ body.dwopen{overflow:hidden}
     <div class="hrow">
       <h1>Direct Purchase</h1>
     </div>
-    <div class="sub"><b>Instrumental works, sold as 32-bit float WAV files</b></div>
-    <div class="sub cn">纯音乐作品 · 32-bit float WAV；付款后凭下载链接获取曲目音频</div>
-    <p class="en">Twenty seconds to listen, one payment to keep it.</p>
-    <p class="cn">二十秒前奏试听，付一次款；确认页或邮件里的链接，把完整 WAV 下载下来。</p>
+    <div class="sub"><b>Instrumental works, sold as 32-bit float WAV files</b> · Twenty seconds to listen, one payment to keep it.</div>
+    <div class="sub cn">纯音乐作品 · 32-bit float WAV；付款后凭下载链接获取曲目音频 · 二十秒前奏试听，付一次款；确认页或邮件里的链接，把完整 WAV 下载下来。</div>
   </header>
+
+  <section class="case" aria-labelledby="case-t">
+    <div class="ct"><b id="case-t">Sell digital art worldwide · <span class="cnb">数字艺术品可以在全球卖</span></b><em>key facts, then three steps · 先把要点说清，再走三步</em></div>
+
+    <div class="fq" id="pf-facts">
+      <div><b>What · 能卖什么</b><span>Digital art, sold as files or as photos of the piece. 数字艺术品，卖文件或作品图。</span></div>
+      <div><b>Where · 在哪儿卖</b><span>On your own creator profile, no store build needed. 在自己的创作者主页上卖，不用搭店铺。</span></div>
+      <div><b>Fees · 费用</b><span>2% per sale plus card processing, no monthly fee, free to start. 每笔 2% 加卡处理费，无月费，开店免费。</span></div>
+      <div><b>Payout · 收款</b><span>Sellers in 160+ countries get paid out. 160+ 个国家的卖家可以收款。</span></div>
+      <div><b>Buyers · 买家</b><span>Card, Apple Pay, Google Pay or a local method. 银行卡、Apple Pay、Google Pay 或本地支付方式。</span></div>
+      <div><b>Tax · 税费</b><span>Sales tax and VAT handled in 130+ countries. 130+ 个国家的税费由平台代缴。</span></div>
+    </div>
+
+    <ol>
+      <li><span class="n">1</span><div>Sign up and open a creator profile.<i>注册，开一个创作者主页。</i></div></li>
+      <li><span class="n">2</span><div>Upload the artwork, set your own price; each piece gets a payment link.<i>上传作品，自己定价，每件作品自动有一个付款链接。</i></div></li>
+      <li><span class="n">3</span><div>Put that link wherever you show your work — checkout runs on the platform.<i>把链接放到你展示作品的地方，结账在平台上完成。</i></div></li>
+    </ol>
+
+    <a class="cta" href="https://www.pocketsflow.com/?ref=PF-1k5p9jic7eca" target="_blank" rel="noopener">
+      <b><span>Sign up with this link</span><span>用这个链接注册开店</span></b>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+    </a>
+    <div class="ctanote"><b>Pocketsflow</b> · 2% per sale plus card processing, no monthly fee · 每笔 2% 加卡处理费，无月费</div>
+  </section>
 
   <details class="how">
     <summary>
