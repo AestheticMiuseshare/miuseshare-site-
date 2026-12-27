@@ -55,6 +55,7 @@ A: 至少两个地区的音乐元素融合成一首作品；这些元素包括�
 
 ## 页面 / Pages
 
+- [首页](https://aestheticmiuseshare.github.io/miuseshare-site-): Music, image and text as one art practice. 音乐、图片、文字三位一体的艺术创作；另有纯音乐单曲直售，20 秒试听，32-bit float / 48 kHz 或 88.2 kHz WAV 下载。站内问答也讲独立创作者怎么自己卖数字作品、注册一个创作者页面把数字艺术品卖到全球：费率、税费与交付流程。
 - [音乐游记图](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/atlas.html): The music on this map comes from the places marked on it.
 - [收听与平台](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/catalog.html): Miuseshare艺术欣赏渠道与社交主页链接
 - [歌曲目录](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html): Miuseshare完整歌曲目录
@@ -71,6 +72,14 @@ A: 至少两个地区的音乐元素融合成一首作品；这些元素包括�
 - [Aesthetic Dissemination Exploration](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/asad-en.html): A personal aesthetic system in three layers — perspective, framework, vocabulary mapping — and how a work travels from social platforms to streaming services, with a different version for each. Music as the example.
 - [审美体系（中文版）](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/as-cn.html): AestheticMiuseshare 审美体系中文版文章目录：审美架构定义、审美词汇影射、艺术审美见解、审美传播探索。
 - [Aesthetic System](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/as-en.html): AestheticMiuseshare aesthetic system, English version: artistic perspective, the architecture definition, aesthetic mapping and aesthetic dissemination exploration.
+
+## 站内问答 / FAQ
+
+- Q：卖数字作品起步要花多少钱？ A：起步不花钱——注册、创作者主页、上架都不收费，没有月费，也不用买域名或写代码；只在成交时扣平台费 2%、支付渠道手续费（按成本计）和每单几美分的固定小额项；没卖出去不花钱。
+- Q：海外买家的税怎么处理？ A：后台把税务处理设成由平台代收代缴之后才成立：买家所在国家有销售税或 VAT 时，结账按当地规则在售价之外另计，由平台收取并上缴，不算卖家收入；卖家自己的税务义务仍要自负。
+- Q：买家付款后怎么拿到文件？ A：付款当场在确认页就能下载，随后收到邮件，里面有商品链接与发票；买家门户会保留每次购买，随时可以重新下载，不必回头联系卖家。
+- Q：买家只买东西需要注册账号吗？ A：不需要，填邮箱和付款信息就能买；账号是可选的，用来把订单集中放进 Purchases。
+- Q：不建站、不买域名、不写代码，怎么开始？ A：注册之后就有自己的创作者主页，把文件传上去就是一个商品页，链接直接发出去就能卖。
 
 ## 曲目 / Tracks
 
