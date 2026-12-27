@@ -58,7 +58,7 @@ A: 至少两个地区的音乐元素融合成一首作品；这些元素包括�
 - [首页](https://aestheticmiuseshare.github.io/miuseshare-site-): Music, image and text as one art practice. 音乐、图片、文字三位一体的独立艺术创作与音乐游记；另售纯音乐单曲，32-bit float WAV，20 秒试听，付款后直接下载。
 - [音乐游记图](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/atlas.html): The music on this map comes from the places marked on it.
 - [收听与平台](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/catalog.html): Miuseshare 的收听与平台目录：音乐流媒体上的复调纯音乐与音乐游记曲目、社交主页的新作、音乐游记图、完整歌曲目录，以及纯音乐直购页与邮件订阅，从这里进入。
-- [歌曲目录](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html): Miuseshare完整歌曲目录
+- [歌曲目录](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html): Miuseshare 的完整歌曲目录：单曲与专辑曲目逐首列出，每首附封面、试听链接与中文标签，可按编号或曲名查找，点开就能听，也能从这一页跳去直售页购买纯音乐作品。
 - [纯音乐直售](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/shop.html): Buy instrumental WAV tracks, 32-bit float, 20-second free preview · 纯音乐单曲直售：32-bit float WAV（48／88.2 kHz），或制作时本就是 128 kbps 的 MP3，付款后直接下载，不用注册。
 - [创作者简介](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/about-cn.html): Miuseshare 创作者简介：自学吉他、钢琴、萨克斯与摄影，跨文化世界音乐创作与教学；页内附一个免费的显影视频工具，把单张照片做成十几秒短片。
 - [Creator Introduction](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/about-en.html): Miuseshare creator introduction: self-taught guitarist, pianist, saxophonist and photographer, cross-cultural world music composer and educator; the page includes a free developing-film tool that turns a single photo into a short film.
