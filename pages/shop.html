@@ -1,4 +1,4 @@
-<!-- 直售页 v7.14 · 2026-12-27 21:28 · title 62→57 宽、description 153 宽（往必应口径中间靠）；补 theme-color；正文未动 -->
+<!-- 直售页 v7.15 · 2026-12-28 00:38 · 案例卡补「重要提示 · 请自己核实平台规则」（英中两行标题＋英中两段正文）；费率税费说明从按钮下方移到按钮上方；正文其余未动 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -97,6 +97,12 @@ body{
 .case li span.n{flex:0 0 auto;width:17px;height:17px;border-radius:50%;background:#EAF2FF;color:#2563EB;font-size:.68rem;font-weight:700;display:grid;place-items:center;margin-top:2px}
 .case li div{font-size:.77rem;font-weight:600;color:#25303f;line-height:1.5}
 .case li div i{font-style:normal;display:block;font-size:.75rem;font-weight:500;color:#4f4f4f}
+.case .tip{margin:12px 0 0;padding:10px 12px;border:1px solid #CFDDFB;border-radius:10px;background:#F1F6FF;overflow-wrap:anywhere}
+.case .tip .lab{display:block;font-size:.75rem;font-weight:700;letter-spacing:.01em;color:#2563EB;line-height:1.5}
+.case .tip .lab.sub{margin-top:2px}
+.case .tip .tx{display:block;margin-top:4px;font-size:.74rem;line-height:1.6;color:#6B7789}
+.case .tip .tx .en{display:block;color:#25303f;font-weight:500}
+.case .tip .tx .cnw{display:block;margin-top:3px}
 .case .cta{position:relative;display:flex;align-items:center;justify-content:center;margin-top:11px;background:#2563EB;color:#fff;text-decoration:none;border-radius:11px;padding:11px 13px;box-shadow:0 2px 8px rgba(37,99,235,.22)}
 .case .cta b{text-align:center;padding:0 8px;line-height:1.35;font-size:.88rem;font-weight:800;letter-spacing:-.005em}
 .case .cta b span{display:inline}
@@ -277,14 +283,15 @@ body.dwopen{overflow:hidden}
       <li><span class="n">3</span><div>Put that link wherever you show your work — checkout runs on the platform.<i>把链接放到你展示作品的地方，结账在平台上完成。</i></div></li>
     </ol>
 
-    <a class="cta" href="https://www.pocketsflow.com/?ref=PF-1k5p9jic7eca" target="_blank" rel="noopener">
-      <b><span>Sign up</span> · <span>点击注册</span></b>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
-    </a>
     <div class="ctanote">
       <span class="tl"><b>Pocketsflow</b> · 2% platform fee, channel fee at cost, a few cents per order — charged only on a sale · <span class="cnw">平台费 2%、渠道手续费按成本、每单几美分，只在成交时扣</span></span>
       <span class="tl cngap">Tax, added at checkout once the platform collects and remits it · <span class="cnw">税在交由平台代收代缴后于结账另计</span></span>
     </div>
+    <a class="cta" href="https://www.pocketsflow.com/?ref=PF-1k5p9jic7eca" target="_blank" rel="noopener">
+      <b><span>Sign up</span> · <span>点击注册</span></b>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+    </a>
+    <div class="tip"><span class="lab">Important · check the platform rules yourself</span><span class="lab sub">重要提示 · 请自己核实平台规则</span><span class="tx"><span class="en">Pocketsflow's rules and fees change. Before you sell, read the few clauses that concern what you're doing: how fees are charged, how tax is handled, how money is withdrawn, and confirm them one by one for your own country. This card is a worked example, not an endorsement, and it promises nothing; the platform's own page is what counts.</span><span class="cnw">Pocketsflow 的规则和费率会调整。卖之前先读一遍与你要做的事相关的那几条，费率怎么收、税怎么处理、钱怎么提，按你所在的国家一项一项确认。这张卡是案例说明，不是平台代言，也不构成任何承诺；具体以平台页面为准。</span></span></div>
   </section>
 
   <details class="how">
