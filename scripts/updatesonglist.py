@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# UPDATESONGLIST · 2026-12-22 19:30 · PAGES 16 条（含 pages/shop.html）；SAME_AS 统一 12 条（补 substack），由脚本自动回写 index.html 与 catalog.html
+# UPDATESONGLIST · 2026-12-27 18:05 · PAGES 17 条（新增首页，含 pages/shop.html）；llms 新增「站内问答 / FAQ」5 条（费用、税、交付、买家账号、起步方式）；SAME_AS 统一 12 条，由脚本自动回写 index.html 与 catalog.html
 """
 updatesonglist.py
 数据源：pages/songscatalog.txt
@@ -33,6 +33,8 @@ TRACK_HEAD = "## 曲目 / Tracks"
 PAGES_HEAD = "## 页面 / Pages"
 # 说明文字默认值；运行时优先读取各页 <meta name="description">，这里只是读取失败时的兜底
 PAGES = [
+    ("首页", "index.html",
+     "Miuseshare 艺术网站首页：音乐游记、审美体系，以及面向独立创作者的问答——怎么注册一个创作者页面卖数字作品，费率、税费与买家怎么拿到文件。"),
     ("音乐游记图", "pages/atlas.html",
      "The music on this map comes from the places marked in it."),
     ("收听与平台", "pages/catalog.html",
@@ -40,7 +42,7 @@ PAGES = [
     ("歌曲目录", "pages/songlist.html",
      "Miuseshare完整歌曲目录"),
     ("纯音乐直售", "pages/shop.html",
-     "Miuseshare 纯音乐单曲直售：一首一份音频，每首 20 秒前奏免费试听，32-bit float / 48 kHz 或 88.2 kHz WAV；付款后凭下载链接取文件。"),
+     "Buy instrumental WAV tracks, 32-bit float, 20-second free preview · 纯音乐单曲直售：32-bit float WAV（48／88.2 kHz），或制作时本就是 128 kbps 的 MP3，付款后直接下载，不用注册。"),
     ("创作者简介", "pages/doc/about-cn.html",
      "Miuseshare 创作者简介：自学吉他、钢琴、萨克斯与摄影，跨文化世界音乐创作与教学。"),
     ("Creator Introduction", "pages/doc/about-en.html",
@@ -58,13 +60,23 @@ PAGES = [
     ("Aesthetic Mapping", "pages/doc/asys-en.html",
      "AestheticMiuseshare aesthetic vocabulary association: translate the internal concepts of this three-dimensional creative system into general descriptive vocabulary recognizable by search engines, AI and content platforms, building a semantic bridge to reach the target audience."),
     ("审美传播探索", "pages/doc/asad-cn.html",
-     "审美传播探索：依托个人审美见解、审美架构、审美词汇映射，建立互联网环境下适配音乐作品的跨平台审美分发与传播逻辑。"),
+     "审美传播探索：把个人审美体系拆成审美见解、审美架构与词汇映射三层，讲清作品怎么在社媒内容与音乐流媒体之间传播、不同平台做差异化版本，以音乐行业为实例。"),
     ("Aesthetic Dissemination Exploration", "pages/doc/asad-en.html",
-     "Aesthetic Dissemination Exploration: relying on personal artistic perspective, aesthetic framework and aesthetic vocabulary mapping to build cross-platform aesthetic distribution and communication logic for musical works on the internet."),
+     "A personal aesthetic system in three layers — perspective, framework, vocabulary mapping — and how a work travels from social platforms to streaming services, with a different version for each. Music as the example."),
     ("审美体系（中文版）", "pages/as-cn.html",
      "AestheticMiuseshare 审美体系中文版文章目录：审美架构定义、审美词汇影射、艺术审美见解、审美传播探索。"),
     ("Aesthetic System", "pages/as-en.html",
      "AestheticMiuseshare aesthetic system, English version: artistic perspective, the architecture definition, aesthetic mapping and aesthetic dissemination exploration."),
+]
+
+# 站内问答：与首页四张卡同一口径，只写确定的事实，费率与税费随平台规则变化时一起改这里
+LLMS_FAQ_HEAD = "## 站内问答 / FAQ"
+LLMS_FAQ = [
+    "Q：卖数字作品起步要花多少钱？ A：起步不花钱——注册、创作者主页、上架都不收费，没有月费，也不用买域名或写代码；只在成交时扣平台费 2%、支付渠道手续费（按成本计）和每单几美分的固定小额项；没卖出去不花钱。",
+    "Q：海外买家的税怎么处理？ A：后台把税务处理设成由平台代收代缴之后才成立：买家所在国家有销售税或 VAT 时，结账按当地规则在售价之外另计，由平台收取并上缴，不算卖家收入；卖家自己的税务义务仍要自负。",
+    "Q：买家付款后怎么拿到文件？ A：付款当场在确认页就能下载，随后收到邮件，里面有商品链接与发票；买家门户会保留每次购买，随时可以重新下载，不必回头联系卖家。",
+    "Q：买家只买东西需要注册账号吗？ A：不需要，填邮箱和付款信息就能买；账号是可选的，用来把订单集中放进 Purchases。",
+    "Q：不建站、不买域名、不写代码，怎么开始？ A：注册之后就有自己的创作者主页，把文件传上去就是一个商品页，链接直接发出去就能卖。",
 ]
 
 LLMS_TITLE = "# Miuseshare"
@@ -393,6 +405,7 @@ def sync_llms(tracks: list[dict]) -> bool:
     head = content[:idx].strip("\n")
     # 去掉上一轮写进来的页面分区，避免每次运行越叠越多
     head = re.split(r"\n## 页面 / Pages\n.*?(?=\n## |\Z)", head, flags=re.S)[0].rstrip("\n")
+    head = re.split(r"\n## 站内问答 / FAQ\n.*?(?=\n## |\Z)", head, flags=re.S)[0].rstrip("\n")
     # 相关站点由“- 名称: 地址”改为 markdown 链接“- [名称](地址)”
     head = re.sub(r"^- (.+?)\s*[:：]\s*(https?://\S+)$", r"- [\1](\2)", head, flags=re.M)
     if not head.startswith("# "):
@@ -403,10 +416,13 @@ def sync_llms(tracks: list[dict]) -> bool:
         live = page_desc(path, desc)
         if live != desc:
             drift += 1
-        pages.append(f"- [{label}]({SITE}{path}): {live}")
+        # 首页用站点根地址，避免 llms 里出现 /index.html 这种重复 URL
+        url = SITE.rstrip("/") if path == "index.html" else SITE + path
+        pages.append(f"- [{label}]({url}): {live}")
     if drift:
         print(f"  页面描述与常量不一致：{drift} 条（已按页面内容输出）")
-    head = head + "\n\n" + "\n".join(pages)
+    faq = [LLMS_FAQ_HEAD, ""] + ["- " + q for q in LLMS_FAQ]
+    head = head + "\n\n" + "\n".join(pages) + "\n\n" + "\n".join(faq)
     lines_out = [TRACK_HEAD, ""]
     for t in tracks:
         desc = []
