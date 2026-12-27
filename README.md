@@ -8,10 +8,6 @@
 
 Independent art creator's cross-cultural music and visual aesthetic project. Music presented as a series of musical travelogues, weaving music, imagery and text together.
 
-## Live
-
-- GitHub Pages: https://aestheticmiuseshare.github.io/miuseshare-site-
-
 ## Structure
 
 - `index.html` — Home entry.
