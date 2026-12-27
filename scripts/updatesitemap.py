@@ -3,7 +3,7 @@
 
 规则：
 - 扫描 index.html、pages/*.html、pages/doc/*.html、pages/songscatalog.txt；
-- 排除 google 验证码等非内容页；
+- 排除 google 验证码等非内容页，以及 pages/*.orig.html 这类备份页；
 - changefreq / priority 按页面类型分类；新增页面会自动进 sitemap，无需手改。
 """
 import subprocess
@@ -58,7 +58,7 @@ def collect():
         if doc_dir.exists():
             for p in sorted(doc_dir.glob("*.html")):
                 rels.append(str(p.relative_to(ROOT)))
-    rels = [r for r in rels if not Path(r).name.startswith("google")]
+    rels = [r for r in rels if not Path(r).name.startswith("google") and not Path(r).name.endswith(".orig.html")]
 
     def key(r):
         if r == "index.html":
