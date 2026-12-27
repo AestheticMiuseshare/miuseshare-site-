@@ -62,8 +62,8 @@ A: 至少两个地区的音乐元素融合成一首作品；这些元素包括�
 - [纯音乐直售](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/shop.html): Buy instrumental WAV tracks, 32-bit float, 20-second free preview · 纯音乐单曲直售：32-bit float WAV（48／88.2 kHz 两档），付款后直接下载，不用注册账号。
 - [创作者简介](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/about-cn.html): Miuseshare 创作者简介：自学吉他、钢琴、萨克斯与摄影，跨文化世界音乐创作与教学；页内附一个免费的显影视频工具，能把单张照片做成十几秒的短片，用于作品配图。
 - [Creator Introduction](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/about-en.html): Miuseshare creator introduction: self-taught guitarist, pianist, saxophonist and photographer, a cross-cultural world music composer and educator since.
-- [个人艺术见解](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/perspective-cn.html): Miuseshare 个人艺术见解：音乐重层次协调与地域韵律，歌词承载思想与在地精神，影像诠释构图质感与情绪色彩，构建统一的三维审美体系。
-- [My Artistic Perspective](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/perspective-en.html): Miuseshare's artistic perspective: music is about coordination and regional meter; lyrics carry thought, feeling and the spirit of a place; imagery is about form, meaning and color.
+- [个人艺术见解](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/perspective-cn.html): Miuseshare 个人艺术见解：音乐重层次协调与地域韵律，歌词承载思想与在地精神，影像诠释构图质感与情绪色彩，三者合成一套统一的三维审美体系，各自承担一件事。
+- [My Artistic Perspective](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/perspective-en.html): Miuseshare's artistic perspective: music weighs coordination and regional meter, lyrics carry thought and local spirit, imagery frames texture and mood.
 - [审美架构](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/asjg-cn.html): AestheticMiuseshare 审美架构：体系定位、三大支柱与适用范围。
 - [Aesthetic Architecture](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/asjg-en.html): AestheticMiuseshare Aesthetic Architecture: system positioning, three core pillars and applicable scope.
 - [审美词汇关联](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/asys-cn.html): AestheticMiuseshare 审美词汇关联：将这套三维一体创作体系的内部概念，转换为搜索引擎、AI与内容平台可识别的通用描述词汇，建立语义桥梁对接目标受众。
