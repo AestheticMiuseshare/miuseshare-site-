@@ -70,8 +70,8 @@ A: 至少两个地区的音乐元素融合成一首作品；这些元素包括�
 - [Aesthetic Mapping](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/asys-en.html): AestheticMiuseshare aesthetic vocabulary association: translate the internal concepts of this three-dimensional creative system into general descriptive vocabulary recognizable by search engines, AI and content platforms, building a semantic bridge to reach the target audience.
 - [审美传播探索](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/asad-cn.html): 审美传播探索：把个人审美体系拆成审美见解、审美架构与词汇映射三层，讲清作品怎么在社媒内容与音乐流媒体之间传播、不同平台做差异化版本，以音乐行业为实例。
 - [Aesthetic Dissemination Exploration](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/asad-en.html): A personal aesthetic system in three layers — perspective, framework, vocabulary mapping — and how a work travels from social platforms to streaming services, with a different version for each. Music as the example.
-- [审美体系（中文版）](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/as-cn.html): AestheticMiuseshare 审美体系中文版文章目录：审美架构定义、审美词汇影射、艺术审美见解、审美传播探索。
-- [Aesthetic System](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/as-en.html): AestheticMiuseshare aesthetic system, English version: artistic perspective, the architecture definition, aesthetic mapping and aesthetic dissemination exploration.
+- [审美体系（中文版）](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/as-cn.html): AestheticMiuseshare 审美体系中文版文章目录：含审美架构定义、审美词汇影射、个人艺术审美见解与审美传播探索，各篇分别讲清这套体系怎么成立、又怎么传到别的平台。
+- [Aesthetic System](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/as-en.html): AestheticMiuseshare aesthetic system, English version: artistic perspective, architecture definition, vocabulary mapping and dissemination exploration.
 
 ## 站内问答 / FAQ
 
