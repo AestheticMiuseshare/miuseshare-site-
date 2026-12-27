@@ -1,12 +1,12 @@
 <!-- 电脑星空版 -->
-<!-- 2026-12-24 12:19 · 分享卡片 OG/Twitter 改英文在前、中文在后（og:locale en_US）；独立艺术译作 Independent Art；其余同 2026-12-19 22:05 版 -->
+<!-- 2026-12-27 14:50 · 首页新增四张面向创作者的问答卡（英文/中文 × 案例/注册，含平台自我核实提示）；head 摘要补创作者检索词；JSON-LD 并入 FAQPage（10 问 ×2 语言，与卡内文字一致）；favicon 改绝对路径 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="Music, image and text as one art practice. 音乐、图片、文字三位一体的艺术创作；另有纯音乐单曲直售，20 秒试听，32-bit float / 48 kHz 或 88.2 kHz WAV 下载。">
+<meta name="description" content="Music, image and text as one art practice. 音乐、图片、文字三位一体的艺术创作；另有纯音乐单曲直售，20 秒试听，32-bit float / 48 kHz 或 88.2 kHz WAV 下载。站内问答也讲独立创作者怎么自己卖数字作品、注册一个创作者页面把数字艺术品卖到全球：费率、税费与交付流程。">
 <link rel="canonical" href="https://aestheticmiuseshare.github.io/miuseshare-site-/">
 
 <meta property="og:type" content="website">
@@ -14,7 +14,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="zh_CN">
 <meta property="og:title" content="AestheticMiuseshare · Independent Art · Music Travelogue · 独立艺术 · 音乐游记">
-<meta property="og:description" content="Music, image and text as one art practice. 音乐、图片、文字三位一体的艺术创作；另有纯音乐单曲直售，32-bit float WAV。">
+<meta property="og:description" content="Music, image and text as one art practice. 音乐、图片、文字三位一体的艺术创作；另有纯音乐单曲直售，32-bit float WAV。问答：独立创作者怎么自己卖数字作品。">
 <meta property="og:url" content="https://aestheticmiuseshare.github.io/miuseshare-site-/">
 <meta property="og:image" content="https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/oglinkportal.jpg">
 <meta property="og:image:width" content="1200">
@@ -28,7 +28,7 @@
 <meta name="twitter:image" content="https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/oglinkportal.jpg">
 <meta name="twitter:image:alt" content="AestheticMiuseshare Miuseshare site preview">
 
-<title>AestheticMiuseshare · 独立艺术 · 音乐游记 Music Travelogue</title>
+<title>AestheticMiuseshare · Independent Art · Music Travelogue · 独立艺术 · 音乐游记 · 独立创作者如何卖数字作品</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -310,12 +310,203 @@ body{
         "https://www.facebook.com/share/1K5rAQRpeL/",
         "https://url.cloud.huawei.com/CFQSfIHxLi"
       ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#faq",
+      "url": "https://aestheticmiuseshare.github.io/miuseshare-site-/",
+      "inLanguage": [
+        "zh-CN",
+        "en"
+      ],
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "独立音乐人怎么直接卖数字音乐？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "卖的是文件，不是播放次数。我的作品不止一种类型，每件单独定价，四美元那首只是其中一个价位，不是全部。作品放在我自己的页面上展示，收款和发送文件交给平台，每一首都能先听一段。整套做法几乎没有固定支出：不买域名、不租服务器、不写代码。"
+          },
+          "inLanguage": "zh-CN"
+        },
+        {
+          "@type": "Question",
+          "name": "流媒体分钱太少，音乐还能怎么变现？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "流媒体能把作品送到更多人面前，歌单、推荐和搜索会让不少人第一次听到你；但位置太挤，关注也留在平台上。还有些听众不愿意每次打开 App，他们想把文件存进自己的硬盘慢慢听，愿意为这个文件付钱的人就是你的买家。"
+          },
+          "inLanguage": "zh-CN"
+        },
+        {
+          "@type": "Question",
+          "name": "不建自己的网站，试听怎么做？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不建站也能让人听到。最省事的办法是先把作品发到流媒体，把正式版本当作试听，链接放在别人能看到的地方，购买方式放在旁边；如果平台商品页可以挂音频，就把 20 秒的片段挂在那里。让人付款前听得到，听和下载是分开的两步。"
+          },
+          "inLanguage": "zh-CN"
+        },
+        {
+          "@type": "Question",
+          "name": "粉丝不多的独立创作者，怎么卖出数字作品？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "先把作品做得有自己的辨识度，声音或者编排在别处拿不到；再慢慢攒一圈人：按自己的节奏持续发新作品，把已经买过的人留在邮件名单里，让已经有听众的人帮你转发，你给他们设一份佣金。"
+          },
+          "inLanguage": "zh-CN"
+        },
+        {
+          "@type": "Question",
+          "name": "分销链接怎么做，佣金怎么自动分？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "每件商品都有一条自己的分享链接，有人通过这条链接成交，就算在发链接的人身上。佣金比例由你在后台自己设置，没有成交就不用付。"
+          },
+          "inLanguage": "zh-CN"
+        },
+        {
+          "@type": "Question",
+          "name": "先做什么，后做什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "先把一件作品做好，做到能交付；再发到流媒体，让它被听到，也顺便当试听；然后开自己的售卖页，按件定价开始收钱；最后让已经有听众的人帮你转发，并把买过的人留在名单里。这条路见效慢，平台条款也可能变，它是一条慢路，不是捷径。"
+          },
+          "inLanguage": "zh-CN"
+        },
+        {
+          "@type": "Question",
+          "name": "卖给海外买家，起步要花多少钱？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "起步不花钱：注册、创作者主页、上架都不收费，没有月费，也不用买域名、租服务器。只有真的卖出去，才从这一单里扣平台费 2%、按成本价计算的支付渠道手续费，以及几美分的固定小额项（例如欺诈筛查）；没卖出去不产生费用。"
+          },
+          "inLanguage": "zh-CN"
+        },
+        {
+          "@type": "Question",
+          "name": "不用开店，怎么卖数字下载？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "以 Pocketsflow 为例：注册之后就有自己的创作者主页，把文件传上去，它就是一个商品页。上面那个案例就是这么卖的，没有域名、没有代码，也不用维护。"
+          },
+          "inLanguage": "zh-CN"
+        },
+        {
+          "@type": "Question",
+          "name": "海外买家的税，由谁处理？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "后台把税务处理设成由平台代收代缴之后：买家所在国家有的税，结账时按当地规则算出，按你的设置加在售价之外，由平台收取并上缴，这部分不算你的收入。卖家自己的税务义务仍然要自己负责。"
+          },
+          "inLanguage": "zh-CN"
+        },
+        {
+          "@type": "Question",
+          "name": "买家付款后，怎么拿到文件？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "付完款当场在确认页就能下载；随后收到邮件，里面有商品链接和发票。那封邮件里的买家中心会保留每一次购买，随时可以重新下载，不用来问你要文件。买家这边也不用注册账号：填邮箱、付钱就能拿到文件；想要一个地方集中看买过什么，才需要另开一个免费账号。"
+          },
+          "inLanguage": "zh-CN"
+        },
+        {
+          "@type": "Question",
+          "name": "How does an independent musician sell music directly?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "By selling the file, not the stream. My catalogue mixes several kinds of work, priced per piece — four dollars is one price point, not the whole range. My own site displays the work; the platform handles payment and delivery; each track carries a short preview. The whole arrangement carries almost no fixed cost: no domain, no hosting, no code."
+          },
+          "inLanguage": "en"
+        },
+        {
+          "@type": "Question",
+          "name": "Streaming pays very little. How else can music earn?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Streaming brings discovery, but slots are crowded, followers stay on the platform, and some listeners would rather keep the file on their own drive. That is the buyer a direct sale serves."
+          },
+          "inLanguage": "en"
+        },
+        {
+          "@type": "Question",
+          "name": "How do I give a preview without building a website?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No site needed: let the released streaming track be the preview, or add a 20-second clip to the product page if it accepts audio. Hearing and downloading stay separate."
+          },
+          "inLanguage": "en"
+        },
+        {
+          "@type": "Question",
+          "name": "I have almost no followers. How do I still sell?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Work with its own character first — a sound people cannot get elsewhere. Then a circle you tend: steady releases, buyers kept on an email list, and promoter links carried by people who already have audiences."
+          },
+          "inLanguage": "en"
+        },
+        {
+          "@type": "Question",
+          "name": "How do promoter links and commission splits work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every product has its own shareable link, so the platform can credit the order to the link that brought it. The rate is yours to set, and nothing is paid unless something sells."
+          },
+          "inLanguage": "en"
+        },
+        {
+          "@type": "Question",
+          "name": "In what order should I do all of this?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "First get one file ready to deliver. Then release it on streaming, so it gets heard and doubles as the preview. Open your own selling page and price each piece. Then let people with an audience carry promoter links, and keep every buyer on your own list. Traffic is slow and terms can change — a slow channel, not a shortcut."
+          },
+          "inLanguage": "en"
+        },
+        {
+          "@type": "Question",
+          "name": "What does it cost to start selling to buyers abroad?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nothing to start: signup, the creator page and the listings are free, with no monthly fee and no domain or hosting bill. Only a completed sale is charged — the platform fee 2%, card processing at cost, and a few cents of fixed per-order items such as fraud screening. Unsold work costs nothing."
+          },
+          "inLanguage": "en"
+        },
+        {
+          "@type": "Question",
+          "name": "Can I sell digital downloads without building a full store?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes — this is what Pocketsflow does. Sign up and the creator page is yours; an uploaded file becomes a product page. The case above is sold exactly this way."
+          },
+          "inLanguage": "en"
+        },
+        {
+          "@type": "Question",
+          "name": "Who handles sales tax or VAT for buyers abroad?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "With tax handling set to the platform in your dashboard, the tax a buyer's country charges is calculated at checkout, added to your price where your settings say so, and collected and remitted for you; it is not part of your income. You are still responsible for your own tax obligations."
+          },
+          "inLanguage": "en"
+        },
+        {
+          "@type": "Question",
+          "name": "How does the buyer get the file after paying?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Right after payment: the confirmation page, then an email with the product link and an invoice. That email keeps every purchase re-downloadable, so no one has to ask you for the file. Buyers need no account either: an email and a payment are enough, and a free account is only for keeping all purchases in one place."
+          },
+          "inLanguage": "en"
+        }
+      ]
     }
   ]
 }
 </script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "edcbce576d504bb8bd4a30b8d9b3335d"}'></script>
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/svg+xml" href="/miuseshare-site-/favicon.svg">
 </head>
 <body>
 <div class="home-wrap">
@@ -849,7 +1040,88 @@ body{
  background:#2563eb;border:0;border-radius:8px;cursor:pointer;white-space:nowrap}
 #subcard .n{font-size:.7rem;color:#a3adbb;margin-top:9px;line-height:1.5}
 </style>
-<section id="subcard">
+<style>
+.cc{margin:26px 0 0;border:1px solid #E1E6EE;border-radius:16px;background:#fff;padding:22px 20px 20px}
+.cc+.cc{margin-top:12px}
+.cc .ttl{font-size:1.05rem;font-weight:700;line-height:1.36;letter-spacing:-.01em;overflow-wrap:anywhere;color:#1A212B}
+.cc .ttl.blue{color:#2563EB}
+.cc .sub{margin-top:8px;font-size:.85rem;line-height:1.6;color:#56657A;overflow-wrap:anywhere}
+.cc .q{font-size:.85rem;font-weight:700;color:#232A36;line-height:1.45;margin-top:12px}
+.cc .q::before{content:"Q";display:inline-block;width:17px;height:17px;margin-right:6px;border-radius:4px;
+ background:#EEF3FD;color:#2563EB;font-size:.68rem;font-weight:800;text-align:center;line-height:17px;vertical-align:1px}
+.cc .a{margin-top:3px;padding-left:23px;font-size:.84rem;line-height:1.64;color:#56657A;overflow-wrap:anywhere}
+.cc .next{margin-top:13px;padding-top:10px;border-top:1px solid #EDF0F5;font-size:.77rem;line-height:1.55;color:#8A93A3}
+.cc .tip{margin-top:12px;padding:10px 12px;border:1px solid #CFDDFB;border-radius:10px;background:#F1F6FF;overflow-wrap:anywhere}
+.cc .tip .lab{display:block;font-size:.78rem;font-weight:800;letter-spacing:.02em;color:#2563EB}
+.cc .tip .tx{display:block;margin-top:4px;font-size:.75rem;line-height:1.6;color:#6B7789}
+.cc .cta{display:flex;justify-content:center;align-items:center;position:relative;margin-top:14px;padding:9px 8px;
+ border-radius:10px;background:#2563EB;color:#fff;font-size:.88rem;font-weight:800;letter-spacing:.01em;
+ text-decoration:none;white-space:nowrap;overflow:hidden}
+.cc .cta .ar{position:absolute;right:12px;opacity:.85}
+@media (max-width:420px){
+ .cc{padding:17px 14px 15px}
+ .cc .ttl{font-size:.97rem}
+ .cc .sub{font-size:.82rem}
+}
+</style><section id="enA" class="cc">
+  <div class="ttl">How an independent creator sells digital work</div>
+  <div class="sub">A real case, not a tutorial.</div>
+  <div class="q">How does an independent musician sell music directly?</div>
+  <div class="a">By selling the file, not the stream. My catalogue mixes several kinds of work, priced per piece — four dollars is one price point, not the whole range. My own site displays the work; the platform handles payment and delivery; each track carries a short preview. The whole arrangement carries almost no fixed cost: no domain, no hosting, no code.</div>
+  <div class="q">Streaming pays very little. How else can music earn?</div>
+  <div class="a">Streaming brings discovery, but slots are crowded, followers stay on the platform, and some listeners would rather keep the file on their own drive. That is the buyer a direct sale serves.</div>
+  <div class="q">How do I give a preview without building a website?</div>
+  <div class="a">No site needed: let the released streaming track be the preview, or add a 20-second clip to the product page if it accepts audio. Hearing and downloading stay separate.</div>
+  <div class="q">I have almost no followers. How do I still sell?</div>
+  <div class="a">Work with its own character first — a sound people cannot get elsewhere. Then a circle you tend: steady releases, buyers kept on an email list, and promoter links carried by people who already have audiences.</div>
+  <div class="q">How do promoter links and commission splits work?</div>
+  <div class="a">Every product has its own shareable link, so the platform can credit the order to the link that brought it. The rate is yours to set, and nothing is paid unless something sells.</div>
+  <div class="q">In what order should I do all of this?</div>
+  <div class="a">First get one file ready to deliver. Then release it on streaming, so it gets heard and doubles as the preview. Open your own selling page and price each piece. Then let people with an audience carry promoter links, and keep every buyer on your own list. Traffic is slow and terms can change — a slow channel, not a shortcut.</div>
+  <div class="next">The platform used for payment and delivery is in the next card.</div>
+</section><section id="enB" class="cc">
+  <div class="ttl blue">One creator page, and your digital artwork sells worldwide</div>
+  <div class="sub">No website, no domain, no code — and nothing to pay until something sells.</div>
+<div class="tip"><span class="lab">Important — check the platform yourself</span><span class="tx">Pocketsflow's rules and fees change from time to time. So that you are not working from a rule that has already changed, go through the rules that apply to what you plan to do, before any transaction — how the fee is charged, how tax is handled, how payouts work — one by one, for your own country. This card is only a case note, not an endorsement or a promise; the official pages are what count.</span></div>
+  <div class="q">What does it cost to start selling to buyers abroad?</div>
+  <div class="a">Nothing to start: signup, the creator page and the listings are free, with no monthly fee and no domain or hosting bill. Only a completed sale is charged — the platform fee 2%, card processing at cost, and a few cents of fixed per-order items such as fraud screening. Unsold work costs nothing.</div>
+  <div class="q">Can I sell digital downloads without building a full store?</div>
+  <div class="a">Yes — this is what Pocketsflow does. Sign up and the creator page is yours; an uploaded file becomes a product page. The case above is sold exactly this way.</div>
+  <div class="q">Who handles sales tax or VAT for buyers abroad?</div>
+  <div class="a">With tax handling set to the platform in your dashboard, the tax a buyer's country charges is calculated at checkout, added to your price where your settings say so, and collected and remitted for you; it is not part of your income. You are still responsible for your own tax obligations.</div>
+  <div class="q">How does the buyer get the file after paying?</div>
+  <div class="a">Right after payment: the confirmation page, then an email with the product link and an invoice. That email keeps every purchase re-downloadable, so no one has to ask you for the file. Buyers need no account either: an email and a payment are enough, and a free account is only for keeping all purchases in one place.</div>
+   <a class="cta" href="https://www.pocketsflow.com/?ref=PF-1k5p9jic7eca" target="_blank" rel="noopener">Sign up<span class="ar">→</span></a>
+</section><section id="cnA" class="cc">
+  <div class="ttl">独立创作者，自己把数字作品卖出去</div>
+  <div class="sub">这是我自己的做法，不是教程。</div>
+  <div class="q">独立音乐人怎么直接卖数字音乐？</div>
+  <div class="a">卖的是文件，不是播放次数。我的作品不止一种类型，每件单独定价，四美元那首只是其中一个价位，不是全部。作品放在我自己的页面上展示，收款和发送文件交给平台，每一首都能先听一段。整套做法几乎没有固定支出：不买域名、不租服务器、不写代码。</div>
+  <div class="q">流媒体分钱太少，音乐还能怎么变现？</div>
+  <div class="a">流媒体能把作品送到更多人面前，歌单、推荐和搜索会让不少人第一次听到你；但位置太挤，关注也留在平台上。还有些听众不愿意每次打开 App，他们想把文件存进自己的硬盘慢慢听，愿意为这个文件付钱的人就是你的买家。</div>
+  <div class="q">不建自己的网站，试听怎么做？</div>
+  <div class="a">不建站也能让人听到。最省事的办法是先把作品发到流媒体，把正式版本当作试听，链接放在别人能看到的地方，购买方式放在旁边；如果平台商品页可以挂音频，就把 20 秒的片段挂在那里。让人付款前听得到，听和下载是分开的两步。</div>
+  <div class="q">粉丝不多的独立创作者，怎么卖出数字作品？</div>
+  <div class="a">先把作品做得有自己的辨识度，声音或者编排在别处拿不到；再慢慢攒一圈人：按自己的节奏持续发新作品，把已经买过的人留在邮件名单里，让已经有听众的人帮你转发，你给他们设一份佣金。</div>
+  <div class="q">分销链接怎么做，佣金怎么自动分？</div>
+  <div class="a">每件商品都有一条自己的分享链接，有人通过这条链接成交，就算在发链接的人身上。佣金比例由你在后台自己设置，没有成交就不用付。</div>
+  <div class="q">先做什么，后做什么？</div>
+  <div class="a">先把一件作品做好，做到能交付；再发到流媒体，让它被听到，也顺便当试听；然后开自己的售卖页，按件定价开始收钱；最后让已经有听众的人帮你转发，并把买过的人留在名单里。这条路见效慢，平台条款也可能变，它是一条慢路，不是捷径。</div>
+  <div class="next">我用来收款和交付的平台，在下一张卡里。</div>
+</section><section id="cnB" class="cc">
+  <div class="ttl blue">注册一个创作者页面，就能把数字艺术品卖到全球</div>
+  <div class="sub">不用建站，不用买域名，不用写代码；没卖出去不花钱。</div>
+<div class="tip"><span class="lab">重要提示 · 请自己核实平台规则</span><span class="tx">Pocketsflow 的规则和费率会调整。为了避免照着已经过时的规则去做，交易之前先看一遍与你要做的事相关的那几条——费率怎么收、税怎么处理、钱怎么提，按你所在的国家一项一项确认。这张卡只是案例说明，不是平台代言，也不构成任何承诺；具体以官方页面为准。</span></div>
+  <div class="q">卖给海外买家，起步要花多少钱？</div>
+  <div class="a">起步不花钱：注册、创作者主页、上架都不收费，没有月费，也不用买域名、租服务器。只有真的卖出去，才从这一单里扣平台费 2%、按成本价计算的支付渠道手续费，以及几美分的固定小额项（例如欺诈筛查）；没卖出去不产生费用。</div>
+  <div class="q">不用开店，怎么卖数字下载？</div>
+  <div class="a">以 Pocketsflow 为例：注册之后就有自己的创作者主页，把文件传上去，它就是一个商品页。上面那个案例就是这么卖的，没有域名、没有代码，也不用维护。</div>
+  <div class="q">海外买家的税，由谁处理？</div>
+  <div class="a">后台把税务处理设成由平台代收代缴之后：买家所在国家有的税，结账时按当地规则算出，按你的设置加在售价之外，由平台收取并上缴，这部分不算你的收入。卖家自己的税务义务仍然要自己负责。</div>
+  <div class="q">买家付款后，怎么拿到文件？</div>
+  <div class="a">付完款当场在确认页就能下载；随后收到邮件，里面有商品链接和发票。那封邮件里的买家中心会保留每一次购买，随时可以重新下载，不用来问你要文件。买家这边也不用注册账号：填邮箱、付钱就能拿到文件；想要一个地方集中看买过什么，才需要另开一个免费账号。</div>
+   <a class="cta" href="https://www.pocketsflow.com/?ref=PF-1k5p9jic7eca" target="_blank" rel="noopener">点击注册<span class="ar">→</span></a>
+</section><section id="subcard">
   <div class="t">Unreleased songs &amp; music travelogues</div>
   <div class="tz">未发行新曲与音乐游记</div>
   <div class="d">
