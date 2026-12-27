@@ -1,18 +1,18 @@
-<!-- 版本 2026-12-26 12:48 · 直售页 v7.8 · 新增平台案例框（Pocketsflow：数字艺术品全球卖、全球收款、带推荐码注册卡片、要点式 AEO 结构，并入 FAQ 共 15 问），常开显示白底框，位于 How it works 之前；标题蓝字加粗可换行不溢出；页头中英介绍各并为一行、深灰 -->
+<!-- 版本 2026-12-27 12:34 · 直售页 v7.9 · 新增娓娓道来（Told Softly）专辑 8 首（4 首 WAV / 4 首 MP3，规格按实测写进卡片），曲目区按专辑分组；平台案例框排在页头下方最前；页头下一行「Previews and buying below · 试听、买歌往下滑」，双端显示；六行事实为问答行并与 FAQPage 对应，电脑端两列；页头副标题去掉「按制作原样出售」这一与实情相反的说法；口径校准：平台费 2% 与支付渠道手续费（按成本）写明由卖家承担，措辞不用「加」，税按买家所在国家在结账时于售价外另计（平台代收代缴），第 4 步只说下载音频，退款写数字商品通行惯例；全页双语英文在前，含 title 与 og:title。 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="description" content="Miuseshare 纯音乐单曲直售：一首一份音频，每首 20 秒前奏免费试听，32-bit float / 48 kHz 或 88.2 kHz WAV；付款后凭下载链接取文件。">
-<title>纯音乐直售 · Instrumental Direct Purchase | Miuseshare</title>
+<meta name="description" content="Miuseshare 纯音乐单曲直售：一首一份音频，每首 20 秒前奏免费试听，格式为 32-bit float WAV（48 kHz 或 88.2 kHz），制作时本就是 MP3 的曲目按 128 kbps 原样给；付款后凭下载链接取文件。">
+<title>Instrumental Direct Purchase · 纯音乐直售 | Miuseshare</title>
 <link rel="canonical" href="https://aestheticmiuseshare.github.io/miuseshare-site-/pages/shop.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AestheticMiuseshare">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="zh_CN">
 <meta property="og:title" content="Instrumental Direct Purchase · 纯音乐直售 | Miuseshare">
-<meta property="og:description" content="Twelve instrumental singles, $4.00 each: 20-second preview, 32-bit float WAV. 十二首纯音乐，$4.00 一首，20 秒试听。">
+<meta property="og:description" content="Instrumental singles, $4.00 each: 20-second preview, sold as made — 32-bit float WAV, or 128 kbps MP3. 纯音乐单曲，$4.00 一首，20 秒试听；32-bit float WAV，或制作时本就是 128 kbps MP3。">
 <meta property="og:url" content="https://aestheticmiuseshare.github.io/miuseshare-site-/pages/shop.html">
 <meta property="og:image" content="https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/oglinkportal.jpg">
 <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
 <meta property="og:image:alt" content="Miuseshare instrumental shop preview">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Instrumental Direct Purchase · 纯音乐直售 | Miuseshare">
-<meta name="twitter:description" content="Twelve instrumental singles, $4.00 each: 20-second preview, 32-bit float WAV. 十二首纯音乐，$4.00 一首，20 秒试听。">
+<meta name="twitter:description" content="Instrumental singles, $4.00 each: 20-second preview, sold as made — 32-bit float WAV, or 128 kbps MP3. 纯音乐单曲，$4.00 一首，20 秒试听；32-bit float WAV，或制作时本就是 128 kbps MP3。">
 <meta name="twitter:image" content="https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/oglinkportal.jpg">
 <link rel="icon" type="image/svg+xml" href="/miuseshare-site-/favicon.svg">
 <style>
@@ -82,7 +82,9 @@ body{
 /* 顶部说明卡 */
 .how{background:#fff;border:1px solid #E1E6EE;border-radius:16px;padding:16px 16px;margin-bottom:12px}
 /* 案例块（给数字艺术创作者的平台介绍） */
-.case{background:#fff;border:1px solid #E1E6EE;border-radius:16px;padding:14px 16px 13px;margin-bottom:12px}
+.case{background:#fff;border:1px solid #E1E6EE;border-radius:16px;padding:14px 16px 13px;margin:0 0 12px}
+.mhint{display:block;margin:0 2px 10px;font-size:.76rem;font-weight:500;color:#4f4f4f;line-height:1.45}
+.mhint span{display:inline}
 .case .ct b{display:block;font-size:.9rem;font-weight:700;color:#2563EB;letter-spacing:-.01em;line-height:1.35;overflow-wrap:anywhere}
 .case .ct b .cnb{color:#2563EB}
 .case .ct em{display:block;font-style:normal;font-size:.71rem;color:#4f4f4f;margin-top:2px}
@@ -95,18 +97,27 @@ body{
 .case li div{font-size:.77rem;font-weight:600;color:#25303f;line-height:1.5}
 .case li div i{font-style:normal;display:block;font-size:.75rem;font-weight:500;color:#4f4f4f}
 .case .cta{position:relative;display:flex;align-items:center;justify-content:center;margin-top:11px;background:#2563EB;color:#fff;text-decoration:none;border-radius:11px;padding:11px 13px;box-shadow:0 2px 8px rgba(37,99,235,.22)}
-.case .cta b{text-align:center;padding:0 26px;line-height:1.3}
-.case .cta b span{display:block}
-.case .cta b span:first-child{font-size:.83rem;font-weight:700}
-.case .cta b span:last-child{font-size:.79rem;font-weight:600;margin-top:2px}
+.case .cta b{text-align:center;padding:0 8px;line-height:1.35;font-size:.88rem;font-weight:800;letter-spacing:-.005em}
+.case .cta b span{display:inline}
 .case .cta svg{position:absolute;right:13px;top:50%;transform:translateY(-50%);width:14px;height:14px}
 .case .ctanote{margin-top:8px;font-size:.71rem;color:#4f4f4f;line-height:1.5}
 .case .ctanote b{color:#25303f;font-weight:700}
+.case .ctanote .tl{display:block;font-size:.69rem;color:#5b6a7d;line-height:1.5}
+.case .ctanote .tl.cngap{margin-top:2px}
+.case .ctanote .cnw{white-space:nowrap}
 .case .foot{margin-top:10px;padding-top:9px;border-top:1px solid #EDF1F6;font-size:.73rem;color:#666;line-height:1.5}
-.case .fq{display:grid;gap:5px;margin-top:10px}
-.case .fq div{display:flex;gap:8px;align-items:baseline}
-.case .fq b{flex:0 0 96px;font-size:.76rem;font-weight:700;color:#25303f}
-.case .fq span{font-size:.76rem;font-weight:500;color:#4f4f4f;line-height:1.5}
+.case .fq{margin-top:10px}
+@media (min-width:768px) and (pointer:fine){
+  .case .fq{display:grid;grid-template-columns:1fr 1fr;column-gap:26px}
+  .case .fq>div:nth-child(2){border-top:0;padding-top:1px}
+  .case ol{grid-template-columns:repeat(3,1fr);column-gap:20px}
+}
+.case .fq>div{padding:8px 0 7px;border-top:1px solid #EDF1F6}
+.case .fq>div:first-child{border-top:0;padding-top:1px}
+.case .fq b{display:block;font-size:.77rem;font-weight:700;color:#25303f;line-height:1.45;overflow-wrap:anywhere}
+.case .fq b i{font-style:normal;font-weight:600;color:#6E7C8E}
+.case .fq span{display:block;margin-top:2px;font-size:.75rem;font-weight:500;color:#4f4f4f;line-height:1.5}
+.case .fq .nw{display:inline;white-space:nowrap}
 .how summary{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent;min-height:24px}
 .how summary::-webkit-details-marker{display:none}
 .how summary .st{font-size:.86rem;font-weight:700;color:#1f2733;letter-spacing:.01em}
@@ -159,6 +170,9 @@ body{
   .prev{margin-top:10px}
   #list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 }
+#list{scroll-margin-top:14px}
+.albh{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:4px 2px -2px;padding-bottom:6px;border-bottom:1px solid #EDF1F6}
+.albh b{font-size:.8rem;font-weight:800;color:#1f2733;letter-spacing:.01em}
 @media (min-width:1180px) and (hover:hover){
   .wrap{max-width:1120px}
 }
@@ -224,134 +238,8 @@ body.dwopen{overflow:hidden}
 @media (prefers-reduced-motion: reduce){.dw,.dwb{transition:none}.card{transition:none}}
 
 </style>
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@type": "FAQPage",
- "mainEntity": [
-  {
-   "@type": "Question",
-   "name": "Is this the original file, or an upscaled MP3?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "It is the file as it came out of the session: 32-bit float, stereo, at the sample rate the session was made in. Nothing is re-encoded, and no MP3 is ever converted up to WAV."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Which sample rate does each track come in?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Twin Butterflies and Reflection are 48 kHz; the other six are 88.2 kHz. Each file keeps its own session rate instead of being resampled to one value."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "My player will not open a 32-bit float WAV. What then?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "The file you download stays exactly as produced. If your player or editor cannot read 32-bit float, convert a listening copy with ffmpeg or Audacity to 24-bit or FLAC; the original stays untouched."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Can I listen before paying?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Yes. Every track has its opening twenty seconds as a 320 kbps MP3 on the shop page, free and without an account."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "What arrives after payment?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Directly after payment a confirmation screen appears with a Get product button; the same download link, together with the receipt, is emailed to the address you typed. A free account on that email keeps the order and download in Purchases for later."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Why sell from your own page instead of waiting for streams?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Streaming pays per play, so a small catalogue earns almost nothing. A direct sale is one payment for one file, at a 2 percent platform fee plus card processing, with no recommendation algorithm deciding who sees it."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "How does anyone find the page without followers?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "The page states the questions people actually search for, in question-and-answer form, and publishes the same answers as FAQPage structured data, so search engines and AI assistants can quote them directly instead of relying on social reposts."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "One track per product, or the whole album in one order?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "One track per product at 4 US dollars. Someone who wants a single piece can buy that piece; bundling twelve tracks into one forty-dollar order shuts most listeners out."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "What makes the audio specs believable?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Bit depth, sample rate, length and file size are printed on each card, and the file you download is the one produced in the session, so a buyer can verify every number after download."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Does any of this matter when AI can generate endless tracks?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "When tracks become endless, being heard depends on claims a listener can check and answers a machine can quote, not on how many files an artist uploads."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "What can I sell on Pocketsflow?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Digital art, sold as files or as photos of the piece, from your own creator profile without building a store."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "What does Pocketsflow cost?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "2% per sale plus card processing, no monthly fee, free to start."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Where can sellers get paid?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Sellers in 160+ countries get paid out."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "How do buyers pay?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "By card, Apple Pay, Google Pay or a local payment method."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Who handles sales tax and VAT?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Pocketsflow handles sales tax and VAT in 130+ countries."
-   }
-  }
- ]
-}
-</script>
+<!-- 结构化数据由 TRACKS 同步维护：加曲、改价时两处一起改，勿只改一处 -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this the original file, or an upscaled MP3?","acceptedAnswer":{"@type":"Answer","text":"It is the file as it came out of the session: 32-bit float, stereo, at the sample rate the session was made in. Nothing is re-encoded, and no MP3 is ever converted up to WAV."}},{"@type":"Question","name":"Which sample rate does each track come in?","acceptedAnswer":{"@type":"Answer","text":"Each file keeps the rate it was made in. Twin Butterflies, Reflection and the four Told Softly WAV tracks are 48 kHz; the other six Twin Butterflies tracks are 88.2 kHz; the four Told Softly MP3 tracks are 44.1 kHz, except Phone Ringtone at 48 kHz. Nothing is resampled to one value."}},{"@type":"Question","name":"My player will not open a 32-bit float WAV. What then?","acceptedAnswer":{"@type":"Answer","text":"The file you download stays exactly as produced. If your player or editor cannot read 32-bit float, convert a listening copy with ffmpeg or Audacity to 24-bit or FLAC; the original stays untouched."}},{"@type":"Question","name":"Can I listen before paying?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every track has its opening twenty seconds as a free MP3 preview on the shop page, no account needed: 320 kbps for the WAV tracks, and 128 kbps for the four Told Softly tracks that exist only as MP3, so the preview never claims a quality the master does not have."}},{"@type":"Question","name":"What arrives after payment?","acceptedAnswer":{"@type":"Answer","text":"Directly after payment a confirmation screen appears with a Get product button; the same download link, together with the receipt, is emailed to the address you typed. A free account on that email keeps the order and download in Purchases for later."}},{"@type":"Question","name":"Why sell from your own page instead of waiting for streams?","acceptedAnswer":{"@type":"Answer","text":"Streaming pays per play, so a small catalogue earns almost nothing. A direct sale is one payment for one file, at a 2% platform fee and the payment channel fee, with no recommendation algorithm deciding who sees it."}},{"@type":"Question","name":"How does anyone find the page without followers?","acceptedAnswer":{"@type":"Answer","text":"The page states the questions people actually search for, in question-and-answer form, and publishes the same answers as FAQPage structured data, so search engines and AI assistants can quote them directly instead of relying on social reposts."}},{"@type":"Question","name":"One track per product, or the whole album in one order?","acceptedAnswer":{"@type":"Answer","text":"One track per product at 4 US dollars. Someone who wants a single piece can buy that piece; bundling a whole album into one order shuts most listeners out."}},{"@type":"Question","name":"What makes the audio specs believable?","acceptedAnswer":{"@type":"Answer","text":"Bit depth, sample rate, length and file size are printed on each card, and the file you download is the one produced in the session, so a buyer can verify every number after download."}},{"@type":"Question","name":"Does any of this matter when AI can generate endless tracks?","acceptedAnswer":{"@type":"Answer","text":"When tracks become endless, being heard depends on claims a listener can check and answers a machine can quote, not on how many files an artist uploads."}},{"@type":"Question","name":"What can I sell on Pocketsflow?","acceptedAnswer":{"@type":"Answer","text":"Digital art, sold as files or as photos of the piece, from your own creator profile without building a store."}},{"@type":"Question","name":"Where do I sell it?","acceptedAnswer":{"@type":"Answer","text":"On your own creator profile. The platform supplies the product page and the payment link, so nothing has to be built as a store."}},{"@type":"Question","name":"What does Pocketsflow cost?","acceptedAnswer":{"@type":"Answer","text":"2% platform fee and the payment channel fee charged at cost, both paid by the seller out of the sale; no monthly fee, free to start."}},{"@type":"Question","name":"Where can sellers get paid?","acceptedAnswer":{"@type":"Answer","text":"Sellers in 160+ countries get paid out."}},{"@type":"Question","name":"How do buyers pay?","acceptedAnswer":{"@type":"Answer","text":"By card, Apple Pay, Google Pay or a local payment method."}},{"@type":"Question","name":"Who handles sales tax and VAT?","acceptedAnswer":{"@type":"Answer","text":"Yes, in 130+ countries: sales tax or VAT is calculated at checkout and added on top of the price according to the buyer's country, then collected and remitted by Pocketsflow. It is not taken out of the seller's earnings."}}],"@id":"https://aestheticmiuseshare.github.io/miuseshare-site-/pages/shop.html#faq"},{"@type":"ItemList","@id":"https://aestheticmiuseshare.github.io/miuseshare-site-/pages/shop.html#tracks","name":"Miuseshare instrumental singles — 20 tracks, $4.00 each","description":"Twenty instrumental tracks sold one per product at $4.00 USD; Twin Butterflies 12, Told Softly 8.","numberOfItems":20,"itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Product","name":"Twin Butterflies","url":"https://miuseshare.pocketsflow.com/6b28c814bcbad181133c9c76","image":"https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/shop/sd/shuangdie.jpg","brand":{"@type":"Brand","name":"Miuseshare"},"category":"Digital music download","additionalProperty":{"@type":"PropertyValue","name":"Format","value":"32-bit float / 48 kHz WAV, stereo"},"offers":{"@type":"Offer","price":"4.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://miuseshare.pocketsflow.com/6b28c814bcbad181133c9c76"}}},{"@type":"ListItem","position":2,"item":{"@type":"Product","name":"Reflection","url":"https://miuseshare.pocketsflow.com/6b2a2372c53981c824458811","image":"https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/shop/sd/reflection.jpg","brand":{"@type":"Brand","name":"Miuseshare"},"category":"Digital music download","additionalProperty":{"@type":"PropertyValue","name":"Format","value":"32-bit float / 48 kHz WAV, stereo"},"offers":{"@type":"Offer","price":"4.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://miuseshare.pocketsflow.com/6b2a2372c53981c824458811"}}},{"@type":"ListItem","position":3,"item":{"@type":"Product","name":"Melting Snow","url":"https://miuseshare.pocketsflow.com/6b2a2870c53981c8244649d5","image":"https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/shop/sd/meltingsnow.jpg","brand":{"@type":"Brand","name":"Miuseshare"},"category":"Digital music download","additionalProperty":{"@type":"PropertyValue","name":"Format","value":"32-bit float / 88.2 kHz WAV, stereo"},"offers":{"@type":"Offer","price":"4.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://miuseshare.pocketsflow.com/6b2a2870c53981c8244649d5"}}},{"@type":"ListItem","position":4,"item":{"@type":"Product","name":"Sleet","url":"https://miuseshare.pocketsflow.com/6b2a2a63c53981c82446b96b","image":"https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/shop/sd/sleet.jpg","brand":{"@type":"Brand","name":"Miuseshare"},"category":"Digital music download","additionalProperty":{"@type":"PropertyValue","name":"Format","value":"32-bit float / 88.2 kHz WAV, stereo"},"offers":{"@type":"Offer","price":"4.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://miuseshare.pocketsflow.com/6b2a2a63c53981c82446b96b"}}},{"@type":"ListItem","position":5,"item":{"@type":"Product","name":"Frost","url":"https://miuseshare.pocketsflow.com/6b2b3f14aff5ffdcfd5b9b4","image":"https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/shop/sd/frost.jpg","brand":{"@type":"Brand","name":"Miuseshare"},"category":"Digital music download","additionalProperty":{"@type":"PropertyValue","name":"Format","value":"32-bit float / 88.2 kHz WAV, stereo"},"offers":{"@type":"Offer","price":"4.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://miuseshare.pocketsflow.com/6b2b3f14aff5ffdcfd5b9b4"}}},{"@type":"ListItem","position":6,"item":{"@type":"Product","name":"Seesaw","url":"https://miuseshare.pocketsflow.com/6b2b425baff5ffdcfed6437c","image":"https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/shop/sd/seesaw.jpg","brand":{"@type":"Brand","name":"Miuseshare"},"category":"Digital music download","additionalProperty":{"@type":"PropertyValue","name":"Format","value":"32-bit float / 88.2 kHz WAV, stereo"},"offers":{"@type":"Offer","price":"4.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://miuseshare.pocketsflow.com/6b2b425baff5ffdcfed6437c"}}},{"@type":"ListItem","position":7,"item":{"@type":"Product","name":"Autumn Sun","url":"https://miuseshare.pocketsflow.com/6b2b468e068c83702ca595a2","image":"https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/shop/sd/autumnsun.jpg","brand":{"@type":"Brand","name":"Miuseshare"},"category":"Digital music download","additionalProperty":{"@type":"PropertyValue","name":"Format","value":"32-bit float / 88.2 kHz WAV, stereo"},"offers":{"@type":"Offer","price":"4.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://miuseshare.pocketsflow.com/6b2b468e068c83702ca595a2"}}},{"@type":"ListItem","position":8,"item":{"@type":"Product","name":"After the Rain","url":"https://miuseshare.pocketsflow.com/6b2b49cb068c83702ca662b1","image":"https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/shop/sd/yuhouyangguang.jpg","brand":{"@type":"Brand","name":"Miuseshare"},"category":"Digital music download","additionalProperty":{"@type":"PropertyValue","name":"Format","value":"32-bit float / 88.2 kHz WAV, stereo"},"offers":{"@type":"Offer","price":"4.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://miuseshare.pocketsflow.com/6b2b49cb068c83702ca662b1"}}},{"@type":"ListItem","position":9,"item":{"@type":"Product","name":"Dawn","url":"https://miuseshare.pocketsflow.com/6b2cbb76e1fbf987893da718","image":"https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/shop/sd/dawn.jpg","brand":{"@type":"Brand","name":"Miuseshare"},"category":"Digital music download","additionalProperty":{"@type":"PropertyValue","name":"Format","value":"32-bit float / 88.2 kHz WAV, stereo"},"offers":{"@type":"Offer","price":"4.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://miuseshare.pocketsflow.com/6b2cbb76e1fbf987893da718"}}},{"@type":"ListItem","position":10,"item":{"@type":"Product","name":"Dew","url":"https://miuseshare.pocketsflow.com/6b2cbc74e1fbf987893ddfe2","image":"https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/shop/sd/dew.jpg","brand":{"@type":"Brand","name":"Miuseshare"},"category":"Digital music download","additionalProperty":{"@type":"PropertyValue","name":"Format","value":"32-bit float / 88.2 kHz WAV, stereo"},"offers":{"@type":"Offer","price":"4.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://miuseshare.pocketsflow.com/6b2cbc74e1fbf987893ddfe2"}}},{"@type":"ListItem","position":11,"item":{"@type":"Product","name":"Ease","url":"https://miuseshare.pocketsflow.com/6b2cbf8fe1fbf987893e99e8","image":"https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/shop/sd/ease.jpg","brand":{"@type":"Brand","name":"Miuseshare"},"category":"Digital music download","additionalProperty":{"@type":"PropertyValue","name":"Format","value":"32-bit float / 88.2 kHz WAV, stereo"},"offers":{"@type":"Offer","price":"4.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://miuseshare.pocketsflow.com/6b2cbf8fe1fbf987893e99e8"}}},{"@type":"ListItem","position":12,"item":{"@type":"Product","name":"Pea Flower","url":"https://miuseshare.pocketsflow.com/6b2cc0dde1fbf987893ee26d","image":"https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/shop/sd/peaflower.jpg","brand":{"@type":"Brand","name":"Miuseshare"},"category":"Digital music download","additionalProperty":{"@type":"PropertyValue","name":"Format","value":"32-bit float / 88.2 kHz WAV, stereo"},"offers":{"@type":"Offer","price":"4.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://miuseshare.pocketsflow.com/6b2cc0dde1fbf987893ee26d"}}},{"@type":"ListItem","position":13,"item":{"@type":"Product","name":"Ah","url":"https://miuseshare.pocketsflow.com/6b30779c182198a7ee5379e7","image":"https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/shop/wwdl/ah.jpg","brand":{"@type":"Brand","name":"Miuseshare"},"category":"Digital music download","additionalProperty":{"@type":"PropertyValue","name":"Format","value":"MP3 128 kbps / 44.1 kHz, stereo"},"offers":{"@type":"Offer","price":"4.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://miuseshare.pocketsflow.com/6b30779c182198a7ee5379e7"}}},{"@type":"ListItem","position":14,"item":{"@type":"Product","name":"Phone Ringtone","url":"https://miuseshare.pocketsflow.com/6b3079e3182198a7ee544520","image":"https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/shop/wwdl/phone-ringtone.jpg","brand":{"@type":"Brand","name":"Miuseshare"},"category":"Digital music download","additionalProperty":{"@type":"PropertyValue","name":"Format","value":"MP3 128 kbps / 48 kHz, stereo"},"offers":{"@type":"Offer","price":"4.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://miuseshare.pocketsflow.com/6b3079e3182198a7ee544520"}}},{"@type":"ListItem","position":15,"item":{"@type":"Product","name":"Half Fret","url":"https://miuseshare.pocketsflow.com/6b307a72182198a7ee5473b3","image":"https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/shop/wwdl/half-fret.jpg","brand":{"@type":"Brand","name":"Miuseshare"},"category":"Digital music download","additionalProperty":{"@type":"PropertyValue","name":"Format","value":"MP3 128 kbps / 44.1 kHz, stereo"},"offers":{"@type":"Offer","price":"4.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://miuseshare.pocketsflow.com/6b307a72182198a7ee5473b3"}}},{"@type":"ListItem","position":16,"item":{"@type":"Product","name":"Call and Response","url":"https://miuseshare.pocketsflow.com/6b307bea182198a7ee54f7ac","image":"https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/shop/wwdl/call-and-response.jpg","brand":{"@type":"Brand","name":"Miuseshare"},"category":"Digital music download","additionalProperty":{"@type":"PropertyValue","name":"Format","value":"MP3 128 kbps / 44.1 kHz, stereo"},"offers":{"@type":"Offer","price":"4.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://miuseshare.pocketsflow.com/6b307bea182198a7ee54f7ac"}}},{"@type":"ListItem","position":17,"item":{"@type":"Product","name":"Vocalise","url":"https://miuseshare.pocketsflow.com/6b307c9a182198a7ee552515","image":"https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/shop/wwdl/vocalise.jpg","brand":{"@type":"Brand","name":"Miuseshare"},"category":"Digital music download","additionalProperty":{"@type":"PropertyValue","name":"Format","value":"32-bit float / 48 kHz WAV, stereo"},"offers":{"@type":"Offer","price":"4.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://miuseshare.pocketsflow.com/6b307c9a182198a7ee552515"}}},{"@type":"ListItem","position":18,"item":{"@type":"Product","name":"Dynamic","url":"https://miuseshare.pocketsflow.com/6b307dbc182198a7ee5572b0","image":"https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/shop/wwdl/dynamic.jpg","brand":{"@type":"Brand","name":"Miuseshare"},"category":"Digital music download","additionalProperty":{"@type":"PropertyValue","name":"Format","value":"32-bit float / 48 kHz WAV, stereo"},"offers":{"@type":"Offer","price":"4.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://miuseshare.pocketsflow.com/6b307dbc182198a7ee5572b0"}}},{"@type":"ListItem","position":19,"item":{"@type":"Product","name":"Pattern-Style","url":"https://miuseshare.pocketsflow.com/6b307e8d182198a7ee55cf1f","image":"https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/shop/wwdl/pattern-style.jpg","brand":{"@type":"Brand","name":"Miuseshare"},"category":"Digital music download","additionalProperty":{"@type":"PropertyValue","name":"Format","value":"32-bit float / 48 kHz WAV, stereo"},"offers":{"@type":"Offer","price":"4.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://miuseshare.pocketsflow.com/6b307e8d182198a7ee55cf1f"}}},{"@type":"ListItem","position":20,"item":{"@type":"Product","name":"Told Softly","url":"https://miuseshare.pocketsflow.com/6b307fad182198a7ee5603ee","image":"https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/shop/wwdl/told-softly.jpg","brand":{"@type":"Brand","name":"Miuseshare"},"category":"Digital music download","additionalProperty":{"@type":"PropertyValue","name":"Format","value":"32-bit float / 48 kHz WAV, stereo"},"offers":{"@type":"Offer","price":"4.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://miuseshare.pocketsflow.com/6b307fad182198a7ee5603ee"}}}]}]}</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "edcbce576d504bb8bd4a30b8d9b3335d"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body>
@@ -362,20 +250,24 @@ body.dwopen{overflow:hidden}
     <div class="hrow">
       <h1>Direct Purchase</h1>
     </div>
-    <div class="sub"><b>Instrumental works, sold as 32-bit float WAV files</b> · Twenty seconds to listen, one payment to keep it.</div>
-    <div class="sub cn">纯音乐作品 · 32-bit float WAV；付款后凭下载链接获取曲目音频 · 二十秒前奏试听，付一次款；确认页或邮件里的链接，把完整 WAV 下载下来。</div>
+    <div class="sub"><b>Instrumental works — 32-bit float WAV, or 128 kbps MP3</b> · Twenty seconds to listen, one payment to keep it.</div>
+    <div class="sub cn">纯音乐作品：32-bit float WAV，或 128 kbps MP3；付款后凭下载链接获取曲目音频 · 二十秒前奏试听，付一次款。</div>
   </header>
+
+  <div class="mhint"><span class="mh-en">Previews and buying below</span> · <span class="mh-cn">试听、买歌往下滑</span></div>
+
+
 
   <section class="case" aria-labelledby="case-t">
     <div class="ct"><b id="case-t">Sell digital art worldwide · <span class="cnb">数字艺术品可以在全球卖</span></b><em>key facts, then three steps · 先把要点说清，再走三步</em></div>
 
     <div class="fq" id="pf-facts">
-      <div><b>What · 能卖什么</b><span>Digital art, sold as files or as photos of the piece. 数字艺术品，卖文件或作品图。</span></div>
-      <div><b>Where · 在哪儿卖</b><span>On your own creator profile, no store build needed. 在自己的创作者主页上卖，不用搭店铺。</span></div>
-      <div><b>Fees · 费用</b><span>2% per sale plus card processing, no monthly fee, free to start. 每笔 2% 加卡处理费，无月费，开店免费。</span></div>
-      <div><b>Payout · 收款</b><span>Sellers in 160+ countries get paid out. 160+ 个国家的卖家可以收款。</span></div>
-      <div><b>Buyers · 买家</b><span>Card, Apple Pay, Google Pay or a local method. 银行卡、Apple Pay、Google Pay 或本地支付方式。</span></div>
-      <div><b>Tax · 税费</b><span>Sales tax and VAT handled in 130+ countries. 130+ 个国家的税费由平台代缴。</span></div>
+      <div><b>What can I sell on Pocketsflow? <i>· 能卖什么</i></b><span>Digital art, sold as files or as photos of the piece. 数字艺术品，卖文件或作品图。</span></div>
+      <div><b>Where do I sell it? <i>· 在哪儿卖</i></b><span>On your own creator profile, no store build needed. 在自己的创作者主页上卖，不用搭店铺。</span></div>
+      <div><b>What does Pocketsflow cost? <i>· 费用</i></b><span>2% platform fee and the payment channel fee charged at cost; both are paid by the seller, with no monthly fee. 平台费 2% 与支付渠道手续费按成本收取，两项都由卖家承担，<span class="nw">无月费。</span></span></div>
+      <div><b>Where can sellers get paid? <i>· 收款</i></b><span>Sellers in 160+ countries get paid out. 160+ 个国家的卖家可以收款。</span></div>
+      <div><b>How do buyers pay? <i>· 买家</i></b><span>Card, Apple Pay, Google Pay or a local method. 银行卡、Apple Pay、Google Pay 或本地支付方式。</span></div>
+      <div><b>Who handles sales tax and VAT? <i>· 税费</i></b><span>Sales tax or VAT, where it applies, is added at checkout by the buyer's country and remitted by the platform. 买家所在国家如有销售税或 VAT，结账时在售价外另计，由平台<span class="nw">代收代缴。</span></span></div>
     </div>
 
     <ol>
@@ -385,10 +277,13 @@ body.dwopen{overflow:hidden}
     </ol>
 
     <a class="cta" href="https://www.pocketsflow.com/?ref=PF-1k5p9jic7eca" target="_blank" rel="noopener">
-      <b><span>Sign up with this link</span><span>用这个链接注册开店</span></b>
+      <b><span>Sign up</span> · <span>点击注册</span></b>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
     </a>
-    <div class="ctanote"><b>Pocketsflow</b> · 2% per sale plus card processing, no monthly fee · 每笔 2% 加卡处理费，无月费</div>
+    <div class="ctanote">
+      <span class="tl"><b>Pocketsflow</b> · 2% platform fee and the payment channel fee, seller-paid · <span class="cnw">平台费 2% 与支付渠道手续费由卖家承担</span></span>
+      <span class="tl cngap">Tax, if any, added at checkout by the buyer's country · <span class="cnw">税按买家所在国家在结账时另计</span></span>
+    </div>
   </section>
 
   <details class="how">
@@ -404,22 +299,25 @@ body.dwopen{overflow:hidden}
         <div class="cn">先点试听，听开头二十秒；觉得合适，再按 Buy。</div>
       </div></li>
       <li><span class="num">2</span><div class="tx">
-        <div class="en">Checkout takes card, Apple Pay or Google Pay, priced in US dollars; your bank converts to CNY.</div>
-        <div class="cn">结账支持银行卡、Apple Pay、Google Pay，按美元计价；发卡行按当天汇率折成人民币扣款，可能另收一点货币转换费。</div>
+        <div class="en">Checkout takes card, Apple Pay or Google Pay, priced in US dollars; a sales tax or VAT for your country, if any, is added on top; your bank converts to CNY.</div>
+        <div class="cn">结账支持银行卡、Apple Pay、Google Pay，按美元计价；你所在国家如有销售税或 VAT，会在售价外另计；发卡行按当天汇率折成人民币扣款，可能另收一点货币转换费。</div>
       </div></li>
       <li><span class="num">3</span><div class="tx">
         <div class="en">Directly after payment a confirmation screen appears with a Get product button you click to download; the same download link, with the receipt, goes to the address you typed.</div>
         <div class="cn">付款成功后出现确认页，点页面上的 Get product 按钮即可下载；同一条下载链接连同收据发到你填写的邮箱。</div>
       </div></li>
       <li><span class="num">4</span><div class="tx">
-        <div class="en">Download the WAV at its original sample rate and keep it on your own drive. The receipt mail is your proof of purchase; with a free account on the same email, the order and download stay under Purchases.</div>
-        <div class="cn">按原始采样率下载 WAV 存进自己的硬盘。收据邮件就是购买凭证；用同一个邮箱注册免费账号，订单与下载会留在 Purchases 里，随时能再取。</div>
+        <div class="en">Download the audio file and keep it on your own drive. The receipt mail is your proof of purchase; with a free account on the same email, the order and download stay under Purchases.</div>
+        <div class="cn">下载音频文件，存进自己的硬盘。收据邮件就是购买凭证；用同一个邮箱注册免费账号，订单与下载会留在 Purchases 里，随时能再取。</div>
       </div></li>
     </ol>
-    <div class="pay">Mail missing? Check spam, junk and promotions, search your inbox for “Pocketsflow”, then re-check the address spelling — a typo is the most common cause. Digital audio is not refundable once downloaded, per this shop.<br>邮件没到，先翻垃圾邮件、促销分类，在邮箱里搜“Pocketsflow”，再核对地址有没有拼错（拼错最常见）；数字音频下载后不退，这是本店规则。</div>
+    <div class="pay">Mail missing? Check spam, junk and promotions, search your inbox for “Pocketsflow”, then re-check the address spelling — a typo is the most common cause. Digital audio is not refundable once downloaded, which is the norm for digital goods.<br>邮件没到，先翻垃圾邮件、促销分类，在邮箱里搜“Pocketsflow”，再核对地址有没有拼错（拼错最常见）；数字音频下载后不退，这是数字商品的通行惯例。</div>
   </details>
 
   <main id="list"></main>
+
+
+
 
   <details class="how faq">
     <summary>
@@ -436,8 +334,8 @@ body.dwopen{overflow:hidden}
       </dd>
       <dt>Which sample rate does each track come in?</dt>
       <dd>
-        <div class="en">Twin Butterflies and Reflection are 48 kHz; the other six are 88.2 kHz. Each file keeps its own rate instead of being resampled to one number.</div>
-        <div class="cn">双蝶与 Reflection 是 48 kHz，另外六首是 88.2 kHz。每首按自己的实际采样率给文件，不统一重采。</div>
+        <div class="en">Each file keeps the rate it was made in: Twin Butterflies, Reflection and the four Told Softly WAV tracks are 48 kHz; the other six Twin Butterflies tracks are 88.2 kHz; the four Told Softly MP3 tracks are 44.1 kHz, Phone Ringtone 48 kHz. Nothing is resampled to one number.</div>
+        <div class="cn">每首按制作时的采样率给：双蝶、Reflection 与娓娓道来四首 WAV 是 48 kHz，双蝶另外六首是 88.2 kHz；娓娓道来四首 MP3 是 44.1 kHz，其中手机铃声 48 kHz。不统一重采。</div>
       </dd>
       <dt>My player will not open a 32-bit float WAV. What then?</dt>
       <dd>
@@ -446,8 +344,8 @@ body.dwopen{overflow:hidden}
       </dd>
       <dt>Can I listen before paying?</dt>
       <dd>
-        <div class="en">Yes. Every track keeps its opening twenty seconds as a 320 kbps MP3 on this page, free, no account needed.</div>
-        <div class="cn">可以。每首都在本页挂了开头二十秒的 320 kbps MP3，不用注册也不用付费。</div>
+        <div class="en">Yes. Every track keeps its opening twenty seconds as a free MP3 preview on this page, no account needed: 320 kbps for the WAV tracks, 128 kbps for the four Told Softly tracks that exist only as MP3.</div>
+        <div class="cn">可以。每首都在本页挂了开头二十秒的 MP3 试听，免费、不用注册；WAV 曲目为 320 kbps，只有 MP3 母带的四首为 128 kbps，与母带一致。</div>
       </dd>
       <dt>What arrives after payment?</dt>
       <dd>
@@ -468,8 +366,8 @@ body.dwopen{overflow:hidden}
     <dl>
       <dt>Why sell from your own page instead of waiting for streams?</dt>
       <dd>
-        <div class="en">Streaming pays per play, and a small catalogue earns almost nothing from a few hundred plays. A direct sale is one payment for one file, at a 2 percent platform fee plus card processing, with no recommendation algorithm deciding who sees it.</div>
-        <div class="cn">流媒体按播放量计费，几百次播放几乎没有收入；直接售卖是一次付款、一个文件，平台抽 2% 加卡处理费，中间没有推荐算法决定谁能看到。</div>
+        <div class="en">Streaming pays per play, and a small catalogue earns almost nothing from a few hundred plays. A direct sale is one payment for one file, at a 2% platform fee and the payment channel fee, with no recommendation algorithm deciding who sees it.</div>
+        <div class="cn">流媒体按播放量计费，几百次播放几乎没有收入；直接售卖是一次付款、一个文件，平台收 2% 平台费与支付渠道手续费，中间没有推荐算法决定谁能看到。</div>
       </dd>
       <dt>How does anyone find the page without followers?</dt>
       <dd>
@@ -478,8 +376,8 @@ body.dwopen{overflow:hidden}
       </dd>
       <dt>One track per product, or the whole album in one order?</dt>
       <dd>
-        <div class="en">One track per product at 4 US dollars. Someone who wants a single piece can buy that piece; bundling twelve tracks into one forty-dollar order shuts most listeners out.</div>
-        <div class="cn">一首一个产品、$4 一首。喜欢哪首就买哪首；把十二首打包成四十多美元一单，多数人直接放弃。</div>
+        <div class="en">One track per product at 4 US dollars. Someone who wants a single piece can buy that piece; bundling a whole album into one order shuts most listeners out.</div>
+        <div class="cn">一首一个产品、$4 一首。喜欢哪首就买哪首；把整张专辑打包成一单，多数人直接放弃。</div>
       </dd>
       <dt>What makes the audio specs believable?</dt>
       <dd>
@@ -690,6 +588,94 @@ body.dwopen{overflow:hidden}
       preview: "../assets/audio/shop/sd/peaflower-320k.mp3",
       price: "$4.00",
       buy: "https://miuseshare.pocketsflow.com/6b2cc0dde1fbf987893ee26d"
+    },
+    {
+      en: "Ah",
+      album: "Instrumental · 纯音乐",
+      alb: "Told Softly · 娓娓道来",
+      cover: "../assets/images/shop/wwdl/ah.jpg",
+      len: "1:27",
+      spec: "MP3 128 kbps / 44.1 kHz · Stereo",
+      preview: "../assets/audio/shop/wwdl/ah-128k.mp3",
+      price: "$4.00",
+      buy: "https://miuseshare.pocketsflow.com/6b30779c182198a7ee5379e7"
+    },
+    {
+      en: "Phone Ringtone",
+      album: "Instrumental · 纯音乐",
+      alb: "Told Softly · 娓娓道来",
+      cover: "../assets/images/shop/wwdl/phone-ringtone.jpg",
+      len: "1:26",
+      spec: "MP3 128 kbps / 48 kHz · Stereo",
+      preview: "../assets/audio/shop/wwdl/phone-ringtone-128k.mp3",
+      price: "$4.00",
+      buy: "https://miuseshare.pocketsflow.com/6b3079e3182198a7ee544520"
+    },
+    {
+      en: "Half Fret",
+      album: "Instrumental · 纯音乐",
+      alb: "Told Softly · 娓娓道来",
+      cover: "../assets/images/shop/wwdl/half-fret.jpg",
+      len: "2:11",
+      spec: "MP3 128 kbps / 44.1 kHz · Stereo",
+      preview: "../assets/audio/shop/wwdl/half-fret-128k.mp3",
+      price: "$4.00",
+      buy: "https://miuseshare.pocketsflow.com/6b307a72182198a7ee5473b3"
+    },
+    {
+      en: "Call and Response",
+      album: "Instrumental · 纯音乐",
+      alb: "Told Softly · 娓娓道来",
+      cover: "../assets/images/shop/wwdl/call-and-response.jpg",
+      len: "2:14",
+      spec: "MP3 128 kbps / 44.1 kHz · Stereo",
+      preview: "../assets/audio/shop/wwdl/call-and-response-128k.mp3",
+      price: "$4.00",
+      buy: "https://miuseshare.pocketsflow.com/6b307bea182198a7ee54f7ac"
+    },
+    {
+      en: "Vocalise",
+      album: "Instrumental · 纯音乐",
+      alb: "Told Softly · 娓娓道来",
+      cover: "../assets/images/shop/wwdl/vocalise.jpg",
+      len: "2:08",
+      spec: "32-bit float / 48 kHz WAV · Stereo",
+      preview: "../assets/audio/shop/wwdl/vocalise-320k.mp3",
+      price: "$4.00",
+      buy: "https://miuseshare.pocketsflow.com/6b307c9a182198a7ee552515"
+    },
+    {
+      en: "Dynamic",
+      album: "Instrumental · 纯音乐",
+      alb: "Told Softly · 娓娓道来",
+      cover: "../assets/images/shop/wwdl/dynamic.jpg",
+      len: "1:27",
+      spec: "32-bit float / 48 kHz WAV · Stereo",
+      preview: "../assets/audio/shop/wwdl/dynamic-320k.mp3",
+      price: "$4.00",
+      buy: "https://miuseshare.pocketsflow.com/6b307dbc182198a7ee5572b0"
+    },
+    {
+      en: "Pattern-Style",
+      album: "Instrumental · 纯音乐",
+      alb: "Told Softly · 娓娓道来",
+      cover: "../assets/images/shop/wwdl/pattern-style.jpg",
+      len: "2:24",
+      spec: "32-bit float / 48 kHz WAV · Stereo",
+      preview: "../assets/audio/shop/wwdl/pattern-style-320k.mp3",
+      price: "$4.00",
+      buy: "https://miuseshare.pocketsflow.com/6b307e8d182198a7ee55cf1f"
+    },
+    {
+      en: "Told Softly",
+      album: "Instrumental · 纯音乐",
+      alb: "Told Softly · 娓娓道来",
+      cover: "../assets/images/shop/wwdl/told-softly.jpg",
+      len: "2:40",
+      spec: "32-bit float / 48 kHz WAV · Stereo",
+      preview: "../assets/audio/shop/wwdl/told-softly-320k.mp3",
+      price: "$4.00",
+      buy: "https://miuseshare.pocketsflow.com/6b307fad182198a7ee5603ee"
     }
   ];
 
@@ -730,7 +716,18 @@ body.dwopen{overflow:hidden}
     return el;
   }
 
-  TRACKS.forEach(function(tk, i){ list.appendChild(cardEl(tk, i)); });
+  var lastAlb = "";
+  TRACKS.forEach(function(tk, i){
+    var a = tk.alb || tk.album || "";
+    if (a !== lastAlb){
+      var gh = document.createElement("div");
+      gh.className = "albh";
+      gh.innerHTML = '<b>' + a + '</b>';
+      list.appendChild(gh);
+      lastAlb = a;
+    }
+    list.appendChild(cardEl(tk, i));
+  });
 
   function reset(btn){
     if (!btn) return;
