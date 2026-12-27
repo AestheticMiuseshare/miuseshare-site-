@@ -56,7 +56,7 @@ A: 至少两个地区的音乐元素融合成一首作品；这些元素包括�
 ## 页面 / Pages
 
 - [首页](https://aestheticmiuseshare.github.io/miuseshare-site-): Music, image and text as one art practice. 音乐、图片、文字三位一体的独立艺术创作与音乐游记；另售纯音乐单曲，32-bit float WAV，20 秒试听，付款后直接下载。
-- [音乐游记图](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/atlas.html): The music on this map comes from the places marked on it.
+- [音乐游记图](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/atlas.html): The music on this map comes from the places marked on it: each numbered mark is an album, and every album gathers songs written where those places are.
 - [收听与平台](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/catalog.html): Miuseshare 的收听与平台目录：音乐流媒体上的复调纯音乐与音乐游记曲目、社交主页的新作、音乐游记图、完整歌曲目录，以及纯音乐直购页与邮件订阅，从这里进入。
 - [歌曲目录](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html): Miuseshare 的完整歌曲目录：单曲与专辑曲目逐首列出，每首附封面、试听链接与中文标签，可按编号或曲名查找，点开就能听，也能从这一页跳去直售页购买纯音乐作品。
 - [纯音乐直售](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/shop.html): Buy instrumental WAV tracks, 32-bit float, 20-second free preview · 纯音乐单曲直售：32-bit float WAV（48／88.2 kHz），或制作时本就是 128 kbps 的 MP3，付款后直接下载，不用注册。
