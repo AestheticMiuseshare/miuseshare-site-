@@ -2,8 +2,8 @@
 """根据仓库内现有页面自动生成 sitemap.xml；lastmod 取该文件最后一次 git 提交日期。
 
 规则：
-- 扫描 index.html、pages/*.html、pages/doc/*.html、pages/songscatalog.txt；
-- 排除 google 验证码等非内容页，以及 pages/*.orig.html 这类备份页；
+- 扫描 index.html、pages/*.html、pages/doc/*.html；
+- 排除 google 验证码等非内容页、pages/*.orig.html 这类备份页、pages/vault.html（该页自带 noindex），以及不带 .html 后缀的数据文件（如 pages/songscatalog.txt）；
 - changefreq / priority 按页面类型分类；新增页面会自动进 sitemap，无需手改。
 """
 import subprocess
@@ -35,8 +35,6 @@ def git_lastmod(rel: str) -> str:
 def classify(rel: str):
     if rel == "index.html":
         return ("monthly", "0.9")
-    if rel == "pages/songscatalog.txt":
-        return ("weekly", "0.8")
     if rel in ("pages/catalog.html", "pages/songlist.html"):
         return ("weekly", "0.85")
     if rel.startswith("pages/as-"):
@@ -52,13 +50,18 @@ def collect():
     if pages_dir.exists():
         for p in sorted(pages_dir.glob("*.html")):
             rels.append(str(p.relative_to(ROOT)))
-        if (pages_dir / "songscatalog.txt").exists():
-            rels.append("pages/songscatalog.txt")
         doc_dir = pages_dir / "doc"
         if doc_dir.exists():
             for p in sorted(doc_dir.glob("*.html")):
                 rels.append(str(p.relative_to(ROOT)))
-    rels = [r for r in rels if not Path(r).name.startswith("google") and not Path(r).name.endswith(".orig.html")]
+    skip_names = {"vault.html"}
+    rels = [
+        r for r in rels
+        if not Path(r).name.startswith("google")
+        and not Path(r).name.endswith(".orig.html")
+        and Path(r).name not in skip_names
+        and r.endswith(".html")
+    ]
 
     def key(r):
         if r == "index.html":
