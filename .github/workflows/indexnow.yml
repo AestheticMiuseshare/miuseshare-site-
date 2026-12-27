@@ -1,0 +1,39 @@
+name: IndexNow 推送
+
+# 主分支有页面类文件变动时，把改动过的地址推给 api.indexnow.org（必应 / Yandex 系）
+# 独立工作流：这里失败不影响 Pages 构建与部署，也不会改仓库任何文件
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "pages/**"
+      - "style.css"
+      - "assets/**"
+      - "scripts/indexnow.py"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: true
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 取仓库（需要基准提交用于比对改动）
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 等 Pages 部署完成
+        # Pages 构建实测 55–60 秒；留出余量，避免引擎来抓时拿到的还是上一版
+        run: sleep 90
+
+      - name: 推送本次改动的页面
+        env:
+          INDEXNOW_KEY: b580931b4dce5783fbf9bf25cee0a1a4
+          INDEXNOW_BASE: ${{ github.event.before }}
+        run: python3 scripts/indexnow.py --changed
