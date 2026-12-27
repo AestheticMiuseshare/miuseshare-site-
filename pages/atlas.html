@@ -1,4 +1,4 @@
-<!-- ATLAS v14 · 2026-12-18 · 页尾加折叠问答（页面内容 / 世界音乐定义 / 地图与融合） -->
+<!-- ATLAS v16 · 2026-12-27 19:50 · head 补 canonical 与 OG／Twitter 卡片；页面最下方加 Kit 邮件订阅卡；页面正文与地图脚本未动 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,6 +6,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Music Travelogue Atlas · Miuseshare</title>
 <meta name="description" content="The music on this map comes from the places marked on it.">
+<link rel="canonical" href="https://aestheticmiuseshare.github.io/miuseshare-site-/pages/atlas.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Music Travelogue Atlas · Miuseshare">
+<meta property="og:description" content="The music on this map comes from the places marked on it.">
+<meta property="og:url" content="https://aestheticmiuseshare.github.io/miuseshare-site-/pages/atlas.html">
+<meta property="og:site_name" content="Miuseshare">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Music Travelogue Atlas · Miuseshare">
+<meta name="twitter:description" content="The music on this map comes from the places marked on it.">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <style>
 :root{--ink:#22303f;--ink-2:#5b6b7d;--ink-3:#93a3b6;--line:#e6ebf2;
@@ -91,6 +100,15 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .qa-item h3 em{font-style:normal;font-weight:700;font-size:.92rem;color:var(--ink)}
 .qa-item p{margin:0;font-size:.9rem;line-height:1.7;color:#3d4b5c}
 .qa-item p.en{margin:0 0 10px;font-size:.82rem;line-height:1.65;color:var(--ink-3)}
+.sub-card{margin:14px 0 0;border:1px solid var(--line);border-radius:14px;background:#fff;padding:15px 15px 13px}
+.sub-card .t{font-size:1rem;font-weight:700;color:var(--ink);letter-spacing:-.01em;line-height:1.3}
+.sub-card .tz{font-size:.85rem;color:var(--ink-3);margin-top:3px}
+.sub-card .d{font-size:.82rem;line-height:1.62;margin:9px 0 12px;color:var(--ink-2)}
+.sub-card .d .zh{color:var(--ink-2)}
+.sub-card form{display:flex;gap:8px}
+.sub-card input{flex:1 1 auto;width:0;min-width:0;height:42px;padding:0 12px;font-size:.9rem;color:var(--ink);border:1px solid #d7dfec;border-radius:9px;background:#fff;outline:none;-webkit-appearance:none}
+.sub-card button{flex:0 0 auto;height:42px;padding:0 14px;font-size:.86rem;font-weight:600;color:#fff;background:var(--blue);border:0;border-radius:9px;cursor:pointer;white-space:nowrap}
+.sub-card .n{font-size:.7rem;color:var(--ink-3);margin-top:9px;line-height:1.5}
 </style>
 <script type="application/ld+json" id="atlas-ld">
 {
@@ -358,6 +376,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
     </a>
   </div>
 
+
 <details class="qa">
   <summary>音乐游记图与世界音乐<em>Music travelogue map and world music</em></summary>
   <div class="qa-item">
@@ -371,6 +390,20 @@ body{margin:0;background:var(--bg);color:var(--ink);
     <p>至少两个地区的音乐元素，融合成一首作品。这些元素包括节拍、节奏型、特色乐器、唱腔、题材，以及地方人文——当地的文化特色。</p>
   </div>
 </details>
+
+<section class="sub-card" id="subcard-atlas">
+    <div class="t">Unreleased songs &amp; music travelogues</div>
+    <div class="tz">未发行新曲与音乐游记</div>
+    <div class="d">
+      <p>New songs and travelogues come to your inbox with a listening link.</p>
+      <p class="zh">新曲和游记更新时，试听链接直接发到你邮箱。</p>
+    </div>
+    <form action="https://app.kit.com/forms/10356338/subscriptions" method="post" target="_blank">
+      <input type="email" name="email_address" placeholder="you@example.com" aria-label="Email" required>
+      <button type="submit">Subscribe 订阅</button>
+    </form>
+    <div class="n">No ads, never shared. 不发广告，不转给任何人。</div>
+  </section>
 </div>
 <script>
 (function(){
