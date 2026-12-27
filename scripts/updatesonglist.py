@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# UPDATESONGLIST · 2026-12-27 18:05 · PAGES 17 条（新增首页，含 pages/shop.html）；llms 新增「站内问答 / FAQ」5 条（费用、税、交付、买家账号、起步方式）；SAME_AS 统一 12 条，由脚本自动回写 index.html 与 catalog.html
+# UPDATESONGLIST · 2026-12-27 20:26 · PAGES 里 catalog 的兜底描述换成新 meta 文案；feed 的 channel 标题与描述补长到必应建议区间（50-60 / 150-160 字符）；其余生成逻辑未动
 """
 updatesonglist.py
 数据源：pages/songscatalog.txt
@@ -38,7 +38,7 @@ PAGES = [
     ("音乐游记图", "pages/atlas.html",
      "The music on this map comes from the places marked in it."),
     ("收听与平台", "pages/catalog.html",
-     "Miuseshare艺术欣赏渠道与社交主页链接"),
+     "Miuseshare 的收听与平台总目录：在音乐流媒体平台收听复调纯音乐与音乐游记曲目，在社交主页看到新作与过程记录，在音乐游记图里对照作品与它的来处，再进完整歌曲目录逐曲挑选，或到直购页购买 32-bit 48kHz 的 WAV 作品，也可以留邮箱订阅未发行新曲。想从哪开始听、在哪里看到新发布，从这一页进去就可以。"),
     ("歌曲目录", "pages/songlist.html",
      "Miuseshare完整歌曲目录"),
     ("纯音乐直售", "pages/shop.html",
@@ -621,9 +621,9 @@ def generate_rss(tracks: list[dict]) -> None:
     rss = f'''<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
 <channel>
-<title>Miuseshare Music</title>
+<title>Miuseshare Music · Polyphonic Instrumental, Music Travelogue</title>
 <link>{SITE}</link>
-<description>Miuseshare music track feed</description>
+<description>Every track Miuseshare releases: polyphonic instrumental music and the Music Travelogue series, each with cover artwork and a line in English and Chinese.</description>
 <lastBuildDate>{build_date}</lastBuildDate>
 {"".join(items)}
 </channel>
