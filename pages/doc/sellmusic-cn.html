@@ -1,10 +1,11 @@
-<!-- SELLMUSIC-CN · 2026-12-28 21:56 · 第 3 步改按国家：中国三格（银行账号、CNAPS 码、命名）配中文实拍；首段「我自己做音乐」；CTA「免费注册，不用月费」；补 BreadcrumbList -->
+<!-- SELLMUSIC-CN · 2026-12-28 23:24 · 配色收敛到截图取色：#F2F5FF 浅蓝 / #FFFFFF 白 / #2563EB 蓝；正文 #27303D、次要 #6F7684、细边 #D7DDED；补 MusicGroup 节点解决 author 悬空引用 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#F2F5FF">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>怎么在全球卖数字艺术品？三步上架，卖出才扣费 | Miuseshare</title>
 <meta name="description" content="不用搭店，也不用先付月费：注册、上传、定价三步就能把自己的数字艺术品放到全球卖，各国买家都能付款，卖出去之后才按比例扣平台费，提现到本地银行账户或钱包。">
@@ -17,108 +18,188 @@
 <link href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../style.css">
 <style>
-body{background:#F5F7FB}
-body h3{font-size:1.05rem;font-weight:600;margin:1.7rem 0 .5rem;padding-left:.7rem;border-left:3px solid #2E62D2}
+body{background:#F2F5FF;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#27303D}
+body h3{font-size:1.05rem;font-weight:600;margin:1.7rem 0 .5rem;padding-left:.7rem;border-left:3px solid #2563EB}
 body h2{margin-top:2.2rem;font-size:1.18rem}
 p{line-height:1.85;margin:.7rem 0}
 ul,ol{line-height:1.85;margin:.5rem 0 0}
-.art-no{font-size:.85rem;letter-spacing:.08em;color:#5a6472;margin-bottom:.35rem;text-align:left}
+.art-no{font-size:.85rem;letter-spacing:.08em;color:#6F7684;margin-bottom:.35rem;text-align:left}
 .tag-line{font-size:.95rem;line-height:1.9;opacity:.85;margin-top:1rem}
-.site-title{text-align:left;font-size:clamp(1.62rem,4.4vw,2rem)}
-.site-subtitle{text-align:left;color:#27313d}
-.head-rule{border-bottom:1px solid #E4E9F3;padding-bottom:.55rem}
+.site-title{text-align:left;font-size:clamp(1.5rem,5.4vw,1.8rem);font-weight:800;letter-spacing:-.02em;color:#27303D}
+.site-subtitle{text-align:left;font-size:.87rem;color:#6F7684}
+.head-rule{border-bottom:1px solid #D7DDED;padding-bottom:.55rem}
 .lead{font-size:.95rem;opacity:.9;margin:1.1rem 0}
-.kp{display:grid;gap:.55rem;margin:1.1rem 0}
-.kp div{border:1px solid #E4E9F3;border-left:3px solid #2E62D2;border-radius:8px;background:#ffffff;padding:.65rem .8rem}
-.kp b{display:block;font-size:.93rem;color:#25303f;margin-bottom:.15rem}
+.kp{display:grid;gap:.8rem;margin:1.1rem 0;background:#ffffff;border:0;border-radius:16px;padding:.9rem 1rem}
+.kp div{background:none;border:0;border-radius:0;padding:0}
+.kp b{display:block;font-size:.95rem;font-weight:800;color:#2563EB;margin-bottom:.2rem}
 .kp span{font-size:.9rem;line-height:1.72;opacity:.92}
-.tw{width:100%;border-collapse:collapse;margin:.8rem 0;font-size:.85rem;line-height:1.7}
-.tw th,.tw td{border:1px solid #E4E9F3;padding:.45rem .6rem;text-align:left;vertical-align:top}
+.tw-wrap{margin:.9rem 0;border:0;border-radius:16px;overflow:hidden;background:#ffffff}
+.tw{width:100%;border-collapse:collapse;margin:0;font-size:.85rem;line-height:1.7}
+.tw th,.tw td{border-bottom:1px solid #D7DDED;border-right:1px solid #D7DDED;padding:.5rem .65rem;text-align:left;vertical-align:top}
+.tw tr:last-child td{border-bottom:none}
+.tw td:last-child{border-right:none}
 .tw th{background:#ffffff;font-weight:600;width:38%}
 .faq dt{font-weight:600;margin-top:.9rem;font-size:.95rem}
 .faq dd{margin:.25rem 0 0;opacity:.85;line-height:1.8;font-size:.9rem}
-.recap{background:#ffffff;border:1px solid #E4E9F3;border-radius:10px;padding:.8rem 1rem;margin:1rem 0;font-size:.9rem;line-height:1.9}
+.recap{background:#ffffff;border:0;border-radius:16px;padding:.8rem 1rem;margin:1rem 0;font-size:.9rem;line-height:1.9}
 .case ol{list-style:none;margin:9px 0 0;padding:0;display:grid;gap:5px}
 .case li{display:flex;gap:7px;align-items:flex-start}
-.case li span.n{flex:0 0 auto;width:17px;height:17px;border-radius:50%;background:#EAF0FF;color:#2E62D2;font-size:.68rem;font-weight:700;display:grid;place-items:center;margin-top:2px}
-.case li div{font-size:.77rem;font-weight:600;color:#25303f;line-height:1.5}
-.case li div i{font-style:normal;display:block;font-size:.75rem;font-weight:500;color:#4f4f4f}
-.case .tip{margin:12px 0 0;padding:10px 12px;border:1px solid #D6E2F7;border-radius:10px;background:#F2F5FF;overflow-wrap:anywhere}
-.case .tip .lab{display:block;font-size:.75rem;font-weight:700;letter-spacing:.01em;color:#2E62D2;line-height:1.5}
+.case li span.n{flex:0 0 auto;width:17px;height:17px;border-radius:50%;background:#F2F5FF;color:#2563EB;font-size:.68rem;font-weight:700;display:grid;place-items:center;margin-top:2px}
+.case li div{font-size:.77rem;font-weight:600;color:#27303D;line-height:1.5}
+.case li div i{font-style:normal;display:block;font-size:.75rem;font-weight:500;color:#27303D}
+.case{background:#ffffff;border:0;border-radius:16px;padding:.85rem .95rem;margin:1rem 0}
+.case .tip{margin:12px 0 0;padding:10px 12px;border:1px solid #D7DDED;border-radius:12px;background:#F2F5FF;overflow-wrap:anywhere}
+.case .tip .lab{display:block;font-size:.78rem;font-weight:800;letter-spacing:.01em;color:#2563EB;line-height:1.5}
 .case .tip .lab.sub{margin-top:2px}
-.case .tip .tx{display:block;margin-top:4px;font-size:.74rem;line-height:1.6;color:#6B7789}
-.case .tip .tx .en{display:block;color:#25303f;font-weight:500}
+.case .tip .tx{display:block;margin-top:4px;font-size:.74rem;line-height:1.6;color:#6F7684}
+.case .tip .tx .en{display:block;color:#27303D;font-weight:500}
 .case .tip .tx .cnw{display:block;margin-top:3px}
-.case .cta{position:relative;display:flex;align-items:center;justify-content:center;margin-top:11px;background:#2E62D2;color:#fff;text-decoration:none;border-radius:11px;padding:11px 13px;box-shadow:0 2px 8px rgba(110,155,197,.22)}
+.case .cta{position:relative;display:flex;align-items:center;justify-content:center;margin-top:11px;background:#2563EB;color:#fff;text-decoration:none;border-radius:16px;padding:11px 13px;box-shadow:0 2px 8px rgba(110,155,197,.22)}
 .case .cta b{text-align:center;padding:0 8px;line-height:1.35;font-size:.88rem;font-weight:800;letter-spacing:-.005em}
 .case .cta b span{display:inline}
 .case .cta svg{position:absolute;right:13px;top:50%;transform:translateY(-50%);width:14px;height:14px}
-.case .ctanote{margin-top:8px;font-size:.71rem;color:#4f4f4f;line-height:1.5}
-.case .ctanote b{color:#25303f;font-weight:700}
-.case .ctanote .tl{display:block;font-size:.69rem;color:#5b6a7d;line-height:1.5}
+.case .ctanote{margin-top:8px;font-size:.71rem;color:#27303D;line-height:1.5}
+.case .ctanote b{color:#27303D;font-weight:700}
+.case .ctanote .tl{display:block;font-size:.69rem;color:#27303D;line-height:1.5}
 .case .ctanote .tl.cngap{margin-top:2px}
 .case .ctanote .cnw{white-space:nowrap}
-.case .foot{margin-top:10px;padding-top:9px;border-top:1px solid #E4E9F3;font-size:.73rem;color:#666;line-height:1.5}
+.case .foot{margin-top:10px;padding-top:9px;border-top:1px solid #D7DDED;font-size:.73rem;color:#27303D;line-height:1.5}
 .case .fq{margin-top:10px}
-.case .ct b{display:block;font-size:1rem;color:#25303f}
-.case .ct em{display:block;font-style:normal;font-size:.75rem;color:#65758a;margin-top:2px}
+.case .ct b{display:block;font-size:1rem;font-weight:800;color:#2563EB}
+.case .ct em{display:block;font-style:normal;font-size:.75rem;color:#27303D;margin-top:2px}
 .case .fq div{margin-bottom:9px}
-.case .fq div b{display:block;font-size:.79rem;color:#25303f}
-.case .fq div span{display:block;font-size:.77rem;color:#424c5a;line-height:1.62}
+.case .fq div b{display:block;font-size:.8rem;font-weight:800;color:#2563EB}
+.case .fq div span{display:block;font-size:.77rem;color:#27303D;line-height:1.62}
 
 
 
-.hero-img{max-width:700px;margin:1.2rem auto 1.5rem;border-radius:14px;overflow:hidden;line-height:0}
+.hero-img{max-width:660px;margin:1.2rem auto 1.5rem;border-radius:16px;overflow:hidden;line-height:0}
 .hero-img img{width:100%;height:auto;display:block}
-.hero-svg{max-width:700px;margin:1.2rem auto 1.5rem;border:1px solid #E4E9F3;border-radius:12px;overflow:hidden;background:#ffffff}
+.hero-svg{max-width:660px;margin:1.2rem auto 1.5rem;border:0;border-radius:12px;overflow:hidden;background:#ffffff}
 .hero-svg svg{width:100%;height:auto;display:block}
 .steps-ic{display:none}
-.sep-wave{max-width:700px;margin:1.6rem auto .4rem;opacity:.5}
+.sep-wave{max-width:660px;margin:1.6rem auto .4rem;opacity:.5}
 .sep-wave svg{width:100%;height:auto;display:block}
 
-.shot{width:100%;max-width:700px;margin:1.1rem auto 1.4rem;border:1px solid #E4E9F3;border-radius:12px;overflow:hidden;background:#fff}
+.shot{width:100%;max-width:660px;margin:1.1rem auto 1.4rem;border:0;border-radius:16px;overflow:hidden;background:#fff}
 .shot img{width:100%;max-width:100%;height:auto;display:block}
-.shot figcaption{font-size:.8rem;line-height:1.7;color:#5b6a7d;padding:.7rem .9rem;border-top:1px solid #E9EDF5;background:#ffffff}
-.prep{background:#ffffff;border-left:3px solid #2E62D2;border-radius:4px;padding:.7rem .9rem;font-size:.86rem;line-height:1.8;color:#33415c;margin:.8rem 0 0}
+.shot figcaption{font-size:.8rem;line-height:1.7;color:#27303D;padding:.7rem .9rem;border-top:1px solid #D7DDED;background:#ffffff}
+.prep{background:#ffffff;border-left:3px solid #2563EB;border-radius:16px;padding:.7rem .9rem;font-size:.86rem;line-height:1.8;color:#27303D;margin:.8rem 0 0}
 
 .step{margin:0 0 1.4rem}
 .step h3{display:flex;align-items:center;gap:.55rem;font-size:1.02rem;margin:1.7rem 0 .55rem;line-height:1.5}
-.step h3 span{display:inline-flex;align-items:center;justify-content:center;flex:none;width:1.45rem;height:1.45rem;border-radius:50%;background:#2E62D2;color:#fff;font-size:.78rem;font-weight:600}
+.step h3 span{display:inline-flex;align-items:center;justify-content:center;flex:none;width:1.45rem;height:1.45rem;border-radius:50%;background:#2563EB;color:#fff;font-size:.78rem;font-weight:600}
 .shot.m{width:100%;max-width:340px;margin:.9rem auto 1rem}
 .shot.m img{width:100%;height:auto}
 </style>
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "Article",
-  "mainEntityOfPage": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/sellmusic-cn.html",
-  "url": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/sellmusic-cn.html",
-  "headline": "怎么在全球卖数字艺术品？三步上架，卖出才扣费",
-  "description": "不用搭店，也不用先付月费：注册、上传、定价三步就能把自己的数字艺术品放到全球卖，各国买家都能付款，卖出去之后才按比例扣平台费，提现到本地银行账户或钱包。",
-  "inLanguage": "zh-CN",
-  "articleSection": "数字艺术品销售",
-  "author": {"@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"},
-  "publisher": {"@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"},
-  "image": "https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/oglinkportal.jpg",
-  "datePublished": "2026-12-28",
-  "dateModified": "2026-12-28",
-  "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/sellmusic-cn.html#article"
-}</script>
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {"@type": "Question", "name": "要不要先搭一个店，或者先付月费？",
-     "acceptedAnswer": {"@type": "Answer", "text": "不用。注册后开一个创作者主页，上传作品、自己定价，每件作品自动生成一条付款链接；没有月费，只在卖出去的时候按销售额扣平台费。"}},
-    {"@type": "Question", "name": "全球的买家都能买吗？钱怎么到我手里？",
-     "acceptedAnswer": {"@type": "Answer", "text": "买家在任何国家打开链接都能用银行卡、Apple Pay、Google Pay 或本地方式付款。官方说明里 160+ 个国家的卖家可以收款，提现到本地银行账户或加密钱包；具体到你的国家和银行，要在后台核对一遍。"}},
-    {"@type": "Question", "name": "平台费到底扣多少？",
-     "acceptedAnswer": {"@type": "Answer", "text": "以 Pocketsflow 为例：平台费是销售额的 2%，支付渠道手续费按成本价收取，另有每单几美分的固定小额项，例如欺诈筛查；只在成交时扣，没有月费。提现另收 1%、最低 1 美元。"}},
-    {"@type": "Question", "name": "买家那边的税由谁处理？",
-     "acceptedAnswer": {"@type": "Answer", "text": "后台把税费处理设成由平台代收代缴后，买家所在国家如有销售税或 VAT，结账时在售价外另计，由平台收取并上缴；这笔不算卖家收入，卖家自己的税务义务仍要自负。"}},
-    {"@type": "Question", "name": "数字商品能退货吗？",
-     "acceptedAnswer": {"@type": "Answer", "text": "Pocketsflow 条款写明：数字商品交付后立即生效，改变主意一般不退；商品有缺陷或与描述明显不符，买家在 14 天内联系平台，平台可以修、换或退款。"}}
-  ]
-}</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "MusicGroup",
+   "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare",
+   "name": "Miuseshare",
+   "alternateName": "AestheticMiuseshare",
+   "url": "https://aestheticmiuseshare.github.io/miuseshare-site-/",
+   "image": "https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/oglinkportal.jpg",
+   "sameAs": [
+    "https://musicbrainz.org/artist/e2bf6774-ffae-415e-9260-1236a8d764b6",
+    "https://open.spotify.com/artist/7vwb1kB95fV6RSojuJN516",
+    "https://music.apple.com/cn/artist/miuseshare/1896474705",
+    "https://music.amazon.com/artists/B0GX6T9FCY/miuseshare",
+    "https://youtube.com/channel/UC7-dcWv8guFznVXXn-ao3xw",
+    "https://www.discogs.com/artist/18539858-Miuseshare",
+    "https://substack.com/@miuseshare"
+   ]
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "Article",
+   "mainEntityOfPage": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/sellmusic-cn.html",
+   "url": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/sellmusic-cn.html",
+   "headline": "怎么在全球卖数字艺术品？三步上架，卖出才扣费",
+   "description": "不用搭店，也不用先付月费：注册、上传、定价三步就能把自己的数字艺术品放到全球卖，各国买家都能付款，卖出去之后才按比例扣平台费，提现到本地银行账户或钱包。",
+   "inLanguage": "zh-CN",
+   "articleSection": "数字艺术品销售",
+   "author": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
+   },
+   "publisher": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
+   },
+   "image": "https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/oglinkportal.jpg",
+   "datePublished": "2026-12-28",
+   "dateModified": "2026-12-28",
+   "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/sellmusic-cn.html#article"
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "要不要先搭一个店，或者先付月费？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "不用。注册后开一个创作者主页，上传、定价就能卖；没有月费，只在成交时按销售额扣平台费。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "全球的买家都能买吗？钱怎么到我手里？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "买家打开链接就能用银行卡、Apple Pay、Google Pay 或本地方式付款。余额是美元，提现到国内银行卡时到账就是人民币；个人用身份证验证即可开通，不需要公司，也不需要 Stripe 或 PayPal。具体到你所在银行的规则，以后台提示为准。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "平台费到底扣多少？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "平台费 2%、渠道手续费按成本、每单几美分固定项，提现再收 1%、最低 1 美元。卖 4 美元的单曲，扣完仍剩得下有意义的部分。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "买家那边的税由谁处理？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "后台把税费处理设成由平台代收代缴后，买家所在国家如有销售税或 VAT，结账时在售价外另计，由平台收取并上缴；这笔不算卖家收入，你自己的税务义务仍要自负。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "数字商品能退货吗？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "条款写明：数字商品交付后立即生效，改变主意一般不退；有缺陷或与描述明显不符，买家在 14 天内联系平台，平台可以修、换或退款。"
+     }
+    }
+   ]
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Miuseshare",
+     "item": "https://aestheticmiuseshare.github.io/miuseshare-site-/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "卖数字艺术品",
+     "item": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/sellmusic-cn.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "edcbce576d504bb8bd4a30b8d9b3335d"}'></script><!-- End Cloudflare Web Analytics -->
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AestheticMiuseshare">
@@ -135,20 +216,13 @@ ul,ol{line-height:1.85;margin:.5rem 0 0}
 <meta name="twitter:title" content="怎么在全球卖数字艺术品？三步上架，卖出才扣费 | Miuseshare">
 <meta name="twitter:description" content="不用搭店、不用月费：注册、上传、定价三步挂上架，全球买家都能付款，卖出去才按比例扣费。">
 <meta name="twitter:image" content="https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/oglinkportal.jpg">
-<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {"@type": "ListItem", "position": 1, "name": "Miuseshare", "item": "https://aestheticmiuseshare.github.io/miuseshare-site-/"},
-    {"@type": "ListItem", "position": 2, "name": "卖数字艺术品", "item": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/sellmusic-cn.html"}
-  ]
-}</script>
+<link rel="icon" type="image/svg+xml" href="/miuseshare-site-/favicon.svg">
+
 </head>
 <body>
 
-<a href="../catalog.html" style="max-width:700px;margin:0 auto 1.5rem auto;padding:0.7rem 1.2rem;border-radius:12px;border:1px solid #e2e2e2;background:#fcfcfc;display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:inherit;">
-  <span style="font-family:'ZCOOL XiaoWei',serif;font-size:1rem;color:#333;">歌曲目录</span>
+<a href="../catalog.html" style="max-width:660px;margin:0 auto 1.5rem auto;padding:0.7rem 1.2rem;border-radius:16px;border:0;background:#ffffff;display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:inherit;">
+  <span style="font-family:'ZCOOL XiaoWei',serif;font-size:1rem;color:#27303D;">歌曲目录</span>
   <span style="font-size:1.2rem;">→</span>
 </a>
 
@@ -167,7 +241,7 @@ ul,ol{line-height:1.85;margin:.5rem 0 0}
   <div><b>三步上架，不用等审核</b><span>注册、上传、定价，每件作品自动有一条付款链接；结账、税、交付和争议都由平台处理。</span></div>
   <div><b>前 $500 销售额免平台费</b><span>平台页写明：前 $500 销售额不收平台费，之后按销售额 2% 收；没有月费，没有开通费，没成交就不花钱。</span></div>
 </div>
-<div class="sep-wave" aria-hidden="true"><svg viewBox="0 0 700 24"><g fill="none" stroke="#25303f" stroke-width="1.4" stroke-linecap="round"><path d="M0 12q18 -8 36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0"/></g></svg></div>
+<div class="sep-wave" aria-hidden="true"><svg viewBox="0 0 700 24"><g fill="none" stroke="#27303D" stroke-width="1.4" stroke-linecap="round"><path d="M0 12q18 -8 36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0"/></g></svg></div>
 <p class="prep"><b>开卖前只要准备三样：</b>作品文件（WAV 或 PDF）、一句英文简介、一个价格。没有公司、没有外币卡、没有 PayPal，都不影响开通。</p>
 
 <h2>六步走完：从注册到第一条付款链接</h2>
@@ -245,7 +319,7 @@ ul,ol{line-height:1.85;margin:.5rem 0 0}
     <span class="tl"><b>Pocketsflow</b> · 平台费 2%、渠道手续费按成本、每单几美分，只在成交时扣；提现另收 1%、最低 1 美元</span>
     <span class="tl cngap">税在交由平台代收代缴后于结账另计</span>
   </div>
-  <a class="cta" href="https://www.pocketsflow.com/?ref=PF-1k5p9jic7eca" target="_blank" rel="noopener">
+  <a class="cta" href="https://www.pocketsflow.com/?ref=PF-1k5p9jic7eca" target="_blank" rel="sponsored noopener">
     <b>免费注册，不用月费</b>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
   </a>
@@ -253,13 +327,13 @@ ul,ol{line-height:1.85;margin:.5rem 0 0}
 </section>
 
 <h2>费率和提现，一行一行看</h2>
-<table class="tw">
+<div class="tw-wrap"><table class="tw">
 <tr><th>平台费</th><td>销售额的 2%；前 $500.00 销售额免收</td></tr>
 <tr><th>银行卡处理费</th><td>2.5% + $0.30，按成本价收；国际卡 +1%，买家以其他货币付款再 +1%</td></tr>
 <tr><th>欺诈筛查</th><td>每笔付款 $0.07</td></tr>
 <tr><th>提现</th><td>每笔 1%、最低 $1；银行提现另收 $2.50</td></tr>
 <tr><th>月费 / 开通费</th><td>无。没成交就不花钱</td></tr>
-</table>
+</table></div>
 
 <h2>两句话说完注意点</h2>
 <p>数字商品交付即生效，改变主意一般不退；有缺陷或与描述明显不符，买家在 14 天内找平台处理。买家在哪都能付，但你的钱能不能提、提到哪里，要按自己的国家在后台确认一次。</p>
@@ -282,28 +356,28 @@ ul,ol{line-height:1.85;margin:.5rem 0 0}
 
 <div class="recap">
 一句话总结：把自己的数字艺术品放到这类平台上，注册三步即可开卖，全球买家都能付款，没有固定费用，只在卖出去时按比例扣，钱提到本地账户。<br>
-想了解我个人的艺术审美体系，去看<a href="../as-cn.html" style="color:#2E62D2;">审美体系</a>；想直接买走纯音乐，去<a href="../shop.html" style="color:#2E62D2;">纯音乐直购</a>。
+想了解我个人的艺术审美体系，去看<a href="../as-cn.html" style="color:#2563EB;">审美体系</a>；想直接买走纯音乐，去<a href="../shop.html" style="color:#2563EB;">纯音乐直购</a>。
 </div>
 
 <p class="tag-line">#数字艺术品 #独立创作者 #数字产品销售 #全球售卖 #创作者商业</p>
 
-<div style="max-width:700px;margin:0 auto 1.5rem auto;padding:0;border-radius:12px;border:1px solid #e2e2e2;background:#fcfcfc;display:flex;align-items:center;">
-  <a href="../shop.html" style="flex:1;padding:0.7rem 1.2rem;display:flex;align-items:center;text-decoration:none;color:#333;">
+<div style="max-width:660px;margin:0 auto 1.5rem auto;padding:0;border-radius:16px;border:0;background:#ffffff;display:flex;align-items:center;">
+  <a href="../shop.html" style="flex:1;padding:0.7rem 1.2rem;display:flex;align-items:center;text-decoration:none;color:#27303D;">
     <span style="font-size:1.2rem;">←</span>
-    <span style="font-size:1rem;margin-left:0.5rem;">纯音乐直购</span>
+    <span style="font-size:1rem;margin-left:0.5rem;">音乐直购</span>
   </a>
-  <div style="width:1px;height:2rem;background:#dddddd;"></div>
-  <a href="../as-cn.html" style="flex:1;padding:0.7rem 1.2rem;display:flex;align-items:center;justify-content:flex-end;text-decoration:none;color:#333;">
+  <div style="width:1px;height:2rem;background:#D7DDED;"></div>
+  <a href="../as-cn.html" style="flex:1;padding:0.7rem 1.2rem;display:flex;align-items:center;justify-content:flex-end;text-decoration:none;color:#27303D;">
     <span style="font-size:1rem;margin-right:0.5rem;">审美体系</span>
     <span style="font-size:1.2rem;">→</span>
   </a>
 </div>
 
-<a href="../catalog.html" style="max-width:700px;margin:0 auto 1.5rem auto;padding:0.7rem 1.2rem;border-radius:12px;border:1px solid #e2e2e2;background:#fcfcfc;display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:inherit;">
+<a href="../catalog.html" style="max-width:660px;margin:0 auto 1.5rem auto;padding:0.7rem 1.2rem;border-radius:16px;border:0;background:#ffffff;display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:inherit;">
   <span style="font-family:'ZCOOL XiaoWei',serif;font-size:1rem;">歌曲目录</span>
   <span style="font-size:1.2rem;">→</span>
 </a>
-<a href="../../index.html" style="max-width:700px;margin:0 auto 1.5rem auto;padding:0.7rem 1.2rem;border-radius:12px;border:1px solid #e2e2e2;background:#fcfcfc;display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:inherit;">
+<a href="../../index.html" style="max-width:660px;margin:0 auto 1.5rem auto;padding:0.7rem 1.2rem;border-radius:16px;border:0;background:#ffffff;display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:inherit;">
   <span style="font-size:1rem;">返回首页</span>
   <span style="font-size:1.2rem;">→</span>
 </a>
