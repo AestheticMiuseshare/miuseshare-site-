@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# UPDATESONGLIST · 2026-12-27 20:26 · PAGES 里 catalog 的兜底描述换成新 meta 文案；feed 的 channel 标题与描述补长到必应建议区间（50-60 / 150-160 字符）；其余生成逻辑未动
+# UPDATESONGLIST · 2026-12-28 13:47 · 新增 normalize_cover：封面地址不管是 raw.githubusercontent、github.com/…/blob/main/…、还是站点绝对地址，一律自动收成 ../assets/… 相对路径，并去掉 ?raw=true 尾巴；解析与 RSS 共用；其余逻辑未动
 """
 updatesonglist.py
 数据源：pages/songscatalog.txt
@@ -228,6 +228,29 @@ def read_body() -> str:
     return raw.strip("\n")
 
 
+GITHUB_ASSET_RE = re.compile(
+    r"^(?:"
+    r"https://raw\.githubusercontent\.com/[^/]+/[^/]+/[^/]+/"
+    r"|https://github\.com/[^/]+/[^/]+/(?:blob|raw)/[^/]+/"
+    r"|https://[^/]+/miuseshare-site-/)"
+    r"(?=assets/)", re.I)
+
+
+def normalize_cover(url: str) -> str:
+    """把从 GitHub 网页复制来的封面地址收成站点内相对路径 ../assets/…
+
+    认 raw.githubusercontent.com/owner/repo/branch/…、github.com/owner/repo/blob|raw/branch/…、
+    aestheticmiuseshare.github.io/miuseshare-site-/… 这几种写法；顺带去掉 ?raw=true 之类尾巴。
+    blob 链接打开是网页不是图片，raw 域名在国内网络常被拦，站点自身域名与页面同源最稳。
+    """
+    if not url:
+        return url
+    url = url.split("?")[0].split("#")[0]
+    if not GITHUB_ASSET_RE.match(url):
+        return url
+    return GITHUB_ASSET_RE.sub("../", url, count=1)
+
+
 def parse_tracks(body: str) -> list[dict]:
     tracks = []
     blocks = re.split(r"\n\s*\n", body)
@@ -283,7 +306,7 @@ def parse_tracks(body: str) -> list[dict]:
                 m_src = re.search(r'src="([^"]+)"', l)
                 m_alt = re.search(r'alt="([^"]+)"', l)
                 if m_src:
-                    cover_url = m_src.group(1)
+                    cover_url = normalize_cover(m_src.group(1))
                 # 直接取songscatalog.txt文件中原有的alt文本
                 if m_alt:
                     cover_alt = m_alt.group(1)
