@@ -1,5 +1,5 @@
 <!-- 电脑星空版 -->
-<!-- 2026-12-27 21:07 · 首页 title/og:title/twitter:title 收成 56 宽英文整句；meta/og/twitter 描述同步收到 154 宽（原 258）；正文与卡片一个字未动 -->
+<!-- 2026-12-28 22:15 · 指南组标题改「作品售卖｜Works for Sale」，两张卡改单行标题 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -125,6 +125,17 @@ body{
     font-size:1rem;
     color:#3366dd;
 }
+
+
+/* 指南卡：单行标题，高度与相邻目录卡齐平 */
+.card.feature .card-arrow-wrap{
+    background:none;
+    width:auto;
+    height:auto;
+}
+.card.feature{
+    min-height:52px;
+}
 /* 入口卡：小图标单独一列，只占一行高、垂直居中；中文与英文从同一条竖线起排 */
 .card.lead{
     gap:8px;
@@ -182,6 +193,9 @@ body{
     }
     .card{
         padding:16px 22px;
+    }
+    .card.feature{
+        min-height:80px;
     }
     .card.lead{
         padding-left:17px;
@@ -627,6 +641,27 @@ body{
         <div class="card-text">
           <span class="card-main">艺术网站</span>
           <span class="card-sub">Art Platforms</span>
+        </div>
+        <div class="card-arrow-wrap">
+            <span class="card-arrow">→</span>
+        </div>
+      </a>
+    </div>
+  </div>
+  <div class="group">
+    <h2 class="group-title">作品售卖｜Works for Sale</h2>
+    <div class="card-list">
+      <a class="card feature" href="pages/doc/sellmusic-cn.html">
+        <div class="card-text">
+          <span class="card-main">全球卖数字艺术品</span>
+        </div>
+        <div class="card-arrow-wrap">
+            <span class="card-arrow">→</span>
+        </div>
+      </a>
+      <a class="card feature" href="pages/doc/sellmusic-en.html">
+        <div class="card-text">
+          <span class="card-main">How to Sell Digital Art Worldwide</span>
         </div>
         <div class="card-arrow-wrap">
             <span class="card-arrow">→</span>
