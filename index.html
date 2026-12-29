@@ -1,5 +1,5 @@
 <!-- 电脑星空版 -->
-<!-- 2026-12-28 22:15 · 指南组标题改「作品售卖｜Works for Sale」，两张卡改单行标题 -->
+<!-- 版本 2026-12-29 15:01 · 电脑端轨道改为固定正圆（直径按四组目录内容对角线取），页面高度变化不再拉伸轨道 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -524,48 +524,7 @@ body{
 </head>
 <body>
 <div class="home-wrap">
-<svg class="deco" viewBox="0 0 1200 1000" preserveAspectRatio="none" aria-hidden="true">
-  <path id="orb" d="M600 20 A560 460 0 0 1 600 940 A560 460 0 0 1 600 20" fill="none" stroke="#d9c9a8" stroke-width="1.3" stroke-dasharray="3 9" />
-  <g class="orbit">
-    <g>
-      <animateMotion dur="80s" repeatCount="indefinite" begin="0s"><mpath href="#orb" /></animateMotion>
-      <circle r="10" fill="#9aa0b4" />
-      <circle cx="4" cy="-2" r="9" fill="#fff" />
-    </g>
-    <g>
-      <animateMotion dur="80s" repeatCount="indefinite" begin="-11.3s"><mpath href="#orb" /></animateMotion>
-      <circle r="7" fill="#e8c98a" />
-    </g>
-    <g>
-      <animateMotion dur="80s" repeatCount="indefinite" begin="-14.5s"><mpath href="#orb" /></animateMotion>
-      <path d="M0,-8 L2,-2 L8,0 L2,2 L0,8 L-2,2 L-8,0 L-2,-2 Z" fill="#c7c1d8" />
-    </g>
-    <g>
-      <animateMotion dur="80s" repeatCount="indefinite" begin="-25.4s"><mpath href="#orb" /></animateMotion>
-      <circle r="13" fill="#e6cfae" />
-      <ellipse cx="0" cy="-4" rx="11" ry="3" fill="#c79a63" opacity="0.55" />
-      <ellipse cx="0" cy="4" rx="10" ry="3" fill="#c79a63" opacity="0.55" />
-    </g>
-    <g>
-      <animateMotion dur="80s" repeatCount="indefinite" begin="-40s"><mpath href="#orb" /></animateMotion>
-      <path d="M0,-8 L2,-2 L8,0 L2,2 L0,8 L-2,2 L-8,0 L-2,-2 Z" fill="#c7c1d8" />
-    </g>
-    <g>
-      <animateMotion dur="80s" repeatCount="indefinite" begin="-53.5s"><mpath href="#orb" /></animateMotion>
-      <circle r="7" fill="#d99a7a" />
-    </g>
-    <g>
-      <animateMotion dur="80s" repeatCount="indefinite" begin="-65.5s"><mpath href="#orb" /></animateMotion>
-      <circle r="12" fill="#d9b48a" />
-      <ellipse cx="0" cy="-4" rx="10" ry="2.8" fill="#c79a63" opacity="0.6" />
-      <ellipse cx="0" cy="3" rx="9" ry="2.8" fill="#c79a63" opacity="0.6" />
-    </g>
-    <g>
-      <animateMotion dur="80s" repeatCount="indefinite" begin="-68.7s"><mpath href="#orb" /></animateMotion>
-      <circle r="6" fill="#b9b3a8" />
-    </g>
-  </g>
-</svg>
+<svg class="deco" aria-hidden="true" viewBox="0 0 1000 1000" preserveAspectRatio="none"></svg>
   <h1 class="site-title">AestheticMiuseshare</h1>
   <p class="site-subtitle">审美体系定义 · Aesthetic Direction</p>
   <p class="site-intro" lang="en">Musical culture and history worldwide.</p>
@@ -1173,5 +1132,48 @@ body{
 </section>
 </div>
 <script src="assets/share-collect.js" defer></script>
+
+<script>
+(function(){
+  var built=null;
+  function build(){
+    var wrap=document.querySelector('.home-wrap'), deco=document.querySelector('svg.deco');
+    var gs=[].slice.call(document.querySelectorAll('.home-wrap .group'));
+    if(!wrap||!deco||!gs.length) return;
+    var rects=gs.map(function(g){return g.getBoundingClientRect();});
+    var top=Math.min.apply(null,rects.map(function(r){return r.top;}));
+    var bot=Math.max.apply(null,rects.map(function(r){return r.bottom;}));
+    var l=Math.min.apply(null,rects.map(function(r){return r.left;}));
+    var r=Math.max.apply(null,rects.map(function(r){return r.right;}));
+    var cx=(l+r)/2, cy=(top+bot)/2;
+    var half=Math.sqrt(Math.pow((r-l)/2,2)+Math.pow((bot-top)/2,2))+16;
+    var d=Math.round(half*2);
+    var wr=wrap.getBoundingClientRect();
+    deco.style.cssText='position:absolute;left:'+Math.round(cx-wr.left-d/2)+'px;top:'+Math.round(cy-wr.top-d/2)+'px;width:'+d+'px;height:'+d+'px;pointer-events:none;overflow:visible;opacity:.95';
+    deco.innerHTML='';
+    var p=document.createElementNS('http://www.w3.org/2000/svg','path');
+    p.setAttribute('id','orbHome'); p.setAttribute('fill','none');
+    p.setAttribute('stroke','#d9c9a8'); p.setAttribute('stroke-width','1.25'); p.setAttribute('stroke-dasharray','3 9');
+    p.setAttribute('d','M500 20 A480 480 0 0 1 500 980 A480 480 0 0 1 500 20');
+    deco.appendChild(p);
+    var specs=[['#9aa0b4',10,'0s'],['#e8c98a',6,'-18s'],['#c7c1d8',7,'-32s'],['#e6cfae',12,'-9s'],['#d99a7a',6,'-46s'],['#d9b48a',9,'-58s']];
+    specs.forEach(function(a){
+      var g=document.createElementNS('http://www.w3.org/2000/svg','g');
+      var am=document.createElementNS('http://www.w3.org/2000/svg','animateMotion');
+      am.setAttribute('dur','56s'); am.setAttribute('repeatCount','indefinite'); am.setAttribute('begin',a[2]);
+      var mp=document.createElementNS('http://www.w3.org/2000/svg','mpath');
+      mp.setAttributeNS('http://www.w3.org/1999/xlink','href','#orbHome'); am.appendChild(mp); g.appendChild(am);
+      var c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+      c.setAttribute('r',a[1]); c.setAttribute('fill',a[0]); g.appendChild(c);
+      deco.appendChild(g);
+    });
+    built=d;
+  }
+  var t=null;
+  function re(){ if('ontouchstart' in window) return; clearTimeout(t); t=setTimeout(build,220); }
+  window.addEventListener('load',build);
+  window.addEventListener('resize',re);
+})();
+</script>
 </body>
 </html>
