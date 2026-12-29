@@ -35,11 +35,16 @@ _css.textContent = '.track-block{margin-bottom:1.6rem;padding:1rem;border:1px so
 '.side-nav__foot{padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));border-top:1px solid #eee;display:flex;justify-content:space-between;align-items:center;gap:.5rem}' +
 '.side-nav__progress{font-size:.72rem;color:#888;font-variant-numeric:tabular-nums}' +
 '.side-nav__top{background:#f4f4f4;border:1px solid #ddd;border-radius:8px;color:#333;font-size:.78rem;padding:.3rem .6rem;cursor:pointer}' +
-'.side-quick{display:flex;gap:6px;padding:8px 8px 4px}' +
-'.side-quick button{flex:1;padding:7px 4px;border:1px solid #e2e2e2;border-radius:9px;background:#fcfcfc;color:#333;font-family:inherit;line-height:1.3}' +
+'.side-links{display:flex;gap:6px;padding:6px 8px 0}' +
+'.side-links a{flex:1;min-height:36px;padding:4px 4px;border:1px solid #e2e2e2;border-radius:9px;background:#fcfcfc;color:#333;line-height:1.3;text-decoration:none;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}' +
+'.lk-en{display:block;font-size:.72rem;color:#1a1a1a;font-weight:600;letter-spacing:.02em;line-height:1.2;max-width:100%}' +
+'.lk-cn{display:block;font-size:.70rem;color:#8a8a8a;margin-top:2px;white-space:nowrap;max-width:100%}' +
+'.side-links a:active{background:#f0f0ee}' +
+'.side-quick{display:flex;gap:6px;padding:6px 8px 4px}' +
+'.side-quick button{flex:1;min-height:36px;padding:4px 4px;border:1px solid #e2e2e2;border-radius:9px;background:#fcfcfc;color:#333;font-family:inherit;line-height:1.3;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}' +
 '.side-quick button:active{background:#f0f0ee}' +
-'.qc-cn{display:block;font-size:.82rem}' +
-'.qc-en{display:block;font-size:.64rem;color:#8a8a8a;margin-top:2px;letter-spacing:.02em}' +
+'.qc-en{display:block;font-size:.72rem;color:#1a1a1a;font-weight:600;letter-spacing:.02em;line-height:1.2;max-width:100%}' +
+'.qc-cn{display:block;font-size:.70rem;color:#8a8a8a;margin-top:2px;white-space:nowrap;max-width:100%}' +
 '.nav-fab{position:fixed;right:16px;bottom:88px;z-index:59;width:42px;height:42px;border-radius:50%;background:#fff;border:1px solid #e5e7eb;box-shadow:0 6px 18px rgba(0,0,0,.1);display:none;align-items:center;justify-content:center;cursor:pointer;color:#333;font-size:1rem}' +
 '.nav-fab svg{width:20px;height:20px;display:block;transition:color .18s ease,transform .18s ease}' +
 '.nav-fab:hover{color:#1a1a1a}' +
@@ -548,11 +553,27 @@ function buildNav(){
     en.btnRef.setAttribute('data-label', en.label + ' · ' + num);
   });
 
+  var links = document.createElement('div');
+  links.className = 'side-links';
+  [['Home','返回主页','../index.html'],['Shop','音乐直购','./shop.html']].forEach(function(it){
+    var a = document.createElement('a');
+    a.href = it[2];
+    var enSpan = document.createElement('span');
+    enSpan.className = 'lk-en';
+    enSpan.textContent = it[0];
+    var cnSpan = document.createElement('span');
+    cnSpan.className = 'lk-cn';
+    cnSpan.textContent = it[1];
+    a.appendChild(enSpan);
+    a.appendChild(cnSpan);
+    links.appendChild(a);
+  });
+
   var quick = document.createElement('div');
   quick.className = 'side-quick';
   var quickItems = [{k:'singles', cn:'单曲 · ' + singleCount, en:'Singles'}];
   seriesOrder.forEach(function(num){
-    quickItems.push({k:seriesId(num), cn:seriesCn(num) + ' · ' + seriesCount[num], en:seriesEn(num)});
+    quickItems.push({k:seriesId(num), cn:seriesCn(num) + ' · ' + seriesCount[num], en:seriesEn(num).replace(/^Music\s+/,'')});
   });
   quickItems.forEach(function(q){
     var qb = document.createElement('button');
@@ -563,8 +584,8 @@ function buildNav(){
     var enSpan = document.createElement('span');
     enSpan.className = 'qc-en';
     enSpan.textContent = q.en;
-    qb.appendChild(cnSpan);
     qb.appendChild(enSpan);
+    qb.appendChild(cnSpan);
     qb.addEventListener('click', function(){
       closeNav();
       var target = document.getElementById(q.k);
@@ -580,6 +601,7 @@ function buildNav(){
   });
 
   nav.appendChild(head);
+  nav.appendChild(links);
   nav.appendChild(quick);
   nav.appendChild(list);
   nav.appendChild(foot);
