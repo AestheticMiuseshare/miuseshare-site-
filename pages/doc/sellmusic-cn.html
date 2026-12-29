@@ -1,4 +1,4 @@
-<!-- SELLMUSIC-CN · 2026-12-29 14:44 · 配色对齐 pages/shop.html；去掉波纹线与 3px 蓝竖条；分层修正（提示块 #E9EEF7、卡边 #E1E6EE、次级灰 #5F6C7C）；按钮文字为「免费注册，不用月费」，其下一行小字说明激励金 -->
+<!-- SELLMUSIC-CN · 2026-12-29 17:35 · 图注定为「按需求选择。」；去掉全页斜体（两处 <i> 示例改为 <span class="ex">，并加 i/em/cite 直立兜底规则）；其余同 14:44 版 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -67,6 +67,9 @@ ul,ol{line-height:1.85;margin:.5rem 0 0}
 .case .fq{margin-top:10px}
 .case .ct b{display:block;font-size:1rem;font-weight:800;color:#2563EB}
 .case .ct em{display:block;font-style:normal;font-size:.75rem;color:#27303D;margin-top:2px}
+/* 全站不使用斜体：i、em、cite 一律直立；示例文字用 .ex，仅改字重与颜色 */
+i,em,cite{font-style:normal}
+.ex{font-style:normal;font-weight:600}
 .case .fq div{margin-bottom:9px}
 .case .fq div b{display:block;font-size:.8rem;font-weight:800;color:#2563EB}
 .case .fq div span{display:block;font-size:.77rem;color:#27303D;line-height:1.62}
@@ -301,10 +304,10 @@ ul,ol{line-height:1.85;margin:.5rem 0 0}
 
 <div class="step">
 <h3><span>5</span>建第一个产品：卖单曲选「一次性产品」</h3>
-<figure class="shot m"><img src="../../assets/images/doc/sellmusic/pf-types.jpg" alt="想创建什么弹窗：一次性产品已选中、订阅、收款链接；以及填写一页表单、流畅、使用你自己的 AI 三种建法" width="720" height="512" loading="lazy" decoding="async"><figcaption>点「新建产品」先问你要建什么，选错类型后面全歪。</figcaption></figure>
+<figure class="shot m"><img src="../../assets/images/doc/sellmusic/pf-types.jpg" alt="想创建什么弹窗：一次性产品已选中、订阅、收款链接；以及填写一页表单、流畅、使用你自己的 AI 三种建法" width="720" height="512" loading="lazy" decoding="async"><figcaption>按需求选择。</figcaption></figure>
 <p>三选一：<b>一次性产品</b>（一次性付款卖数字内容，单曲、单张专辑都选这个）、<b>订阅</b>（持续收入，卖会员才用）、<b>收款链接</b>（按任意金额收款，不交付文件）。下面再选建法，点<b>「填写一页表单」→ 开始</b>，别让 AI 替你建，字段自己填才稳。</p>
 <figure class="shot m"><img src="../../assets/images/doc/sellmusic/pf-prod-empty.jpg" alt="新建产品空表单：名称、货币美元、价格、买家获得的内容（文件或链接）、文件拖拽区最大 2GB、发布与保存草稿、更多选项" width="535" height="480" loading="lazy" decoding="async"><figcaption>空表单只有四个必填：名称、货币、价格、文件。</figcaption></figure>
-<p>名字写给买家看（含曲名和格式，比如 <i>Miuseshare — Twin Butterflies — 32-bit float 48 kHz WAV</i>），货币选美元，价格填 4，文件把 WAV 拖进去（单个最大 2 GB）。填完点<b>发布</b>，先别急着点「更多选项」。</p>
+<p>名字写给买家看（含曲名和格式，比如 <span class="ex">Miuseshare — Twin Butterflies — 32-bit float 48 kHz WAV</span>），货币选美元，价格填 4，文件把 WAV 拖进去（单个最大 2 GB）。填完点<b>发布</b>，先别急着点「更多选项」。</p>
 <figure class="shot m"><img src="../../assets/images/doc/sellmusic/pf-prod-form.jpg" alt="创建产品详情页：标题、产品类型文件、定价固定价格、上架方式立即上架、缩略图建议 1280x720、创作者主页展示开关" width="548" height="1661" loading="lazy" decoding="async"><figcaption>发布后进「详情」页，才是把产品做完整的地方。</figcaption></figure>
 <p>这一页值得逐块看：<b>定价</b>选固定价格（别点引流品，那是免费送）；<b>上架方式</b>选立即上架；<b>缩略图</b>按 1280×720（16:9）准备，太小会被裁；<b>创作者主页</b>那个勾保持打开，产品才会出现在你的主页上。</p>
 </div>
@@ -314,7 +317,7 @@ ul,ol{line-height:1.85;margin:.5rem 0 0}
 <figure class="shot"><img src="../../assets/images/doc/sellmusic/pf-product-page.jpg" alt="商品购买页：封面、曲名标题、4.00 美元、立即购买按钮、英文作品描述" width="1160" height="832" loading="lazy" decoding="async"><figcaption>产品页。封面、标题、$4.00、黑底「立即购买」，下面是作品说明。</figcaption></figure>
 <p>这一页就是可以发出去的链接：贴到社交平台、私信、自己站点上，买家点开就能付。付款成功即刻拿到下载链接，不需要你手动发货。</p>
 <figure class="shot"><img src="../../assets/images/doc/sellmusic/pf-creator.jpg" alt="创作者主页：头像、名字 Miuseshare、简介、订阅表单、Products 作品网格" width="1200" height="953" loading="lazy" decoding="async"><figcaption>你自己的创作者主页，产品自动排成网格，价格跟在后面。</figcaption></figure>
-<p>主页地址是 <i>你的名字.pocketsflow.com</i>，一个人一个，可以当“小店门面”用；想换深色、换头像、改简介，都在设置里改，不用重新上架。</p>
+<p>主页地址是 <span class="ex">你的名字.pocketsflow.com</span>，一个人一个，可以当“小店门面”用；想换深色、换头像、改简介，都在设置里改，不用重新上架。</p>
 </div>
 
 <h2>独立音乐人自己卖作品，我在用的平台</h2>
