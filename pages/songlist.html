@@ -1,4 +1,4 @@
-<!-- MERGE · 2026-12-27 23:59 · 导航卡改真实链接、分享卡片英文在前（两处合并一版） -->
+<!-- 版本 2026-12-30 12:40 · 订阅卡下加纯音乐直购入口条；窄屏订阅标题中文整行落到第二行；回跳卡统一规格（圆角16／主 16.8px·600／副 14px·#5B6675·间距3px／箭头31px圆底）；结构化数据补强 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -65,6 +65,7 @@ and (min-aspect-ratio: 1/2)
 #subcard{margin:0 0 18px;border:1px solid #E1E6EE;border-radius:11px;background:#F4F6F9;padding:13px 14px 12px}
 #subcard .t{font-size:.95rem;font-weight:700;color:#111;letter-spacing:-.01em;line-height:1.3}
 #subcard .t .tz{font-size:.8rem;font-weight:400;color:#7d8899;margin-left:6px}
+@media (max-width:520px){#subcard .t .tz{display:block;margin-left:0;margin-top:3px}}
 #subcard .d{font-size:.78rem;line-height:1.55;margin:7px 0 10px}
 #subcard .d p{color:#555}
 #subcard .d .zh{color:#6f7a8a;margin-top:2px}
@@ -89,15 +90,34 @@ and (min-aspect-ratio: 1/2)
   </form>
   <div class="n">No ads. 不发广告。</div>
 </section>
+<style>
+#buybar{max-width:700px;margin:0 auto 14px;border:1px solid #CFDDFB;border-radius:12px;background:#F8FBFF;
+ padding:12px 18px 12px 14px;display:flex;align-items:center;gap:12px;text-decoration:none}
+#buybar .bt{flex:1 1 auto;font-size:.95rem;font-weight:700;color:#2563EB;line-height:1.3}
+#buybar .ar{flex:0 0 auto;margin-left:auto;font-size:1.1rem;color:#2563EB}
+</style>
+<a id="buybar" href="shop.html">
+  <div class="bt">Buy Instrumental Music · 纯音乐直购</div>
+  <span class="ar">→</span>
+</a>
 <div id="wrap"></div>
 <p class="load-note" id="note"></p>
 <!-- 替换为内嵌卡片，不再使用card-list / class card -->
-<a href="catalog.html" style=" max-width:700px;margin:0 auto 1.5rem auto;padding:0.7rem 1.2rem;border-radius:12px;border:1px solid #e2e2e2;background:#fcfcfc;display:flex;justify-content:space-between;align-items:center;transition:0.2s ease;text-decoration:none;color:#333;">
+<style>
+/* 回跳卡统一规格 v1 */
+.mcard{max-width:700px;margin:0 auto 1.5rem;padding:10px 18px;border:1px solid #E1E6EE;border-radius:16px;background:#fff;
+ display:flex;justify-content:space-between;align-items:center;gap:12px;text-decoration:none}
+.mcard .cm{display:block;font-size:1.05rem;font-weight:600;color:#33373F;line-height:1.35}
+.mcard .cs{display:block;font-size:.88rem;font-weight:400;color:#5B6675;line-height:1.35;margin-top:3px}
+.mcard .ca{flex:0 0 auto;width:31px;height:31px;border-radius:50%;background:#F1F4F9;display:flex;
+ align-items:center;justify-content:center;color:#2563EB;font-size:1rem}
+</style>
+<a class="mcard" href="catalog.html">
   <div>
-    <div style="font-size:1.1rem;font-weight:500;">Back</div>
-    <div style="font-size:0.9rem;color:#555;">返回收听页面</div>
+    <span class="cm">Back</span>
+    <span class="cs">返回收听页面</span>
   </div>
-  <span style="font-size:1.2rem;">→</span>
+  <span class="ca">→</span>
 </a>
 <details class="qa">
   <summary>作品展示与聚合<em>Works on one page</em></summary>
@@ -477,588 +497,1384 @@ City night, come alive.
 <!-- ===== 爬虫文本结束 ===== -->
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#faq",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "页面内容",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "这一页把全部作品聚在一处：每首配一张图，为音乐提供一个视觉形态；配一句中心句，点出这首歌要说的意思；每条带收听链接，点开即可听。整页同时是一份可快速翻查的目录，也是作品展示的一种做法。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "快速定位",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "页面里的曲目目录把全部作品排在一起，一眼能看全；点目录里的哪一首，就跳到那一首。能快速定位，靠的就是这份目录，不必逐页翻。"
-      }
-    }
-  ]
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "订阅会收到什么内容？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "新曲与游记更新，试听链接发到邮箱；你的反馈决定是否发行。（New songs & travelogues, with a listening link.）"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "怎么试听其中的一首？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "每条曲目下方都有 Play 按钮，点开即跳到这一首的收听链接，不用逐页翻找。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "怎么从这一页去购买纯音乐？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "邮件订阅卡下方有「Buy Instrumental Music · 纯音乐直购」入口，点一下即进入纯音乐直售页。"
+   }
+  }
+ ]
 }
 </script>
 <!-- ===== 结构化数据 · 自动生成 ===== -->
-<script type="application/ld+json" id="track-ld">{
-  "@context": "https://schema.org",
-  "@graph": [
+<script type="application/ld+json" id="track-ld">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#webpage",
+   "url": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html",
+   "name": "Miuseshare 歌曲目录 · 单曲与专辑逐曲列出，每首都能试听",
+   "description": "Miuseshare 的完整歌曲目录：单曲与专辑曲目逐首列出，每首附封面、试听链接与中文标签，可按编号或曲名查找，点开就能听，也能从这一页跳去直售页购买纯音乐作品。",
+   "inLanguage": [
+    "zh-CN",
+    "en"
+   ],
+   "isPartOf": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#website"
+   },
+   "about": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
+   },
+   "breadcrumb": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#breadcrumb"
+   },
+   "mainEntity": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#itemlist"
+   },
+   "dateModified": "2026-12-30"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#breadcrumb",
+   "itemListElement": [
     {
-      "@type": "MusicGroup",
-      "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare",
-      "name": "Miuseshare",
-      "alternateName": "AestheticMiuseshare",
-      "description": "Miuseshare 是 AestheticMiuseshare 审美体系在音乐方向的创作者标识。",
-      "genre": "World Music",
-      "url": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html",
-      "sameAs": [
-        "https://musicbrainz.org/artist/e2bf6774-ffae-415e-9260-1236a8d764b6",
-        "https://open.spotify.com/artist/7vwb1kB95fV6RSojuJN516",
-        "https://music.apple.com/cn/artist/miuseshare/1896474705",
-        "https://music.amazon.com/artists/B0GX6T9FCY/miuseshare",
-        "https://youtube.com/channel/UC7-dcWv8guFznVXXn-ao3xw",
-        "https://www.discogs.com/artist/18539858-Miuseshare",
-        "https://on.soundcloud.com/i8S7mP7Zw6oxQs3vo6",
-        "https://substack.com/@miuseshare",
-        "https://pin.it/5AInrhm2f",
-        "https://www.tumblr.com/miuseshare",
-        "https://www.facebook.com/share/1K5rAQRpeL/",
-        "https://url.cloud.huawei.com/CFQSfIHxLi"
-      ]
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://aestheticmiuseshare.github.io/miuseshare-site-/"
     },
     {
-      "@type": "MusicRecording",
-      "name": "Shackles",
-      "byArtist": {
-        "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
-      },
-      "genre": "world music, rap",
-      "url": "https://song.link/s/0zRsSSJjkyZILkWoRnFoXs",
-      "sameAs": [
-        "https://musicbrainz.org/release-group/d8719a71-d649-4b95-8dea-aad860a97dea",
-        "https://www.discogs.com/release/39017531"
-      ]
-    },
-    {
-      "@type": "MusicRecording",
-      "name": "Fragrant Shoulder Beauty",
-      "byArtist": {
-        "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
-      },
-      "genre": "world music, Lofi",
-      "url": "https://song.link/s/6B044eLbIiTFBI5wdQqDGI",
-      "sameAs": [
-        "https://musicbrainz.org/release-group/2488326c-318f-4478-8dd8-b5626b1ce1fd",
-        "https://www.discogs.com/release/39017840"
-      ]
-    },
-    {
-      "@type": "MusicRecording",
-      "name": "Wind in Your Ear",
-      "byArtist": {
-        "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
-      },
-      "genre": "world music, Pop",
-      "url": "https://song.link/y/mEC4X383oyQ",
-      "sameAs": [
-        "https://musicbrainz.org/release-group/d911f556-df0a-4b92-9002-e8bc93db7ed9",
-        "https://www.discogs.com/release/39017882"
-      ]
-    },
-    {
-      "@type": "MusicRecording",
-      "name": "Gentle Road",
-      "byArtist": {
-        "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
-      },
-      "genre": "world music, EDM",
-      "url": "https://song.link/y/XzBzZFUw-uU",
-      "sameAs": [
-        "https://musicbrainz.org/release-group/3c8e9859-4133-49fd-a01a-41d407d1ca3d",
-        "https://www.discogs.com/release/39017939"
-      ]
-    },
-    {
-      "@type": "MusicRecording",
-      "name": "Silent Moves",
-      "byArtist": {
-        "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
-      },
-      "genre": "world music, Dance",
-      "url": "https://song.link/y/puUZreAb46o",
-      "sameAs": [
-        "https://musicbrainz.org/release-group/cf3a8517-19ed-475f-8115-c993a1f59a57",
-        "https://www.discogs.com/release/39017978"
-      ]
-    },
-    {
-      "@type": "MusicRecording",
-      "name": "Dunhuang Apsaras Dance",
-      "byArtist": {
-        "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
-      },
-      "genre": "world music, Dance",
-      "url": "https://song.link/s/5XvGr0TlHsMak1sYKF6kBr",
-      "sameAs": [
-        "https://musicbrainz.org/release-group/bec72c43-1a57-4158-a544-de78273e72a5",
-        "https://www.discogs.com/release/39018014"
-      ]
-    },
-    {
-      "@type": "MusicRecording",
-      "name": "Butterfly in My Hand",
-      "byArtist": {
-        "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
-      },
-      "genre": "world music, Ambient",
-      "url": "https://song.link/s/2YglVEvXxldtNIIDqFCT8Z",
-      "sameAs": [
-        "https://musicbrainz.org/release-group/7e7681d2-ca8b-4dd1-96a2-0713b97fb1b1",
-        "https://www.discogs.com/release/39018044"
-      ]
-    },
-    {
-      "@type": "MusicRecording",
-      "name": "Soft Drift",
-      "byArtist": {
-        "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
-      },
-      "genre": "world music, Ambient",
-      "url": "https://song.link/s/2PfGWdM9liZlXxCsQLdsMw",
-      "sameAs": [
-        "https://musicbrainz.org/release-group/04630c4e-26e0-47f8-9cc4-5ffbee7fb2b2",
-        "https://www.discogs.com/release/39018059"
-      ]
-    },
-    {
-      "@type": "MusicRecording",
-      "name": "Chase the Wind by Moonlight",
-      "byArtist": {
-        "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
-      },
-      "genre": "world music, Ambient",
-      "url": "https://song.link/s/1MwRM5FmNkM6oojQo7pLF5",
-      "sameAs": [
-        "https://musicbrainz.org/release-group/4db7e8d6-8570-4d63-9718-1bcbc020be7d",
-        "https://www.discogs.com/release/39018083"
-      ]
-    },
-    {
-      "@type": "MusicRecording",
-      "name": "Stellar Trip",
-      "byArtist": {
-        "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
-      },
-      "genre": "world music, Ambient",
-      "url": "https://song.link/s/6GRMLZ18f0cMN57nSQTuQp",
-      "sameAs": [
-        "https://musicbrainz.org/release-group/4c6dad04-c983-4c91-9baf-ba0694087f0d",
-        "https://www.discogs.com/release/39018122"
-      ]
-    },
-    {
-      "@type": "MusicRecording",
-      "name": "Mere Passerby",
-      "byArtist": {
-        "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
-      },
-      "genre": "world music, Downtempo",
-      "url": "https://song.link/s/0PDghcj74rIaAU1vBPZJXe",
-      "sameAs": [
-        "https://musicbrainz.org/release-group/e0496bdf-2893-4583-b6f6-9c85cd57ff22",
-        "https://www.discogs.com/release/39084480"
-      ]
-    },
-    {
-      "@type": "MusicRecording",
-      "name": "Summer Tide",
-      "byArtist": {
-        "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
-      },
-      "genre": "world music, Chill",
-      "url": "https://song.link/s/1ZD8766HSzjuHiEGR23FPS",
-      "sameAs": [
-        "https://musicbrainz.org/release-group/d953ff97-95a7-4e8c-9a4d-fcb9fc23cd54",
-        "https://www.discogs.com/release/39084510"
-      ]
-    },
-    {
-      "@type": "MusicRecording",
-      "name": "Starry Galaxy",
-      "byArtist": {
-        "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
-      },
-      "genre": "world music, Ambient",
-      "url": "https://song.link/s/2RRV4a9usncWKCJRXTmqex",
-      "sameAs": [
-        "https://musicbrainz.org/release-group/643c5898-5b65-4fd3-a8c9-c6f45bb9ac66",
-        "https://www.discogs.com/release/39084567"
-      ]
-    },
-    {
-      "@type": "MusicRecording",
-      "name": "Spring Streamlight",
-      "byArtist": {
-        "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
-      },
-      "genre": "world music, Drone",
-      "url": "https://song.link/s/4Z1B7TSRib31SQF5Pci6Hi",
-      "sameAs": [
-        "https://musicbrainz.org/release-group/514355c5-e250-4f02-9d4d-610938385b1d",
-        "https://www.discogs.com/release/39084582"
-      ]
-    },
-    {
-      "@type": "MusicRecording",
-      "name": "Wild Blackberry Thickets",
-      "byArtist": {
-        "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
-      },
-      "genre": "world music, Country",
-      "url": "https://song.link/s/2ZQXVY8lPJOJynrKEkM9Ai",
-      "sameAs": [
-        "https://musicbrainz.org/release-group/bc988ee0-ca8d-4091-9533-c92f451ce45b",
-        "https://www.discogs.com/release/39084606"
-      ]
-    },
-    {
-      "@type": "MusicRecording",
-      "name": "Keep Steady",
-      "byArtist": {
-        "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
-      },
-      "genre": "world music, Rap, Pop",
-      "url": "https://song.link/s/0DujenYM7cUZ3MbdziASEl",
-      "sameAs": [
-        "https://musicbrainz.org/release-group/29932dfd-c6c5-44d1-8401-7d10d76cdd81",
-        "https://www.discogs.com/release/39084627"
-      ]
-    },
-    {
-      "@type": "MusicRecording",
-      "name": "Memories of the Sandbar",
-      "byArtist": {
-        "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
-      },
-      "genre": "world music, Chill",
-      "url": "https://song.link/s/0GhzAu2YJu15jLvgCJ7fz1",
-      "sameAs": [
-        "https://musicbrainz.org/release-group/35ca7de2-0fc6-4a2f-bbfc-a03d4cfb5971",
-        "https://www.discogs.com/release/39084648"
-      ]
-    },
-    {
-      "@type": "MusicRecording",
-      "name": "Old Pal",
-      "byArtist": {
-        "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
-      },
-      "genre": "world music, Rock",
-      "url": "https://song.link/s/7bYklBvC0LO9A71PqArfeh",
-      "sameAs": [
-        "https://musicbrainz.org/release-group/65fbeb53-a4f8-4ed9-9d96-1a0b8e89ad44",
-        "https://www.discogs.com/release/39084687"
-      ]
-    },
-    {
-      "@type": "MusicRecording",
-      "name": "False Crown",
-      "byArtist": {
-        "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
-      },
-      "genre": "world music, Rap, hip hop",
-      "url": "https://song.link/s/62HLAGZqHms1EEoRTLCUXS",
-      "sameAs": [
-        "https://musicbrainz.org/release-group/af4c4069-3b89-41f9-b39d-d1ed9875ae2c",
-        "https://www.discogs.com/release/39084726"
-      ]
-    },
-    {
-      "@type": "MusicRecording",
-      "name": "Far From Home",
-      "byArtist": {
-        "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
-      },
-      "genre": "world music, Ambient",
-      "url": "https://song.link/s/4G7KweesEDKx9aVPXLEyrv",
-      "sameAs": [
-        "https://musicbrainz.org/release-group/5df11353-523f-47c7-a331-2fe11a9f13b3",
-        "https://www.discogs.com/release/39084747"
-      ]
-    },
-    {
-      "@type": "MusicRecording",
-      "name": "Hallowed Ground",
-      "byArtist": {
-        "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
-      },
-      "genre": "world music,FusionMusic,NarrativeFolk,AtmosphericWorld,ArtMusic",
-      "url": "https://song.link/s/56hZ08p4Vh4A2xx8cqaXNd",
-      "sameAs": [
-        "https://www.discogs.com/release/39171885",
-        "https://musicbrainz.org/release-group/58f8f9f0-331f-4c86-98b2-cfecdd2c0636"
-      ]
-    },
-    {
-      "@type": "MusicRecording",
-      "name": "Years in the Wild",
-      "byArtist": {
-        "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
-      },
-      "genre": "world music,FusionMusic,NarrativeFolk,AtmosphericWorld,ArtMusic",
-      "url": "https://song.link/s/6fRCsxcbZUd4ZgC2DPz9RC",
-      "sameAs": [
-        "https://musicbrainz.org/release-group/58f8f9f0-331f-4c86-98b2-cfecdd2c0636"
-      ]
-    },
-    {
-      "@type": "MusicRecording",
-      "name": "Snow Ballad",
-      "byArtist": {
-        "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
-      },
-      "genre": "world music,FusionMusic,NarrativeFolk,AtmosphericWorld,ArtMusic",
-      "url": "https://song.link/s/5FiHpTyleWqwDE9p33RCho",
-      "sameAs": [
-        "https://musicbrainz.org/release-group/58f8f9f0-331f-4c86-98b2-cfecdd2c0636"
-      ]
-    },
-    {
-      "@type": "MusicRecording",
-      "name": "Oath of the Cold Stars",
-      "byArtist": {
-        "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
-      },
-      "genre": "world music,FusionMusic,NarrativeFolk,AtmosphericWorld,ArtMusic",
-      "url": "https://song.link/s/0rtJQqQCaPI5FgML1pnMLU",
-      "sameAs": [
-        "https://musicbrainz.org/release-group/58f8f9f0-331f-4c86-98b2-cfecdd2c0636"
-      ]
-    },
-    {
-      "@type": "MusicRecording",
-      "name": "Midnight Sun",
-      "byArtist": {
-        "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
-      },
-      "genre": "world music,FusionMusic,NarrativeFolk,AtmosphericWorld,ArtMusic",
-      "url": "https://song.link/s/6yvMUMutEDy9yR9Cof1VJE",
-      "sameAs": [
-        "https://musicbrainz.org/release-group/58f8f9f0-331f-4c86-98b2-cfecdd2c0636"
-      ]
-    },
-    {
-      "@type": "MusicRecording",
-      "name": "Forest Awakening",
-      "byArtist": {
-        "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
-      },
-      "genre": "world music,FusionMusic,NarrativeFolk,AtmosphericWorld,ArtMusic",
-      "url": "https://song.link/s/5kcEQtbs9AHLFUFglsrzh3",
-      "sameAs": [
-        "https://musicbrainz.org/release-group/fb581100-f273-4bf9-8970-cfccb99fdc10",
-        "https://www.discogs.com/release/39171963"
-      ]
-    },
-    {
-      "@type": "MusicRecording",
-      "name": "Stream Quest",
-      "byArtist": {
-        "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
-      },
-      "genre": "world music,FusionMusic,NarrativeFolk,AtmosphericWorld,ArtMusic",
-      "url": "https://song.link/s/1IA0mmENh16fiMXCjKQTcm",
-      "sameAs": [
-        "https://musicbrainz.org/release-group/fb581100-f273-4bf9-8970-cfccb99fdc10"
-      ]
-    },
-    {
-      "@type": "MusicRecording",
-      "name": "Mulan Lake",
-      "byArtist": {
-        "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
-      },
-      "genre": "world music,FusionMusic,NarrativeFolk,AtmosphericWorld,ArtMusic",
-      "url": "https://song.link/s/2qp8L7Lirzahw7J7qnamlP",
-      "sameAs": [
-        "https://musicbrainz.org/release-group/fb581100-f273-4bf9-8970-cfccb99fdc10"
-      ]
-    },
-    {
-      "@type": "MusicRecording",
-      "name": "Lingering by Mulan Lake",
-      "byArtist": {
-        "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
-      },
-      "genre": "world music,FusionMusic,NarrativeFolk,AtmosphericWorld,ArtMusic",
-      "url": "https://song.link/s/0Y74XUJ6lnGYMw9d5pKhcK",
-      "sameAs": [
-        "https://musicbrainz.org/release-group/fb581100-f273-4bf9-8970-cfccb99fdc10"
-      ]
-    },
-    {
-      "@type": "MusicRecording",
-      "name": "Whispers of Nature",
-      "byArtist": {
-        "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
-      },
-      "genre": "world music,FusionMusic,NarrativeFolk,AtmosphericWorld,ArtMusic",
-      "url": "https://song.link/s/7y3na0HInbcHoJVKX2J8l4",
-      "sameAs": [
-        "https://musicbrainz.org/release-group/fb581100-f273-4bf9-8970-cfccb99fdc10"
-      ]
-    },
-    {
-      "@type": "MusicRecording",
-      "name": "Love From The Deep Sea",
-      "byArtist": {
-        "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
-      },
-      "genre": "world music,FusionMusic,NarrativeFolk,AtmosphericWorld,ArtMusic",
-      "url": "https://song.link/s/4bYS1ZRbEEbkpV2tD0g6RW",
-      "sameAs": [
-        "https://musicbrainz.org/release-group/0cd3df5c-c64f-43b6-bb1f-11e98d8f9b58",
-        "https://www.discogs.com/release/39171967"
-      ]
-    },
-    {
-      "@type": "MusicRecording",
-      "name": "Dreams Set Sail",
-      "byArtist": {
-        "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
-      },
-      "genre": "world music,FusionMusic,NarrativeFolk,AtmosphericWorld,ArtMusic",
-      "url": "https://song.link/s/2QFuWSqA9pW0AEgaktJweD",
-      "sameAs": [
-        "https://musicbrainz.org/release-group/bb9ba559-bdcf-4811-89ab-470fba681da1",
-        "https://www.discogs.com/release/39172008"
-      ]
-    },
-    {
-      "@type": "MusicRecording",
-      "name": "Cross the Sea",
-      "byArtist": {
-        "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
-      },
-      "genre": "world music,FusionMusic,NarrativeFolk,AtmosphericWorld,ArtMusic",
-      "url": "https://song.link/s/4QaAfBF5HyuvessaA4gy5d",
-      "sameAs": [
-        "https://musicbrainz.org/release-group/bb9ba559-bdcf-4811-89ab-470fba681da1"
-      ]
-    },
-    {
-      "@type": "MusicRecording",
-      "name": "Lockwyn",
-      "byArtist": {
-        "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
-      },
-      "genre": "world music,FusionMusic,NarrativeFolk,AtmosphericWorld,ArtMusic",
-      "url": "https://song.link/s/0SyDeIx4Sxx0rYnB4Y95RO",
-      "sameAs": [
-        "https://musicbrainz.org/release-group/bb9ba559-bdcf-4811-89ab-470fba681da1"
-      ]
-    },
-    {
-      "@type": "MusicRecording",
-      "name": "Musical City-State",
-      "byArtist": {
-        "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
-      },
-      "genre": "world music,FusionMusic,NarrativeFolk,AtmosphericWorld,ArtMusic",
-      "url": "https://song.link/s/4aVjMTEf3UpqJFV9IzznTN",
-      "sameAs": [
-        "https://musicbrainz.org/release-group/bb9ba559-bdcf-4811-89ab-470fba681da1"
-      ]
-    },
-    {
-      "@type": "MusicRecording",
-      "name": "Three-Leaf Clover",
-      "byArtist": {
-        "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
-      },
-      "genre": "world music,FusionMusic,NarrativeFolk,AtmosphericWorld,ArtMusic",
-      "url": "https://song.link/s/729D3VPuaSVu0Ra9oBxxIr",
-      "sameAs": [
-        "https://musicbrainz.org/release-group/bb9ba559-bdcf-4811-89ab-470fba681da1"
-      ]
-    },
-    {
-      "@type": "MusicRecording",
-      "name": "Flying Chariot",
-      "byArtist": {
-        "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
-      },
-      "genre": "world music,FusionMusic,NarrativeFolk,AtmosphericWorld,ArtMusic",
-      "url": "https://song.link/s/6zEVOSi5CwN0DfWbH8sPNW",
-      "sameAs": [
-        "https://www.discogs.com/release/39172119",
-        "https://musicbrainz.org/release-group/568932ea-6db9-4c45-9871-7d3a4b525042"
-      ]
-    },
-    {
-      "@type": "MusicRecording",
-      "name": "Rustic Atmosphere",
-      "byArtist": {
-        "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
-      },
-      "genre": "world music,FusionMusic,NarrativeFolk,AtmosphericWorld,ArtMusic",
-      "url": "https://song.link/s/1iHdBRIuJOPMr9qZRG5JRZ",
-      "sameAs": [
-        "https://musicbrainz.org/release-group/568932ea-6db9-4c45-9871-7d3a4b525042"
-      ]
-    },
-    {
-      "@type": "MusicRecording",
-      "name": "Fado",
-      "byArtist": {
-        "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
-      },
-      "genre": "world music,FusionMusic,NarrativeFolk,AtmosphericWorld,ArtMusic",
-      "url": "https://song.link/s/5qHjQDJ8dzBj48TsEWMlBR",
-      "sameAs": [
-        "https://musicbrainz.org/release-group/568932ea-6db9-4c45-9871-7d3a4b525042"
-      ]
-    },
-    {
-      "@type": "MusicRecording",
-      "name": "Isabel",
-      "byArtist": {
-        "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
-      },
-      "genre": "world music,FusionMusic,NarrativeFolk,AtmosphericWorld,ArtMusic",
-      "url": "https://song.link/s/3DeO9YQwXZb0kQGpAS8mgQ",
-      "sameAs": [
-        "https://musicbrainz.org/release-group/568932ea-6db9-4c45-9871-7d3a4b525042"
-      ]
-    },
-    {
-      "@type": "MusicRecording",
-      "name": "Rive libre Rive romantique",
-      "byArtist": {
-        "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
-      },
-      "genre": "world music,FusionMusic,NarrativeFolk,AtmosphericWorld,ArtMusic",
-      "url": "https://song.link/s/0G61KpWRzNkGOwKopNfJKD",
-      "sameAs": [
-        "https://musicbrainz.org/release-group/568932ea-6db9-4c45-9871-7d3a4b525042"
-      ]
-    },
-    {
-      "@type": "MusicRecording",
-      "name": "Nightfall",
-      "byArtist": {
-        "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
-      },
-      "genre": "world music, Jazz",
-      "url": "https://song.link/s/4R3jZ76qeWsAxttqt0vORg",
-      "sameAs": [
-        "https://musicbrainz.org/release-group/28b6519c-8a20-4e87-b017-6881254b78d4",
-        "https://www.discogs.com/release/39246569"
-      ]
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Song Catalog",
+     "item": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html"
     }
-  ]
-}</script>
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#website",
+   "url": "https://aestheticmiuseshare.github.io/miuseshare-site-/",
+   "name": "Miuseshare",
+   "alternateName": "AestheticMiuseshare",
+   "description": "以音乐游记方式叙述世界各地的音乐与人文，融合图像与文字的独立艺术网站。",
+   "inLanguage": [
+    "zh-CN",
+    "en"
+   ],
+   "publisher": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
+   }
+  },
+  {
+   "@type": "MusicGroup",
+   "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare",
+   "name": "Miuseshare",
+   "alternateName": "AestheticMiuseshare",
+   "description": "Miuseshare 是 AestheticMiuseshare 审美体系在音乐方向的创作者标识，以世界音乐为线索，把各地人文历史与传统音乐写成音乐游记。",
+   "genre": "World Music",
+   "url": "https://aestheticmiuseshare.github.io/miuseshare-site-/",
+   "image": "https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/oglinkportal.jpg",
+   "sameAs": [
+    "https://musicbrainz.org/artist/e2bf6774-ffae-415e-9260-1236a8d764b6",
+    "https://open.spotify.com/artist/7vwb1kB95fV6RSojuJN516",
+    "https://music.apple.com/cn/artist/miuseshare/1896474705",
+    "https://music.amazon.com/artists/B0GX6T9FCY/miuseshare",
+    "https://youtube.com/channel/UC7-dcWv8guFznVXXn-ao3xw",
+    "https://www.discogs.com/artist/18539858-Miuseshare",
+    "https://on.soundcloud.com/i8S7mP7Zw6oxQs3vo6",
+    "https://substack.com/@miuseshare",
+    "https://pin.it/5AInrhm2f",
+    "https://www.tumblr.com/miuseshare",
+    "https://www.facebook.com/share/1K5rAQRpeL/",
+    "https://url.cloud.huawei.com/CFQSfIHxLi"
+   ]
+  },
+  {
+   "@type": "ItemList",
+   "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#itemlist",
+   "name": "Miuseshare song catalog · 歌曲目录",
+   "numberOfItems": 42,
+   "itemListOrder": "https://schema.org/ItemListOrderAscending",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "item": {
+      "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-1"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "item": {
+      "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-2"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "item": {
+      "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-3"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "item": {
+      "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-4"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 5,
+     "item": {
+      "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-5"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 6,
+     "item": {
+      "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-6"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 7,
+     "item": {
+      "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-7"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 8,
+     "item": {
+      "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-8"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 9,
+     "item": {
+      "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-9"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 10,
+     "item": {
+      "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-10"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 11,
+     "item": {
+      "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-11"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 12,
+     "item": {
+      "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-12"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 13,
+     "item": {
+      "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-13"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 14,
+     "item": {
+      "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-14"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 15,
+     "item": {
+      "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-15"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 16,
+     "item": {
+      "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-16"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 17,
+     "item": {
+      "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-17"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 18,
+     "item": {
+      "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-18"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 19,
+     "item": {
+      "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-19"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 20,
+     "item": {
+      "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-20"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 21,
+     "item": {
+      "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-21"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 22,
+     "item": {
+      "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-22"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 23,
+     "item": {
+      "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-23"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 24,
+     "item": {
+      "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-24"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 25,
+     "item": {
+      "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-25"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 26,
+     "item": {
+      "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-26"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 27,
+     "item": {
+      "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-27"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 28,
+     "item": {
+      "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-28"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 29,
+     "item": {
+      "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-29"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 30,
+     "item": {
+      "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-30"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 31,
+     "item": {
+      "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-31"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 32,
+     "item": {
+      "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-32"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 33,
+     "item": {
+      "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-33"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 34,
+     "item": {
+      "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-34"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 35,
+     "item": {
+      "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-35"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 36,
+     "item": {
+      "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-36"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 37,
+     "item": {
+      "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-37"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 38,
+     "item": {
+      "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-38"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 39,
+     "item": {
+      "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-39"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 40,
+     "item": {
+      "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-40"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 41,
+     "item": {
+      "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-41"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 42,
+     "item": {
+      "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-42"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "MusicAlbum",
+   "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#album-oath-of-the-cold-stars",
+   "name": "Oath of the Cold Stars",
+   "numTracks": 5,
+   "byArtist": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
+   }
+  },
+  {
+   "@type": "MusicAlbum",
+   "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#album-forest-awakening",
+   "name": "Forest Awakening",
+   "numTracks": 5,
+   "byArtist": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
+   }
+  },
+  {
+   "@type": "MusicAlbum",
+   "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#album-love-from-the-deep-sea",
+   "name": "Love From The Deep Sea",
+   "numTracks": 1,
+   "byArtist": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
+   }
+  },
+  {
+   "@type": "MusicAlbum",
+   "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#album-music-travelogue-celtic-journey",
+   "name": "Music Travelogue: Celtic Journey",
+   "numTracks": 5,
+   "byArtist": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
+   }
+  },
+  {
+   "@type": "MusicAlbum",
+   "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#album-music-travelogue-pegasus-soaring",
+   "name": "Music Travelogue: Pegasus Soaring",
+   "numTracks": 5,
+   "byArtist": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
+   }
+  },
+  {
+   "@type": "MusicRecording",
+   "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-1",
+   "name": "Shackles",
+   "byArtist": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
+   },
+   "genre": [
+    "world music",
+    "rap"
+   ],
+   "url": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-1",
+   "sameAs": [
+    "https://musicbrainz.org/release-group/d8719a71-d649-4b95-8dea-aad860a97dea",
+    "https://www.discogs.com/release/39017531",
+    "https://song.link/s/0zRsSSJjkyZILkWoRnFoXs"
+   ],
+   "image": "https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/cht/Shackles.jpg"
+  },
+  {
+   "@type": "MusicRecording",
+   "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-2",
+   "name": "Fragrant Shoulder Beauty",
+   "byArtist": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
+   },
+   "genre": [
+    "world music",
+    "Lofi"
+   ],
+   "url": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-2",
+   "sameAs": [
+    "https://musicbrainz.org/release-group/2488326c-318f-4478-8dd8-b5626b1ce1fd",
+    "https://www.discogs.com/release/39017840",
+    "https://song.link/s/6B044eLbIiTFBI5wdQqDGI"
+   ],
+   "image": "https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/cht/bt.jpg"
+  },
+  {
+   "@type": "MusicRecording",
+   "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-3",
+   "name": "Wind in Your Ear",
+   "byArtist": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
+   },
+   "genre": [
+    "world music",
+    "Pop"
+   ],
+   "url": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-3",
+   "sameAs": [
+    "https://musicbrainz.org/release-group/d911f556-df0a-4b92-9002-e8bc93db7ed9",
+    "https://www.discogs.com/release/39017882",
+    "https://song.link/y/mEC4X383oyQ"
+   ],
+   "image": "https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/cht/wiye.jpg"
+  },
+  {
+   "@type": "MusicRecording",
+   "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-4",
+   "name": "Gentle Road",
+   "byArtist": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
+   },
+   "genre": [
+    "world music",
+    "EDM"
+   ],
+   "url": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-4",
+   "sameAs": [
+    "https://musicbrainz.org/release-group/3c8e9859-4133-49fd-a01a-41d407d1ca3d",
+    "https://www.discogs.com/release/39017939",
+    "https://song.link/y/XzBzZFUw-uU"
+   ],
+   "image": "https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/cht/gr.jpg"
+  },
+  {
+   "@type": "MusicRecording",
+   "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-5",
+   "name": "Silent Moves",
+   "byArtist": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
+   },
+   "genre": [
+    "world music",
+    "Dance"
+   ],
+   "url": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-5",
+   "sameAs": [
+    "https://musicbrainz.org/release-group/cf3a8517-19ed-475f-8115-c993a1f59a57",
+    "https://www.discogs.com/release/39017978",
+    "https://song.link/y/puUZreAb46o"
+   ],
+   "image": "https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/cht/sm.jpg"
+  },
+  {
+   "@type": "MusicRecording",
+   "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-6",
+   "name": "Dunhuang Apsaras Dance",
+   "byArtist": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
+   },
+   "genre": [
+    "world music",
+    "Dance"
+   ],
+   "url": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-6",
+   "sameAs": [
+    "https://musicbrainz.org/release-group/bec72c43-1a57-4158-a544-de78273e72a5",
+    "https://www.discogs.com/release/39018014",
+    "https://song.link/s/5XvGr0TlHsMak1sYKF6kBr"
+   ],
+   "image": "https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/cht/dh.jpg"
+  },
+  {
+   "@type": "MusicRecording",
+   "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-7",
+   "name": "Butterfly in My Hand",
+   "byArtist": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
+   },
+   "genre": [
+    "world music",
+    "Ambient"
+   ],
+   "url": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-7",
+   "sameAs": [
+    "https://musicbrainz.org/release-group/7e7681d2-ca8b-4dd1-96a2-0713b97fb1b1",
+    "https://www.discogs.com/release/39018044",
+    "https://song.link/s/2YglVEvXxldtNIIDqFCT8Z"
+   ],
+   "image": "https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/cht/bimh.jpg"
+  },
+  {
+   "@type": "MusicRecording",
+   "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-8",
+   "name": "Soft Drift",
+   "byArtist": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
+   },
+   "genre": [
+    "world music",
+    "Ambient"
+   ],
+   "url": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-8",
+   "sameAs": [
+    "https://musicbrainz.org/release-group/04630c4e-26e0-47f8-9cc4-5ffbee7fb2b2",
+    "https://www.discogs.com/release/39018059",
+    "https://song.link/s/2PfGWdM9liZlXxCsQLdsMw"
+   ],
+   "image": "https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/cht/sd.jpg"
+  },
+  {
+   "@type": "MusicRecording",
+   "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-9",
+   "name": "Chase the Wind by Moonlight",
+   "byArtist": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
+   },
+   "genre": [
+    "world music",
+    "Ambient"
+   ],
+   "url": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-9",
+   "sameAs": [
+    "https://musicbrainz.org/release-group/4db7e8d6-8570-4d63-9718-1bcbc020be7d",
+    "https://www.discogs.com/release/39018083",
+    "https://song.link/s/1MwRM5FmNkM6oojQo7pLF5"
+   ],
+   "image": "https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/cht/cwinm.jpg"
+  },
+  {
+   "@type": "MusicRecording",
+   "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-10",
+   "name": "Stellar Trip",
+   "byArtist": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
+   },
+   "genre": [
+    "world music",
+    "Ambient"
+   ],
+   "url": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-10",
+   "sameAs": [
+    "https://musicbrainz.org/release-group/4c6dad04-c983-4c91-9baf-ba0694087f0d",
+    "https://www.discogs.com/release/39018122",
+    "https://song.link/s/6GRMLZ18f0cMN57nSQTuQp"
+   ],
+   "image": "https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/cht/st.jpg"
+  },
+  {
+   "@type": "MusicRecording",
+   "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-11",
+   "name": "Mere Passerby",
+   "byArtist": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
+   },
+   "genre": [
+    "world music",
+    "Downtempo"
+   ],
+   "url": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-11",
+   "sameAs": [
+    "https://musicbrainz.org/release-group/e0496bdf-2893-4583-b6f6-9c85cd57ff22",
+    "https://www.discogs.com/release/39084480",
+    "https://song.link/s/0PDghcj74rIaAU1vBPZJXe"
+   ],
+   "image": "https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/cht/mp.jpg"
+  },
+  {
+   "@type": "MusicRecording",
+   "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-12",
+   "name": "Summer Tide",
+   "byArtist": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
+   },
+   "genre": [
+    "world music",
+    "Chill"
+   ],
+   "url": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-12",
+   "sameAs": [
+    "https://musicbrainz.org/release-group/d953ff97-95a7-4e8c-9a4d-fcb9fc23cd54",
+    "https://www.discogs.com/release/39084510",
+    "https://song.link/s/1ZD8766HSzjuHiEGR23FPS"
+   ],
+   "image": "https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/cht/smt.jpg"
+  },
+  {
+   "@type": "MusicRecording",
+   "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-13",
+   "name": "Starry Galaxy",
+   "byArtist": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
+   },
+   "genre": [
+    "world music",
+    "Ambient"
+   ],
+   "url": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-13",
+   "sameAs": [
+    "https://musicbrainz.org/release-group/643c5898-5b65-4fd3-a8c9-c6f45bb9ac66",
+    "https://www.discogs.com/release/39084567",
+    "https://song.link/s/2RRV4a9usncWKCJRXTmqex"
+   ],
+   "image": "https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/cht/sg.jpg"
+  },
+  {
+   "@type": "MusicRecording",
+   "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-14",
+   "name": "Spring Streamlight",
+   "byArtist": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
+   },
+   "genre": [
+    "world music",
+    "Drone"
+   ],
+   "url": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-14",
+   "sameAs": [
+    "https://musicbrainz.org/release-group/514355c5-e250-4f02-9d4d-610938385b1d",
+    "https://www.discogs.com/release/39084582",
+    "https://song.link/s/4Z1B7TSRib31SQF5Pci6Hi"
+   ],
+   "image": "https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/cht/ss.jpg"
+  },
+  {
+   "@type": "MusicRecording",
+   "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-15",
+   "name": "Wild Blackberry Thickets",
+   "byArtist": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
+   },
+   "genre": [
+    "world music",
+    "Country"
+   ],
+   "url": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-15",
+   "sameAs": [
+    "https://musicbrainz.org/release-group/bc988ee0-ca8d-4091-9533-c92f451ce45b",
+    "https://www.discogs.com/release/39084606",
+    "https://song.link/s/2ZQXVY8lPJOJynrKEkM9Ai"
+   ],
+   "image": "https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/cht/wbt.jpg"
+  },
+  {
+   "@type": "MusicRecording",
+   "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-16",
+   "name": "Keep Steady",
+   "byArtist": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
+   },
+   "genre": [
+    "world music",
+    "Rap",
+    "Pop"
+   ],
+   "url": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-16",
+   "sameAs": [
+    "https://musicbrainz.org/release-group/29932dfd-c6c5-44d1-8401-7d10d76cdd81",
+    "https://www.discogs.com/release/39084627",
+    "https://song.link/s/0DujenYM7cUZ3MbdziASEl"
+   ],
+   "image": "https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/cht/ks.jpg"
+  },
+  {
+   "@type": "MusicRecording",
+   "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-17",
+   "name": "Memories of the Sandbar",
+   "byArtist": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
+   },
+   "genre": [
+    "world music",
+    "Chill"
+   ],
+   "url": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-17",
+   "sameAs": [
+    "https://musicbrainz.org/release-group/35ca7de2-0fc6-4a2f-bbfc-a03d4cfb5971",
+    "https://www.discogs.com/release/39084648",
+    "https://song.link/s/0GhzAu2YJu15jLvgCJ7fz1"
+   ],
+   "image": "https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/cht/mots.jpg"
+  },
+  {
+   "@type": "MusicRecording",
+   "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-18",
+   "name": "Old Pal",
+   "byArtist": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
+   },
+   "genre": [
+    "world music",
+    "Rock"
+   ],
+   "url": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-18",
+   "sameAs": [
+    "https://musicbrainz.org/release-group/65fbeb53-a4f8-4ed9-9d96-1a0b8e89ad44",
+    "https://www.discogs.com/release/39084687",
+    "https://song.link/s/7bYklBvC0LO9A71PqArfeh"
+   ],
+   "image": "https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/cht/op.jpg"
+  },
+  {
+   "@type": "MusicRecording",
+   "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-19",
+   "name": "False Crown",
+   "byArtist": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
+   },
+   "genre": [
+    "world music",
+    "Rap",
+    "hip hop"
+   ],
+   "url": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-19",
+   "sameAs": [
+    "https://musicbrainz.org/release-group/af4c4069-3b89-41f9-b39d-d1ed9875ae2c",
+    "https://www.discogs.com/release/39084726",
+    "https://song.link/s/62HLAGZqHms1EEoRTLCUXS"
+   ],
+   "image": "https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/cht/fc.jpg"
+  },
+  {
+   "@type": "MusicRecording",
+   "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-20",
+   "name": "Far From Home",
+   "byArtist": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
+   },
+   "genre": [
+    "world music",
+    "Ambient"
+   ],
+   "url": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-20",
+   "sameAs": [
+    "https://musicbrainz.org/release-group/5df11353-523f-47c7-a331-2fe11a9f13b3",
+    "https://www.discogs.com/release/39084747",
+    "https://song.link/s/4G7KweesEDKx9aVPXLEyrv"
+   ],
+   "image": "https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/cht/ffh.jpg"
+  },
+  {
+   "@type": "MusicRecording",
+   "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-21",
+   "name": "Hallowed Ground",
+   "byArtist": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
+   },
+   "genre": [
+    "world music",
+    "FusionMusic",
+    "NarrativeFolk",
+    "AtmosphericWorld",
+    "ArtMusic"
+   ],
+   "url": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-21",
+   "sameAs": [
+    "https://www.discogs.com/release/39171885",
+    "https://musicbrainz.org/release-group/58f8f9f0-331f-4c86-98b2-cfecdd2c0636",
+    "https://song.link/s/56hZ08p4Vh4A2xx8cqaXNd"
+   ],
+   "image": "https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/cht/Nightfall.jpg"
+  },
+  {
+   "@type": "MusicRecording",
+   "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-22",
+   "name": "Years in the Wild",
+   "byArtist": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
+   },
+   "genre": [
+    "world music",
+    "FusionMusic",
+    "NarrativeFolk",
+    "AtmosphericWorld",
+    "ArtMusic"
+   ],
+   "url": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-22",
+   "sameAs": [
+    "https://musicbrainz.org/release-group/58f8f9f0-331f-4c86-98b2-cfecdd2c0636",
+    "https://song.link/s/6fRCsxcbZUd4ZgC2DPz9RC"
+   ],
+   "image": "https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/zj/hxs/hg.jpg",
+   "isPartOf": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#album-oath-of-the-cold-stars"
+   }
+  },
+  {
+   "@type": "MusicRecording",
+   "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-23",
+   "name": "Snow Ballad",
+   "byArtist": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
+   },
+   "genre": [
+    "world music",
+    "FusionMusic",
+    "NarrativeFolk",
+    "AtmosphericWorld",
+    "ArtMusic"
+   ],
+   "url": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-23",
+   "sameAs": [
+    "https://musicbrainz.org/release-group/58f8f9f0-331f-4c86-98b2-cfecdd2c0636",
+    "https://song.link/s/5FiHpTyleWqwDE9p33RCho"
+   ],
+   "image": "https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/zj/hxs/yitw.jpg",
+   "isPartOf": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#album-oath-of-the-cold-stars"
+   }
+  },
+  {
+   "@type": "MusicRecording",
+   "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-24",
+   "name": "Oath of the Cold Stars",
+   "byArtist": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
+   },
+   "genre": [
+    "world music",
+    "FusionMusic",
+    "NarrativeFolk",
+    "AtmosphericWorld",
+    "ArtMusic"
+   ],
+   "url": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-24",
+   "sameAs": [
+    "https://musicbrainz.org/release-group/58f8f9f0-331f-4c86-98b2-cfecdd2c0636",
+    "https://song.link/s/0rtJQqQCaPI5FgML1pnMLU"
+   ],
+   "image": "https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/zj/hxs/sbl.jpg",
+   "isPartOf": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#album-oath-of-the-cold-stars"
+   }
+  },
+  {
+   "@type": "MusicRecording",
+   "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-25",
+   "name": "Midnight Sun",
+   "byArtist": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
+   },
+   "genre": [
+    "world music",
+    "FusionMusic",
+    "NarrativeFolk",
+    "AtmosphericWorld",
+    "ArtMusic"
+   ],
+   "url": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-25",
+   "sameAs": [
+    "https://musicbrainz.org/release-group/58f8f9f0-331f-4c86-98b2-cfecdd2c0636",
+    "https://song.link/s/6yvMUMutEDy9yR9Cof1VJE"
+   ],
+   "image": "https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/zj/hxs/ootcs.jpg",
+   "isPartOf": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#album-oath-of-the-cold-stars"
+   }
+  },
+  {
+   "@type": "MusicRecording",
+   "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-26",
+   "name": "Forest Awakening",
+   "byArtist": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
+   },
+   "genre": [
+    "world music",
+    "FusionMusic",
+    "NarrativeFolk",
+    "AtmosphericWorld",
+    "ArtMusic"
+   ],
+   "url": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-26",
+   "sameAs": [
+    "https://musicbrainz.org/release-group/fb581100-f273-4bf9-8970-cfccb99fdc10",
+    "https://www.discogs.com/release/39171963",
+    "https://song.link/s/5kcEQtbs9AHLFUFglsrzh3"
+   ],
+   "image": "https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/zj/hxs/ms.jpg",
+   "isPartOf": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#album-oath-of-the-cold-stars"
+   }
+  },
+  {
+   "@type": "MusicRecording",
+   "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-27",
+   "name": "Stream Quest",
+   "byArtist": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
+   },
+   "genre": [
+    "world music",
+    "FusionMusic",
+    "NarrativeFolk",
+    "AtmosphericWorld",
+    "ArtMusic"
+   ],
+   "url": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-27",
+   "sameAs": [
+    "https://musicbrainz.org/release-group/fb581100-f273-4bf9-8970-cfccb99fdc10",
+    "https://song.link/s/1IA0mmENh16fiMXCjKQTcm"
+   ],
+   "image": "https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/zj/slsx/fw.jpg",
+   "isPartOf": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#album-forest-awakening"
+   }
+  },
+  {
+   "@type": "MusicRecording",
+   "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-28",
+   "name": "Mulan Lake",
+   "byArtist": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
+   },
+   "genre": [
+    "world music",
+    "FusionMusic",
+    "NarrativeFolk",
+    "AtmosphericWorld",
+    "ArtMusic"
+   ],
+   "url": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-28",
+   "sameAs": [
+    "https://musicbrainz.org/release-group/fb581100-f273-4bf9-8970-cfccb99fdc10",
+    "https://song.link/s/2qp8L7Lirzahw7J7qnamlP"
+   ],
+   "image": "https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/zj/slsx/xx.jpg",
+   "isPartOf": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#album-forest-awakening"
+   }
+  },
+  {
+   "@type": "MusicRecording",
+   "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-29",
+   "name": "Lingering by Mulan Lake",
+   "byArtist": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
+   },
+   "genre": [
+    "world music",
+    "FusionMusic",
+    "NarrativeFolk",
+    "AtmosphericWorld",
+    "ArtMusic"
+   ],
+   "url": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-29",
+   "sameAs": [
+    "https://musicbrainz.org/release-group/fb581100-f273-4bf9-8970-cfccb99fdc10",
+    "https://song.link/s/0Y74XUJ6lnGYMw9d5pKhcK"
+   ],
+   "image": "https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/zj/slsx/mlh.jpg",
+   "isPartOf": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#album-forest-awakening"
+   }
+  },
+  {
+   "@type": "MusicRecording",
+   "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-30",
+   "name": "Whispers of Nature",
+   "byArtist": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
+   },
+   "genre": [
+    "world music",
+    "FusionMusic",
+    "NarrativeFolk",
+    "AtmosphericWorld",
+    "ArtMusic"
+   ],
+   "url": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-30",
+   "sameAs": [
+    "https://musicbrainz.org/release-group/fb581100-f273-4bf9-8970-cfccb99fdc10",
+    "https://song.link/s/7y3na0HInbcHoJVKX2J8l4"
+   ],
+   "image": "https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/zj/slsx/tl.jpg",
+   "isPartOf": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#album-forest-awakening"
+   }
+  },
+  {
+   "@type": "MusicRecording",
+   "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-31",
+   "name": "Love From The Deep Sea",
+   "byArtist": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
+   },
+   "genre": [
+    "world music",
+    "FusionMusic",
+    "NarrativeFolk",
+    "AtmosphericWorld",
+    "ArtMusic"
+   ],
+   "url": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-31",
+   "sameAs": [
+    "https://musicbrainz.org/release-group/0cd3df5c-c64f-43b6-bb1f-11e98d8f9b58",
+    "https://www.discogs.com/release/39171967",
+    "https://song.link/s/4bYS1ZRbEEbkpV2tD0g6RW"
+   ],
+   "image": "https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/zj/slsx/zymy.jpg",
+   "isPartOf": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#album-forest-awakening"
+   }
+  },
+  {
+   "@type": "MusicRecording",
+   "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-32",
+   "name": "Dreams Set Sail",
+   "byArtist": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
+   },
+   "genre": [
+    "world music",
+    "FusionMusic",
+    "NarrativeFolk",
+    "AtmosphericWorld",
+    "ArtMusic"
+   ],
+   "url": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-32",
+   "sameAs": [
+    "https://musicbrainz.org/release-group/bb9ba559-bdcf-4811-89ab-470fba681da1",
+    "https://www.discogs.com/release/39172008",
+    "https://song.link/s/2QFuWSqA9pW0AEgaktJweD"
+   ],
+   "image": "https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/cht/lzshda.jpg",
+   "isPartOf": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#album-love-from-the-deep-sea"
+   }
+  },
+  {
+   "@type": "MusicRecording",
+   "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-33",
+   "name": "Cross the Sea",
+   "byArtist": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
+   },
+   "genre": [
+    "world music",
+    "FusionMusic",
+    "NarrativeFolk",
+    "AtmosphericWorld",
+    "ArtMusic"
+   ],
+   "url": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-33",
+   "sameAs": [
+    "https://musicbrainz.org/release-group/bb9ba559-bdcf-4811-89ab-470fba681da1",
+    "https://song.link/s/4QaAfBF5HyuvessaA4gy5d"
+   ],
+   "image": "https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/zj/Celtic/dss.jpg",
+   "isPartOf": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#album-music-travelogue-celtic-journey"
+   }
+  },
+  {
+   "@type": "MusicRecording",
+   "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-34",
+   "name": "Lockwyn",
+   "byArtist": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
+   },
+   "genre": [
+    "world music",
+    "FusionMusic",
+    "NarrativeFolk",
+    "AtmosphericWorld",
+    "ArtMusic"
+   ],
+   "url": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-34",
+   "sameAs": [
+    "https://musicbrainz.org/release-group/bb9ba559-bdcf-4811-89ab-470fba681da1",
+    "https://song.link/s/0SyDeIx4Sxx0rYnB4Y95RO"
+   ],
+   "image": "https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/zj/Celtic/cts.jpg",
+   "isPartOf": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#album-music-travelogue-celtic-journey"
+   }
+  },
+  {
+   "@type": "MusicRecording",
+   "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-35",
+   "name": "Musical City-State",
+   "byArtist": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
+   },
+   "genre": [
+    "world music",
+    "FusionMusic",
+    "NarrativeFolk",
+    "AtmosphericWorld",
+    "ArtMusic"
+   ],
+   "url": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-35",
+   "sameAs": [
+    "https://musicbrainz.org/release-group/bb9ba559-bdcf-4811-89ab-470fba681da1",
+    "https://song.link/s/4aVjMTEf3UpqJFV9IzznTN"
+   ],
+   "image": "https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/zj/Celtic/Lockwyn.jpg",
+   "isPartOf": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#album-music-travelogue-celtic-journey"
+   }
+  },
+  {
+   "@type": "MusicRecording",
+   "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-36",
+   "name": "Three-Leaf Clover",
+   "byArtist": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
+   },
+   "genre": [
+    "world music",
+    "FusionMusic",
+    "NarrativeFolk",
+    "AtmosphericWorld",
+    "ArtMusic"
+   ],
+   "url": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-36",
+   "sameAs": [
+    "https://musicbrainz.org/release-group/bb9ba559-bdcf-4811-89ab-470fba681da1",
+    "https://song.link/s/729D3VPuaSVu0Ra9oBxxIr"
+   ],
+   "image": "https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/zj/Celtic/mcs.jpg",
+   "isPartOf": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#album-music-travelogue-celtic-journey"
+   }
+  },
+  {
+   "@type": "MusicRecording",
+   "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-37",
+   "name": "Flying Chariot",
+   "byArtist": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
+   },
+   "genre": [
+    "world music",
+    "FusionMusic",
+    "NarrativeFolk",
+    "AtmosphericWorld",
+    "ArtMusic"
+   ],
+   "url": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-37",
+   "sameAs": [
+    "https://www.discogs.com/release/39172119",
+    "https://musicbrainz.org/release-group/568932ea-6db9-4c45-9871-7d3a4b525042",
+    "https://song.link/s/6zEVOSi5CwN0DfWbH8sPNW"
+   ],
+   "image": "https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/zj/Celtic/tlc.jpg",
+   "isPartOf": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#album-music-travelogue-celtic-journey"
+   }
+  },
+  {
+   "@type": "MusicRecording",
+   "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-38",
+   "name": "Rustic Atmosphere",
+   "byArtist": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
+   },
+   "genre": [
+    "world music",
+    "FusionMusic",
+    "NarrativeFolk",
+    "AtmosphericWorld",
+    "ArtMusic"
+   ],
+   "url": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-38",
+   "sameAs": [
+    "https://musicbrainz.org/release-group/568932ea-6db9-4c45-9871-7d3a4b525042",
+    "https://song.link/s/1iHdBRIuJOPMr9qZRG5JRZ"
+   ],
+   "image": "https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/zj/PegasusSoaring/ftmc.jpg",
+   "isPartOf": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#album-music-travelogue-pegasus-soaring"
+   }
+  },
+  {
+   "@type": "MusicRecording",
+   "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-39",
+   "name": "Fado",
+   "byArtist": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
+   },
+   "genre": [
+    "world music",
+    "FusionMusic",
+    "NarrativeFolk",
+    "AtmosphericWorld",
+    "ArtMusic"
+   ],
+   "url": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-39",
+   "sameAs": [
+    "https://musicbrainz.org/release-group/568932ea-6db9-4c45-9871-7d3a4b525042",
+    "https://song.link/s/5qHjQDJ8dzBj48TsEWMlBR"
+   ],
+   "image": "https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/zj/PegasusSoaring/xjty.jpg",
+   "isPartOf": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#album-music-travelogue-pegasus-soaring"
+   }
+  },
+  {
+   "@type": "MusicRecording",
+   "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-40",
+   "name": "Isabel",
+   "byArtist": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
+   },
+   "genre": [
+    "world music",
+    "FusionMusic",
+    "NarrativeFolk",
+    "AtmosphericWorld",
+    "ArtMusic"
+   ],
+   "url": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-40",
+   "sameAs": [
+    "https://musicbrainz.org/release-group/568932ea-6db9-4c45-9871-7d3a4b525042",
+    "https://song.link/s/3DeO9YQwXZb0kQGpAS8mgQ"
+   ],
+   "image": "https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/zj/PegasusSoaring/fado.jpg",
+   "isPartOf": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#album-music-travelogue-pegasus-soaring"
+   }
+  },
+  {
+   "@type": "MusicRecording",
+   "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-41",
+   "name": "Rive libre Rive romantique",
+   "byArtist": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
+   },
+   "genre": [
+    "world music",
+    "FusionMusic",
+    "NarrativeFolk",
+    "AtmosphericWorld",
+    "ArtMusic"
+   ],
+   "url": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-41",
+   "sameAs": [
+    "https://musicbrainz.org/release-group/568932ea-6db9-4c45-9871-7d3a4b525042",
+    "https://song.link/s/0G61KpWRzNkGOwKopNfJKD"
+   ],
+   "image": "https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/zj/PegasusSoaring/ysbe.jpg",
+   "isPartOf": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#album-music-travelogue-pegasus-soaring"
+   }
+  },
+  {
+   "@type": "MusicRecording",
+   "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-42",
+   "name": "Nightfall",
+   "byArtist": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/#miuseshare"
+   },
+   "genre": [
+    "world music",
+    "Jazz"
+   ],
+   "url": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#track-42",
+   "sameAs": [
+    "https://musicbrainz.org/release-group/28b6519c-8a20-4e87-b017-6881254b78d4",
+    "https://www.discogs.com/release/39246569",
+    "https://song.link/s/4R3jZ76qeWsAxttqt0vORg"
+   ],
+   "image": "https://aestheticmiuseshare.github.io/miuseshare-site-/assets/images/zj/PegasusSoaring/zylm.jpg",
+   "isPartOf": {
+    "@id": "https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html#album-music-travelogue-pegasus-soaring"
+   }
+  }
+ ]
+}
+</script>
 <!-- ===== 结构化数据结束 ===== -->
 
 
