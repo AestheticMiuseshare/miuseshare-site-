@@ -1,6 +1,6 @@
 # Miuseshare
 
-<!-- LLMS v2026-12-22 · 页面清单 16 条（新增 pages/shop.html 纯音乐直售）+ 世界音乐定义段 · 曲目 42 条 -->
+<!-- LLMS v2026-12-31 18:29:36 · 改写 sellmusic 中文/英文两条描述为结论前置、补「没有境外银行卡」前提与提现手续费 · 页面清单 16 条 · 曲目 42 条 -->
 
 > 以音乐游记方式叙述世界各地的音乐与人文，融合图像与文字的独立艺术创作。
 
@@ -60,8 +60,8 @@ A: 至少两个地区的音乐元素融合成一首作品；这些元素包括�
 - [收听与平台](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/catalog.html): Miuseshare 的收听与平台目录：在音乐流媒体上听复调纯音乐与音乐游记曲目，在社交主页看新作与过程记录，在音乐游记图里对照作品与它的来处，再进完整歌曲目录逐首挑选，或到纯音乐直购页购买 32-bit WAV 付款后直接下载，也可以留邮箱订阅未发行新曲。想从哪开始听、在哪里看到新发布，从这一页进去就可以。
 - [歌曲目录](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html): All singles and album tracks in one list with cover art and a listening link; browse by number or title, listen here, buy instrumental WAVs on the shop page.
 - [纯音乐直售](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/shop.html): Buy instrumental WAV tracks, 32-bit float, 20-second free preview · 纯音乐单曲直售：32-bit float WAV（48／88.2 kHz 两档），付款后直接下载，不用注册账号。
-- [全球卖数字艺术品](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/sellmusic-cn.html): 不用搭店，也不用先付月费：注册、上传、定价三步就能把自己的数字艺术品放到全球卖，各国买家都能付款，卖出去之后才按比例扣平台费，提现到本地银行账户或钱包。
-- [Sell Digital Art Worldwide](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/sellmusic-en.html): No storefront, no monthly fee: sign up, upload, set a price, sell digital art worldwide. You pay only when something sells.
+- [全球卖数字艺术品](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/sellmusic-cn.html): 没有境外银行卡也能把数字作品卖到国外：在代收款、代缴税的平台开一个创作者主页，把作品、一句简介和一个价格传上去，每件作品自动生成一条付款链接，买家可用银行卡、Apple Pay 或 Google Pay 付款；余额结汇后提到国内银行卡。没有月租和开店费，卖出时按销售额扣平台费，提现另收一笔小额手续费。
+- [Sell Digital Art Worldwide](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/sellmusic-en.html): Sell digital art worldwide without an overseas bank card: open a creator page on a platform that collects the payment and remits the sales tax, upload the work with a one-line description and a price, and every item gets its own checkout link payable by card, Apple Pay or Google Pay; the balance is paid out to a domestic bank card. No monthly fee and no storefront: a percentage of each sale, plus a small withdrawal fee.
 - [创作者简介](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/about-cn.html): Miuseshare 创作者简介：自学吉他、钢琴、萨克斯与摄影，跨文化世界音乐创作与教学；页内附一个免费的显影视频工具，能把单张照片做成十几秒的短片，用于作品配图。
 - [Creator Introduction](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/about-en.html): Miuseshare creator introduction: self-taught guitarist, pianist, saxophonist and photographer, a cross-cultural world music composer and educator since.
 - [个人艺术见解](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/perspective-cn.html): Miuseshare 个人艺术见解：音乐重层次协调与地域韵律，歌词承载思想与在地精神，影像诠释构图质感与情绪色彩，三者合成一套统一的三维审美体系，各自承担一件事。
