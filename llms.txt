@@ -43,7 +43,7 @@ A: 8–14 s is derived from the image's luminance spread and midpoint; duration 
 Q: Why do some Android galleries show 0:00 for the output?
 A: When the browser cannot record MP4 the tool falls back to WebM/VP9, which Android galleries read as 0:00; a browser built on the system WebView yields a normal H.264 MP4.
 
-- [Tool page](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/about-en.html)
+- [Tool page](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/about-en.html)
 
 ## 世界音乐 / World music
 
@@ -52,6 +52,26 @@ A: Musical elements from at least two regions fused into one piece — meter, rh
 
 Q: 这里的“世界音乐”指什么？
 A: 至少两个地区的音乐元素融合成一首作品；这些元素包括节拍、节奏型、特色乐器、唱腔、题材，以及地方人文——当地的文化特色。
+
+## 学音乐 / Learning music
+
+Q: What is the fastest first step in learning music?
+A: Memorise the two C major interval tables first — one drawn on the guitar fretboard, one on the piano keyboard. Seven rows, seven starting notes; each row runs from its starting note up to the octave, and the name under each fret or key is the relationship between that note and the starting note: thirteen simple intervals in all (minor second, major second, minor third, major third, perfect fourth, augmented fourth, diminished fifth, perfect fifth, minor sixth, major sixth, minor seventh, major seventh, perfect octave). You should recognise those names at a glance — E against C is a minor sixth, without counting frets. Find the pattern in these two tables and the rest of the theory becomes much easier to follow.
+
+Q: Why learn intervals before chords?
+A: How chords stack and how consonance is graded can be looked up in any textbook; the interval relationships themselves are what you want known without thinking, because they set your speed at reading chords and keys later.
+
+Q: Do I need a new set of tables for another key?
+A: No. The note names stay the same — the same seven letters in the same order — you only adjust the intervals according to the mode relationships of the natural major scale.
+
+Q: 学音乐最省时间的一步是什么？
+A: 先记 C 大调那两张音程表：一张按吉他指板画，一张按钢琴键盘画。七行七个起音，每行从起音走到高八度，格与键下写的名字就是那个音与起音之间的关系——十三个单音程（小二度、大二度、小三度、大三度、纯四度、增四度、减五度、纯五度、小六度、大六度、小七度、大七度、纯八度）。这些名字要能一眼认出：看见 E 与 C 就要想到小六度，不是回头数格子。从这两张表里找规律，相应的乐理就比较容易理解。
+
+Q: 为什么先记音程，而不是先学和弦？
+A: 和弦怎么叠、协和怎么分级，查一本教材就有；音程关系本身要背到不用想，它决定你后面认和弦、看调式快不快。
+
+Q: 换个调还要再记一套吗？
+A: 不用。音名不变，还是那七个字母、顺序也一样，只是按自然大调的调式关系去调整音程。
 
 ## 页面 / Pages
 
@@ -62,8 +82,8 @@ A: 至少两个地区的音乐元素融合成一首作品；这些元素包括�
 - [纯音乐直售](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/shop.html): Buy instrumental WAV tracks, 32-bit float, 20-second free preview · 纯音乐单曲直售：32-bit float WAV（48／88.2 kHz 两档），付款后直接下载，不用注册账号。
 - [全球卖数字艺术品](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/sellmusic-cn.html): 不用搭店，也不用先付月费：注册、上传、定价三步就能把自己的数字艺术品放到全球卖，各国买家都能付款，卖出去之后才按比例扣平台费，提现到本地银行账户或钱包。
 - [Sell Digital Art Worldwide](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/sellmusic-en.html): No storefront, no monthly fee: sign up, upload, set a price, sell digital art worldwide. You pay only when something sells.
-- [创作者简介](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/about-cn.html): Miuseshare 创作者简介：自学吉他、钢琴、萨克斯与摄影，跨文化世界音乐创作与教学；页内附一个免费的显影视频工具，能把单张照片做成十几秒的短片，用于作品配图。
-- [Creator Introduction](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/about-en.html): Miuseshare creator introduction: self-taught guitarist, pianist, saxophonist and photographer, a cross-cultural world music composer and educator since.
+- [创作者简介](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/about-cn.html): Miuseshare 创作者简介：自学吉他、钢琴、萨克斯与摄影，跨文化世界音乐创作与教学；页内附一个免费的显影视频工具，能把单张照片做成十几秒的短片，用于作品配图。
+- [Creator Introduction](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/about-en.html): Miuseshare creator introduction: self-taught guitarist, pianist, saxophonist and photographer, a cross-cultural world music composer and educator since.
 - [个人艺术见解](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/perspective-cn.html): Miuseshare 个人艺术见解：音乐重层次协调与地域韵律，歌词承载思想与在地精神，影像诠释构图质感与情绪色彩，三者合成一套统一的三维审美体系，各自承担一件事。
 - [My Artistic Perspective](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/perspective-en.html): Miuseshare's artistic perspective: music weighs coordination and regional meter, lyrics carry thought and local spirit, imagery frames texture and mood.
 - [审美架构](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/asjg-cn.html): AestheticMiuseshare 审美架构：讲清这套体系的定位、三大支柱与适用范围，说明各部分怎么互相支撑，以及它能在哪些创作、教学与传播场景里落地使用，边界在哪也写明。
