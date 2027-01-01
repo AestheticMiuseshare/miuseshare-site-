@@ -63,6 +63,15 @@ def collect():
         and r.endswith(".html")
     ]
 
+    def is_noindex(rel: str) -> bool:
+        try:
+            head = (ROOT / rel).read_text(encoding="utf-8", errors="ignore")[:4000]
+        except OSError:
+            return False
+        return 'name="robots"' in head and "noindex" in head
+
+    rels = [r for r in rels if not is_noindex(r)]
+
     def key(r):
         if r == "index.html":
             return (0, r)
