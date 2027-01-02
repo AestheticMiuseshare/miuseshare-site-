@@ -1,10 +1,10 @@
 # AestheticMiuseshare / Miuseshare
 ## Live
 
-- GitHub Pages: https://aestheticmiuseshare.github.io/miuseshare-site-
-- Direct purchase (instrumental WAV): https://aestheticmiuseshare.github.io/miuseshare-site-/pages/shop.html
-- Aesthetic dissemination, Chinese: https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/asad-cn.html
-- Aesthetic dissemination, English: https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/asad-en.html
+- GitHub Pages: https://miuseshare.top
+- Direct purchase (instrumental WAV): https://miuseshare.top/pages/shop.html
+- Aesthetic dissemination, Chinese: https://miuseshare.top/pages/doc/asad-cn.html
+- Aesthetic dissemination, English: https://miuseshare.top/pages/doc/asad-en.html
 
 Independent art creator's cross-cultural music and visual aesthetic project. Music presented as a series of musical travelogues, weaving music, imagery and text together.
 

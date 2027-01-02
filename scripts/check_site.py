@@ -20,7 +20,7 @@ import urllib.parse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SITE = "https://aestheticmiuseshare.github.io/miuseshare-site-/"
+SITE = "https://miuseshare.top/"
 SKIP_DIRS = {".git", ".github", "node_modules"}
 
 hard: list[str] = []

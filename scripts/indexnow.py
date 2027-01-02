@@ -21,7 +21,7 @@ import urllib.request
 from pathlib import Path
 
 KEY = os.environ.get("INDEXNOW_KEY", "b580931b4dce5783fbf9bf25cee0a1a4")
-SITE = os.environ.get("INDEXNOW_SITE", "https://aestheticmiuseshare.github.io/miuseshare-site-/")
+SITE = os.environ.get("INDEXNOW_SITE", "https://miuseshare.top/")
 ENDPOINT = os.environ.get("INDEXNOW_ENDPOINT", "https://api.indexnow.org/indexnow")
 BASE_REF = os.environ.get("INDEXNOW_BASE", "").strip()
 ROOT = Path(__file__).resolve().parent.parent

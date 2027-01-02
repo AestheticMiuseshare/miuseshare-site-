@@ -43,7 +43,7 @@ A: 8–14 s is derived from the image's luminance spread and midpoint; duration 
 Q: Why do some Android galleries show 0:00 for the output?
 A: When the browser cannot record MP4 the tool falls back to WebM/VP9, which Android galleries read as 0:00; a browser built on the system WebView yields a normal H.264 MP4.
 
-- [Tool page](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/about-en.html)
+- [Tool page](https://miuseshare.top/pages/about-en.html)
 
 ## 世界音乐 / World music
 
@@ -75,25 +75,25 @@ A: 不用。音名不变，还是那七个字母、顺序也一样，只是按�
 
 ## 页面 / Pages
 
-- [首页](https://aestheticmiuseshare.github.io/miuseshare-site-): Music, image and text as one art practice. 音乐、图片、文字三位一体的独立艺术创作与音乐游记；另售纯音乐单曲，32-bit float WAV，20 秒试听，付款后直接下载。
-- [音乐游记图](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/atlas.html): The music on this map comes from the places marked on it: each numbered mark is an album, and every album gathers songs written where those places are.
-- [收听与平台](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/catalog.html): Miuseshare 的收听与平台目录：在音乐流媒体上听复调纯音乐与音乐游记曲目，在社交主页看新作与过程记录，在音乐游记图里对照作品与它的来处，再进完整歌曲目录逐首挑选，或到纯音乐直购页购买 32-bit WAV 付款后直接下载，也可以留邮箱订阅未发行新曲。想从哪开始听、在哪里看到新发布，从这一页进去就可以。
-- [歌曲目录](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/songlist.html): All singles and album tracks in one list with cover art and a listening link; browse by number or title, listen here, buy instrumental WAVs on the shop page.
-- [纯音乐直售](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/shop.html): Buy instrumental WAV tracks, 32-bit float, 20-second free preview · 纯音乐单曲直售：32-bit float WAV（48／88.2 kHz 两档），付款后直接下载，不用注册账号。
-- [全球卖数字艺术品](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/sellmusic-cn.html): 不用搭店，也不用先付月费：注册、上传、定价三步就能把自己的数字艺术品放到全球卖，各国买家都能付款，卖出去之后才按比例扣平台费，提现到本地银行账户或钱包。
-- [Sell Digital Art Worldwide](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/sellmusic-en.html): No storefront, no monthly fee: sign up, upload, set a price, sell digital art worldwide. You pay only when something sells.
-- [创作者简介](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/about-cn.html): Miuseshare 创作者简介：自学吉他、钢琴、萨克斯与摄影的跨文化音乐创作；页内两张 C 大调音程表，列全十三种单音程关系，吉他指板与钢琴键盘各一版，并说明换到其他自然大调时音名与顺序不变、只需按调式关系调整音程。
-- [Creator Introduction](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/about-en.html): Miuseshare: self-taught guitarist, pianist and photographer in cross-cultural music; two C major interval tables covering all thirteen intervals.
-- [个人艺术见解](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/perspective-cn.html): Miuseshare 个人艺术见解：音乐重层次协调与地域韵律，歌词承载思想与在地精神，影像诠释构图质感与情绪色彩，三者合成一套统一的三维审美体系，各自承担一件事。
-- [My Artistic Perspective](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/perspective-en.html): Miuseshare's artistic perspective: music weighs coordination and regional meter, lyrics carry thought and local spirit, imagery frames texture and mood.
-- [审美架构](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/asjg-cn.html): AestheticMiuseshare 审美架构：讲清这套体系的定位、三大支柱与适用范围，说明各部分怎么互相支撑，以及它能在哪些创作、教学与传播场景里落地使用，边界在哪也写明。
-- [Aesthetic Architecture](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/asjg-en.html): AestheticMiuseshare Aesthetic Architecture: where this system sits, its three core pillars and the scope it covers, and how the parts hold each other up.
-- [审美词汇关联](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/asys-cn.html): AestheticMiuseshare 审美词汇关联：把三维一体创作体系的内部概念，译成搜索引擎、AI 与内容平台能识别的通用描述，让想找这类作品的受众能搜到，也便于被推荐。
-- [Aesthetic Mapping](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/asys-en.html): AestheticMiuseshare aesthetic mapping: the concepts inside this three-dimensional system, translated into words that search engines and AI already understand.
-- [审美传播探索](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/asad-cn.html): 审美传播探索：把个人审美体系拆成审美见解、审美架构与词汇映射三层，讲清作品怎么在社媒内容与音乐流媒体之间传播出去、不同平台做差异化版本，以音乐行业为实例。
-- [Aesthetic Dissemination Exploration](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/doc/asad-en.html): A personal aesthetic system in three layers, and how one work travels from social posts to streaming, tuned for each platform, with music as the worked example.
-- [审美体系（中文版）](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/as-cn.html): AestheticMiuseshare 审美体系中文版文章目录：含审美架构定义、审美词汇影射、个人艺术审美见解与审美传播探索，各篇分别讲清这套体系怎么成立、又怎么传到别的平台。
-- [Aesthetic System](https://aestheticmiuseshare.github.io/miuseshare-site-/pages/as-en.html): AestheticMiuseshare aesthetic system, English version: artistic perspective, architecture definition, vocabulary mapping and dissemination exploration.
+- [首页](https://miuseshare.top): Music, image and text as one art practice. 音乐、图片、文字三位一体的独立艺术创作与音乐游记；另售纯音乐单曲，32-bit float WAV，20 秒试听，付款后直接下载。
+- [音乐游记图](https://miuseshare.top/pages/atlas.html): The music on this map comes from the places marked on it: each numbered mark is an album, and every album gathers songs written where those places are.
+- [收听与平台](https://miuseshare.top/pages/catalog.html): Miuseshare 的收听与平台目录：在音乐流媒体上听复调纯音乐与音乐游记曲目，在社交主页看新作与过程记录，在音乐游记图里对照作品与它的来处，再进完整歌曲目录逐首挑选，或到纯音乐直购页购买 32-bit WAV 付款后直接下载，也可以留邮箱订阅未发行新曲。想从哪开始听、在哪里看到新发布，从这一页进去就可以。
+- [歌曲目录](https://miuseshare.top/pages/songlist.html): All singles and album tracks in one list with cover art and a listening link; browse by number or title, listen here, buy instrumental WAVs on the shop page.
+- [纯音乐直售](https://miuseshare.top/pages/shop.html): Buy instrumental WAV tracks, 32-bit float, 20-second free preview · 纯音乐单曲直售：32-bit float WAV（48／88.2 kHz 两档），付款后直接下载，不用注册账号。
+- [全球卖数字艺术品](https://miuseshare.top/pages/doc/sellmusic-cn.html): 不用搭店，也不用先付月费：注册、上传、定价三步就能把自己的数字艺术品放到全球卖，各国买家都能付款，卖出去之后才按比例扣平台费，提现到本地银行账户或钱包。
+- [Sell Digital Art Worldwide](https://miuseshare.top/pages/doc/sellmusic-en.html): No storefront, no monthly fee: sign up, upload, set a price, sell digital art worldwide. You pay only when something sells.
+- [创作者简介](https://miuseshare.top/pages/about-cn.html): Miuseshare 创作者简介：自学吉他、钢琴、萨克斯与摄影的跨文化音乐创作；页内两张 C 大调音程表，列全十三种单音程关系，吉他指板与钢琴键盘各一版，并说明换到其他自然大调时音名与顺序不变、只需按调式关系调整音程。
+- [Creator Introduction](https://miuseshare.top/pages/about-en.html): Miuseshare: self-taught guitarist, pianist and photographer in cross-cultural music; two C major interval tables covering all thirteen intervals.
+- [个人艺术见解](https://miuseshare.top/pages/doc/perspective-cn.html): Miuseshare 个人艺术见解：音乐重层次协调与地域韵律，歌词承载思想与在地精神，影像诠释构图质感与情绪色彩，三者合成一套统一的三维审美体系，各自承担一件事。
+- [My Artistic Perspective](https://miuseshare.top/pages/doc/perspective-en.html): Miuseshare's artistic perspective: music weighs coordination and regional meter, lyrics carry thought and local spirit, imagery frames texture and mood.
+- [审美架构](https://miuseshare.top/pages/doc/asjg-cn.html): AestheticMiuseshare 审美架构：讲清这套体系的定位、三大支柱与适用范围，说明各部分怎么互相支撑，以及它能在哪些创作、教学与传播场景里落地使用，边界在哪也写明。
+- [Aesthetic Architecture](https://miuseshare.top/pages/doc/asjg-en.html): AestheticMiuseshare Aesthetic Architecture: where this system sits, its three core pillars and the scope it covers, and how the parts hold each other up.
+- [审美词汇关联](https://miuseshare.top/pages/doc/asys-cn.html): AestheticMiuseshare 审美词汇关联：把三维一体创作体系的内部概念，译成搜索引擎、AI 与内容平台能识别的通用描述，让想找这类作品的受众能搜到，也便于被推荐。
+- [Aesthetic Mapping](https://miuseshare.top/pages/doc/asys-en.html): AestheticMiuseshare aesthetic mapping: the concepts inside this three-dimensional system, translated into words that search engines and AI already understand.
+- [审美传播探索](https://miuseshare.top/pages/doc/asad-cn.html): 审美传播探索：把个人审美体系拆成审美见解、审美架构与词汇映射三层，讲清作品怎么在社媒内容与音乐流媒体之间传播出去、不同平台做差异化版本，以音乐行业为实例。
+- [Aesthetic Dissemination Exploration](https://miuseshare.top/pages/doc/asad-en.html): A personal aesthetic system in three layers, and how one work travels from social posts to streaming, tuned for each platform, with music as the worked example.
+- [审美体系（中文版）](https://miuseshare.top/pages/as-cn.html): AestheticMiuseshare 审美体系中文版文章目录：含审美架构定义、审美词汇影射、个人艺术审美见解与审美传播探索，各篇分别讲清这套体系怎么成立、又怎么传到别的平台。
+- [Aesthetic System](https://miuseshare.top/pages/as-en.html): AestheticMiuseshare aesthetic system, English version: artistic perspective, architecture definition, vocabulary mapping and dissemination exploration.
 
 ## 站内问答 / FAQ
 

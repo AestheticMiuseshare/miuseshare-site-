@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE = "https://aestheticmiuseshare.github.io/miuseshare-site-/"
+SITE = "https://miuseshare.top/"
 SITEMAP = ROOT / "sitemap.xml"
 
 

@@ -88,7 +88,7 @@ LLMS_QUOTE = "> 以音乐游记方式叙述世界各地的音乐与人文，融�
 LD_START = "<!-- ===== 结构化数据 · 自动生成 ===== -->"
 LD_END = "<!-- ===== 结构化数据结束 ===== -->"
 
-SITE = "https://aestheticmiuseshare.github.io/miuseshare-site-/"
+SITE = "https://miuseshare.top/"
 CN_TZ = timezone(timedelta(hours=8))
 
 SAME_AS = [
